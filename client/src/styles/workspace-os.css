@@ -209,7 +209,7 @@ body.os-workspace-active .cursor-follower {
   justify-content: center;
   margin-bottom: 14px;
   cursor: pointer;
-  overflow: hidden;
+  overflow: visible;
   box-shadow: 0 0 20px rgba(20, 184, 166, 0.45);
   transition: transform 0.25s ease, box-shadow 0.25s ease;
 }
