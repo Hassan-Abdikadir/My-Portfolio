@@ -2078,3 +2078,274 @@ body.os-workspace-active .cursor-follower {
 [data-os-theme="light"] .os-rail-brand::before {
   border-right-color: #111827;
 }
+
+
+/* ============================================================================
+   ULTRA-PREMIUM LIGHT MODE SYSTEM (ALL 8 PAGES — CRYSTAL PEARL + IRIDESCENT GLOW)
+   Preserves 100% of animations, gradient text motion, hover auras & luxury depth
+============================================================================ */
+[data-os-theme="light"] {
+  --os-bg: #f3f7fb;
+  --os-bg-gradient: linear-gradient(145deg, #f4f8fc 0%, #edf7f6 38%, #eef3ff 72%, #faf7f2 100%);
+  --os-bg-elevated: rgba(255, 255, 255, 0.84);
+  --os-surface: rgba(255, 255, 255, 0.84);
+  --os-surface-hover: rgba(255, 255, 255, 0.96);
+  --os-rail-bg: rgba(255, 255, 255, 0.88);
+  --os-border: rgba(15, 23, 42, 0.09);
+  --os-border-strong: rgba(13, 148, 136, 0.42);
+  --os-text: #0f172a;
+  --os-text-secondary: #475569;
+  --os-text-muted: #64748b;
+  --os-accent: #0d9488;
+  --os-accent-bright: #0f766e;
+  --os-accent-soft: rgba(13, 148, 136, 0.1);
+  --os-pill-active-bg: linear-gradient(135deg, #0f172a 0%, #1d4ed8 55%, #0d9488 100%);
+  --os-pill-active-text: #ffffff;
+  --os-card-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 10px 30px rgba(15, 23, 42, 0.06), 0 2px 8px rgba(13, 148, 136, 0.04);
+}
+
+/* Soft Luminous Pastel Aurora Orbs in Light Mode ("Humaagyo") */
+[data-os-theme="light"] .os-aurora-layer {
+  opacity: 0.72 !important;
+}
+
+[data-os-theme="light"] .os-mist-1 {
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.24), rgba(56, 189, 248, 0.1) 58%, transparent 75%);
+}
+
+[data-os-theme="light"] .os-mist-2 {
+  background: radial-gradient(circle, rgba(37, 99, 235, 0.2), rgba(99, 102, 241, 0.09) 55%, transparent 75%);
+}
+
+[data-os-theme="light"] .os-mist-3 {
+  background: radial-gradient(circle, rgba(245, 158, 11, 0.16), rgba(20, 184, 166, 0.08) 60%, transparent 75%);
+}
+
+/* Harmonized Crystal-Pearl Left Rail in Light Mode */
+[data-os-theme="light"] .os-rail {
+  background: rgba(255, 255, 255, 0.88);
+  border-right: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 4px 0 24px rgba(15, 23, 42, 0.05);
+}
+
+[data-os-theme="light"] .os-rail-btn {
+  color: #475569;
+}
+
+[data-os-theme="light"] .os-rail-btn:hover {
+  color: #0f172a;
+  background: rgba(13, 148, 136, 0.1);
+}
+
+[data-os-theme="light"] .os-rail-btn.active {
+  color: #ffffff;
+  background: linear-gradient(135deg, #2563eb, #0d9488);
+  border-color: transparent;
+  box-shadow: 0 8px 20px rgba(37, 99, 235, 0.3);
+}
+
+/* Topbar & Pills in Light Mode */
+[data-os-theme="light"] .os-topbar {
+  background: rgba(255, 255, 255, 0.82);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.08);
+  box-shadow: 0 6px 24px rgba(15, 23, 42, 0.04);
+}
+
+[data-os-theme="light"] .os-pill-tabs {
+  background: rgba(15, 23, 42, 0.045);
+  border-color: rgba(15, 23, 42, 0.08);
+}
+
+[data-os-theme="light"] .os-icon-btn {
+  background: rgba(255, 255, 255, 0.9);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #334155;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.04);
+}
+
+[data-os-theme="light"] .os-icon-btn:hover {
+  border-color: #0d9488;
+  color: #0f766e;
+  box-shadow: 0 6px 18px rgba(13, 148, 136, 0.16);
+}
+
+/* Flowing Animated Gradient Text + Luminous Soft Glow in Light Mode (ALL PAGES) */
+@keyframes lightGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 4px 14px rgba(37, 99, 235, 0.16))
+            drop-shadow(0 2px 8px rgba(13, 148, 136, 0.14));
+  }
+  50% {
+    filter: drop-shadow(0 6px 22px rgba(37, 99, 235, 0.28))
+            drop-shadow(0 2px 14px rgba(20, 184, 166, 0.24));
+  }
+}
+
+[data-os-theme="light"] .os-stage .gradient-text,
+[data-os-theme="light"] .os-stage .gradient-text-data,
+[data-os-theme="light"] .os-stage .gradient-text-flagship,
+[data-os-theme="light"] .os-stage .ocean-gradient-text,
+[data-os-theme="light"] .os-stage .ov-greeting,
+[data-os-theme="light"] .os-stage .quote-amount {
+  background: linear-gradient(
+    120deg,
+    #0f172a 0%,
+    #2563eb 28%,
+    #0d9488 55%,
+    #d97706 82%,
+    #0f172a 100%
+  ) !important;
+  background-size: 260% 260% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: moorlyTextFlow 6s ease-in-out infinite, lightGlowPulse 4.5s ease-in-out infinite !important;
+}
+
+/* Frosted Pearl Glass Cards + Luminous Hover Auras Across ALL 8 Pages */
+[data-os-theme="light"] .os-card,
+[data-os-theme="light"] .pipe-card,
+[data-os-theme="light"] .proj-featured-card,
+[data-os-theme="light"] .ov-whatido-card,
+[data-os-theme="light"] .os-stage .glass-card,
+[data-os-theme="light"] .os-stage .service-card,
+[data-os-theme="light"] .os-stage .cert-card,
+[data-os-theme="light"] .os-stage .article-card,
+[data-os-theme="light"] .os-stage .contact-form-wrap,
+[data-os-theme="light"] .os-stage .info-item {
+  background: rgba(255, 255, 255, 0.84) !important;
+  border: 1px solid rgba(15, 23, 42, 0.08) !important;
+  backdrop-filter: blur(20px) !important;
+  -webkit-backdrop-filter: blur(20px) !important;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.95) inset,
+              0 12px 32px rgba(15, 23, 42, 0.06),
+              0 2px 8px rgba(13, 148, 136, 0.04) !important;
+}
+
+[data-os-theme="light"] .os-card::before {
+  background: linear-gradient(90deg, transparent, rgba(37, 99, 235, 0.35), rgba(13, 148, 136, 0.45), transparent);
+}
+
+[data-os-theme="light"] .os-card:hover,
+[data-os-theme="light"] .pipe-card:hover,
+[data-os-theme="light"] .proj-featured-card:hover,
+[data-os-theme="light"] .ov-whatido-card:hover,
+[data-os-theme="light"] .os-stage .service-card:hover,
+[data-os-theme="light"] .os-stage .cert-card:hover,
+[data-os-theme="light"] .os-stage .article-card:hover {
+  border-color: rgba(13, 148, 136, 0.42) !important;
+  box-shadow: 0 22px 48px rgba(37, 99, 235, 0.11),
+              0 0 28px rgba(20, 184, 166, 0.16) !important;
+}
+
+/* Inner Sub-Cards & Chips in Light Mode */
+[data-os-theme="light"] .ov-2026-tile,
+[data-os-theme="light"] .ov-ach-item,
+[data-os-theme="light"] .ov-learning-pill,
+[data-os-theme="light"] .sk-pill-item,
+[data-os-theme="light"] .voyage-stop,
+[data-os-theme="light"] .ov-check-item,
+[data-os-theme="light"] .wx-timeline-card,
+[data-os-theme="light"] .quote-summary-box,
+[data-os-theme="light"] .pipe-tag {
+  background: rgba(248, 251, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.09);
+  color: #1e293b;
+}
+
+[data-os-theme="light"] .ov-2026-tile:hover,
+[data-os-theme="light"] .ov-ach-item:hover,
+[data-os-theme="light"] .ov-learning-pill:hover,
+[data-os-theme="light"] .ov-check-item:hover,
+[data-os-theme="light"] .wx-timeline-card:hover,
+[data-os-theme="light"] .wx-timeline-card.open {
+  background: #ffffff;
+  border-color: rgba(13, 148, 136, 0.45);
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.09), 0 0 18px rgba(20, 184, 166, 0.12);
+}
+
+[data-os-theme="light"] .ov-social-pill {
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(15, 23, 42, 0.1);
+  color: #0f172a;
+}
+
+[data-os-theme="light"] .ov-social-pill:hover {
+  background: rgba(13, 148, 136, 0.1);
+  border-color: #0d9488;
+  color: #0f766e;
+  box-shadow: 0 8px 20px rgba(13, 148, 136, 0.16);
+}
+
+/* Light Mode Section Labels, Badges, Buttons & Blog/Contact/Certs Text Readability */
+[data-os-theme="light"] .os-stage .section-label,
+[data-os-theme="light"] .os-stage .certs-badge-pill,
+[data-os-theme="light"] .os-stage .blog-count-badge {
+  background: rgba(37, 99, 235, 0.08) !important;
+  border-color: rgba(37, 99, 235, 0.25) !important;
+  color: #1d4ed8 !important;
+}
+
+[data-os-theme="light"] .os-stage .btn-primary,
+[data-os-theme="light"] .os-stage .submit-btn {
+  background: linear-gradient(135deg, #1d4ed8 0%, #0d9488 100%) !important;
+  color: #ffffff !important;
+  box-shadow: 0 10px 26px rgba(37, 99, 235, 0.26) !important;
+}
+
+[data-os-theme="light"] .os-stage .article-title,
+[data-os-theme="light"] .os-stage .article-author,
+[data-os-theme="light"] .os-stage .read-more-btn,
+[data-os-theme="light"] .os-stage .cert-issuer,
+[data-os-theme="light"] .os-stage .form-label,
+[data-os-theme="light"] .os-stage .inspector-json,
+[data-os-theme="light"] .os-stage .info-val {
+  color: #0f172a !important;
+}
+
+[data-os-theme="light"] .os-stage .article-snippet,
+[data-os-theme="light"] .os-stage .article-date-chip,
+[data-os-theme="light"] .os-stage .info-label,
+[data-os-theme="light"] .os-stage .inspector-label {
+  color: #475569 !important;
+}
+
+[data-os-theme="light"] .os-stage .blog-tag-btn {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #334155 !important;
+}
+
+[data-os-theme="light"] .os-stage .blog-tag-btn.active,
+[data-os-theme="light"] .os-stage .blog-tag-btn:hover {
+  background: linear-gradient(135deg, #0f172a, #1d4ed8) !important;
+  color: #ffffff !important;
+  border-color: transparent !important;
+}
+
+[data-os-theme="light"] .os-stage .c-hl-blue,
+[data-os-theme="light"] .os-stage .c-hl-cyan,
+[data-os-theme="light"] .os-stage .c-hl-emerald {
+  color: #0f766e !important;
+}
+
+[data-os-theme="light"] .os-stage .c-hl-gold {
+  color: #b45309 !important;
+}
+
+[data-os-theme="light"] .os-stage .ch-pill {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(15, 23, 42, 0.1) !important;
+  color: #0f172a !important;
+}
+
+[data-os-theme="light"] .proj-search-input {
+  background: rgba(255, 255, 255, 0.94);
+  border-color: rgba(15, 23, 42, 0.12);
+  color: #0f172a;
+}
+
+[data-os-theme="light"] .proj-search-input:focus {
+  border-color: #2563eb;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14);
+}
