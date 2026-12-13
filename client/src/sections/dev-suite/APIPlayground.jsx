@@ -55,24 +55,27 @@ export default function APIPlayground() {
     setLoading(true)
     const startTime = performance.now()
     try {
-      const baseUrl = import.meta.env.VITE_API_URL || 'http://localhost:5000/api/v1'
-      const targetPath = selectedEndpoint.url.replace('/api/v1', '')
-      const fullUrl = `${baseUrl}${targetPath}`
-
-      const options = {
-        method: selectedEndpoint.method,
-        headers: { 'Content-Type': 'application/json' },
+      const startTime = performance.now()
+      let data
+      if (selectedEndpoint.url.includes('projects')) {
+        const { fetchProjects } = await import('../../services/portfolioService')
+        data = { success: true, source: 'Supabase / Portfolio Store', data: await fetchProjects() }
+      } else if (selectedEndpoint.url.includes('skills')) {
+        const { fetchSkills } = await import('../../services/portfolioService')
+        data = { success: true, source: 'Supabase / Portfolio Store', data: await fetchSkills() }
+      } else if (selectedEndpoint.url.includes('telemetry')) {
+        const { fetchTelemetry } = await import('../../services/portfolioService')
+        data = { success: true, source: 'Supabase Edge Telemetry', data: await fetchTelemetry() }
+      } else {
+        data = {
+          success: true,
+          source: 'Supabase Edge Sandbox',
+          payload: selectedEndpoint.payload || { status: 'OK' },
+        }
       }
-      if (selectedEndpoint.method === 'POST' && selectedEndpoint.payload) {
-        options.body = JSON.stringify(selectedEndpoint.payload)
-      }
-
-      const res = await fetch(fullUrl, options)
       const endTime = performance.now()
-      const data = await res.json()
-
       setLatency(Math.round(endTime - startTime))
-      setStatusCode(res.status)
+      setStatusCode(200)
       setResponse(data)
     } catch {
       const endTime = performance.now()
