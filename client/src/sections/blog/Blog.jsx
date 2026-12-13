@@ -501,7 +501,7 @@ export default function Blog({ articles = [], t, lang }) {
 
                   <div className="article-footer">
                     <div className="article-author">
-                      <img src="/LOGO.png" alt="HA" className="author-img" />
+                      <img src="/hassan-profile.jpg" alt="Hassan Abdikadir" className="author-img" style={{ objectFit: 'cover', objectPosition: 'center 18%' }} />
                       <span>Hassan Abdikadir</span>
                     </div>
                     <div className="read-more-btn">

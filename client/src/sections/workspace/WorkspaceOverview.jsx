@@ -139,8 +139,36 @@ export default function WorkspaceOverview({
           </div>
         </div>
 
-        <h1 className="ov-greeting">{getTimeGreeting(lang)}</h1>
-        <div className="ov-hero-roles">{identity.roles}</div>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 18, flexWrap: 'wrap', marginBottom: 8 }}>
+          <div
+            style={{
+              width: 78,
+              height: 78,
+              borderRadius: '50%',
+              padding: 3,
+              background: 'linear-gradient(135deg, #14B8A6, #38BDF8, #F59E0B)',
+              boxShadow: '0 0 28px rgba(20, 184, 166, 0.4)',
+              flexShrink: 0,
+            }}
+          >
+            <img
+              src="/hassan-profile.jpg"
+              alt="Hassan Abdikadir"
+              style={{
+                width: '100%',
+                height: '100%',
+                borderRadius: '50%',
+                objectFit: 'cover',
+                objectPosition: 'center 18%',
+                display: 'block',
+              }}
+            />
+          </div>
+          <div>
+            <h1 className="ov-greeting">{getTimeGreeting(lang)}</h1>
+            <div className="ov-hero-roles" style={{ marginBottom: 0 }}>{identity.roles}</div>
+          </div>
+        </div>
         <p className="ov-hero-tagline">{identity.tagline}</p>
 
         <div className="ov-hero-links-row">

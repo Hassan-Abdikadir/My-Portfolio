@@ -146,8 +146,8 @@ function App() {
       <div className="os-shell" data-os-theme={osTheme}>
         {/* Slim Left Icon Rail (Cilvo Signature) */}
         <aside className="os-rail" aria-label="Workspace quick rail">
-          <div className="os-rail-brand" onClick={() => navigateTab('overview')} title="Hassan.dev OS">
-            HA
+          <div className="os-rail-brand" onClick={() => navigateTab('overview')} title="Hassan Abdikadir">
+            <img src="/hassan-profile.jpg" alt="Hassan Abdikadir" className="os-rail-avatar" />
           </div>
 
           <div className="os-rail-nav">
