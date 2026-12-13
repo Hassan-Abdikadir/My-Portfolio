@@ -2003,3 +2003,78 @@ body.os-workspace-active .cursor-follower {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* ============================================================================
+   PREMIUM FLOATING GLASS TOOLTIPS ON LEFT RAIL ICONS
+============================================================================ */
+.os-rail-btn,
+.os-rail-brand {
+  position: relative;
+}
+
+.os-rail-btn::before,
+.os-rail-brand::before {
+  content: '';
+  position: absolute;
+  left: calc(100% + 6px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-6px);
+  border: 6px solid transparent;
+  border-right-color: rgba(45, 212, 191, 0.55);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s cubic-bezier(0.16, 1, 0.3, 1), transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 120;
+}
+
+.os-rail-btn::after,
+.os-rail-brand::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  left: calc(100% + 18px);
+  top: 50%;
+  transform: translateY(-50%) translateX(-8px) scale(0.95);
+  padding: 7px 14px;
+  border-radius: 11px;
+  background: linear-gradient(135deg, rgba(6, 28, 34, 0.96), rgba(4, 18, 24, 0.98));
+  border: 1px solid rgba(45, 212, 191, 0.45);
+  color: #f0fdfa;
+  font-family: var(--font-main, sans-serif);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 12px 30px rgba(0, 8, 12, 0.6), 0 0 22px rgba(20, 184, 166, 0.28);
+  transition: opacity 0.22s cubic-bezier(0.16, 1, 0.3, 1), transform 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+  z-index: 120;
+}
+
+.os-rail-btn:hover::before,
+.os-rail-brand:hover::before {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0);
+}
+
+.os-rail-btn:hover::after,
+.os-rail-brand:hover::after {
+  opacity: 1;
+  transform: translateY(-50%) translateX(0) scale(1);
+}
+
+[data-os-theme="light"] .os-rail-btn::after,
+[data-os-theme="light"] .os-rail-brand::after {
+  background: #111827;
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #ffffff;
+  box-shadow: 0 10px 26px rgba(15, 23, 42, 0.25);
+}
+
+[data-os-theme="light"] .os-rail-btn::before,
+[data-os-theme="light"] .os-rail-brand::before {
+  border-right-color: #111827;
+}

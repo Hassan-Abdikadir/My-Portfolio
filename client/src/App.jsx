@@ -146,23 +146,26 @@ function App() {
       <div className="os-shell" data-os-theme={osTheme}>
         {/* Slim Left Icon Rail (Cilvo Signature) */}
         <aside className="os-rail" aria-label="Workspace quick rail">
-          <div className="os-rail-brand" onClick={() => navigateTab('overview')} title="Hassan Abdikadir">
+          <div className="os-rail-brand" onClick={() => navigateTab('overview')} data-tooltip="Hassan Abdikadir • Home">
             <img src="/hassan-profile.jpg" alt="Hassan Abdikadir" className="os-rail-avatar" />
           </div>
 
           <div className="os-rail-nav">
-            {WORKSPACE_TABS.map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                className={`os-rail-btn ${activeTab === tab.id ? 'active' : ''}`}
-                onClick={() => navigateTab(tab.id)}
-                title={tab.label}
-                aria-label={tab.label}
-              >
-                {tab.icon}
-              </button>
-            ))}
+            {WORKSPACE_TABS.map((tab) => {
+              const tip = `${lang === 'so' ? tab.labelSo : tab.label}${tab.badge ? ` • ${tab.badge}` : ''}`
+              return (
+                <button
+                  key={tab.id}
+                  type="button"
+                  className={`os-rail-btn ${activeTab === tab.id ? 'active' : ''}`}
+                  onClick={() => navigateTab(tab.id)}
+                  data-tooltip={tip}
+                  aria-label={tip}
+                >
+                  {tab.icon}
+                </button>
+              )
+            })}
           </div>
 
           <div className="os-rail-bottom">
@@ -170,7 +173,8 @@ function App() {
               type="button"
               className="os-rail-btn"
               onClick={() => openLab('nexus')}
-              title="Engineering Lab & AI Sandboxes"
+              data-tooltip="Engineering Lab & AI"
+              aria-label="Engineering Lab & AI"
             >
               <FiCpu style={{ color: '#F59E0B' }} />
             </button>
@@ -178,7 +182,8 @@ function App() {
               type="button"
               className="os-rail-btn"
               onClick={() => setResumeOpen(true)}
-              title="Interactive CV & Resume"
+              data-tooltip="Interactive CV & Resume"
+              aria-label="Interactive CV & Resume"
             >
               <FiFileText />
             </button>
@@ -186,7 +191,8 @@ function App() {
               type="button"
               className="os-rail-btn"
               onClick={() => setTerminalOpen(true)}
-              title="Command Palette (Ctrl+K)"
+              data-tooltip="Command Terminal (⌘K)"
+              aria-label="Command Terminal"
             >
               <FiTerminal />
             </button>
