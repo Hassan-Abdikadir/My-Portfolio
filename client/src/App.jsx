@@ -197,11 +197,6 @@ function App() {
         <div className="os-main-col">
           {/* Top Moorly + Cilvo Pill Navigation Bar */}
           <header className="os-topbar">
-            <div className="os-topbar-brand" onClick={() => navigateTab('overview')}>
-              <span className="os-brand-name">Hassan.dev</span>
-              <span className="os-brand-tag">OS v2.6</span>
-            </div>
-
             <nav className="os-pill-tabs" aria-label="Primary workspace sections">
               {WORKSPACE_TABS.map((tab) => {
                 const isActive = activeTab === tab.id
