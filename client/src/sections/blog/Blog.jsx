@@ -4,6 +4,7 @@ import { useInView } from 'react-intersection-observer'
 import { FiClock, FiArrowRight, FiBookOpen, FiBookmark, FiZap, FiCpu, FiSearch, FiStar } from 'react-icons/fi'
 import ArticleModal from '../../components/ui/ArticleModal'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import PageHeroBanner from '../../components/common/PageHeroBanner'
 import './Blog.css'
 
 /* ── Category SVG Illustrations ───────────────────────────── */
@@ -351,18 +352,23 @@ export default function Blog({ articles = [], t, lang }) {
 
       <div className="container" ref={ref}>
 
-        {/* Header */}
-        <div className={`blog-header ${inView ? 'visible' : ''}`}>
-          <div className="section-label">// TECH.INSIGHTS</div>
-          <h2 className="section-title">
-            {lang === 'so'
-              ? (t?.blog?.title || 'Qoraallada & Falanqaynta Farsamo')
-              : <>Engineering Insights &amp; <span className="gradient-text">Architectural Writings</span></>}
-          </h2>
-          <p className="section-subtitle">
-            Deep technical breakdowns on scalable backend systems, data analytics pipelines, MERN security, and full-stack performance tuning.
-          </p>
-        </div>
+        {/* Ultra-Premium Spatial Hero Banner */}
+        <PageHeroBanner
+          eyebrow="ENGINEERING RESEARCH & PAPERS"
+          tag="BILINGUAL EN / SO • DEEP DIVES"
+          title={lang === 'so' ? 'Qoraallada &' : 'Engineering Insights &'}
+          highlight={lang === 'so' ? 'Falanqaynta Farsamo' : 'Architectural Writings'}
+          subtitle="Deep technical breakdowns authored by Hassan Abdikadir on SomBill POS architecture, FullStack Academy, PostgreSQL vs MongoDB, LAN/CCTV security, and data pipelines."
+          accent="#818CF8"
+          accent2="#14B8A6"
+          icon={<FiBookOpen />}
+          chips={['System Architecture', 'PostgreSQL & MongoDB', 'Web Security', 'AI & Data', 'SomBill POS']}
+          metrics={[
+            { value: `${allArticles.length}`, label: 'Tech Papers', accent: '#818CF8' },
+            { value: 'EN/SO', label: 'Bilingual', accent: '#2DD4BF' },
+            { value: `${savedCount}`, label: 'Bookmarked', accent: '#F59E0B' },
+          ]}
+        />
 
         {/* Featured Spotlight Article */}
         {featuredArticle && (

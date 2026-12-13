@@ -5,6 +5,7 @@ import {
 } from 'react-icons/fi'
 import Certifications from '../certifications/Certifications'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import PageHeroBanner from '../../components/common/PageHeroBanner'
 
 const TRAINING_ICONS = [
   <FiCode key="fs" />,
@@ -28,6 +29,24 @@ export default function WorkspaceCredentials({ certifications = [], t, lang }) {
 
   return (
     <div>
+      {/* Ultra-Premium Spatial Hero Banner */}
+      <PageHeroBanner
+        eyebrow="VERIFIED ACADEMIC & ERP CREDENTIALS"
+        tag="ADMAS UNIVERSITY • CLASS OF 2026"
+        title="Credentials, Training &"
+        highlight="Enterprise ERP"
+        subtitle="B.Sc. in Computer Science (Software Engineering) with 3.92/4.00 GPA, Presidential Merit Award, 8 Professional Development tracks, and hands-on Odoo ERP & Accounting systems."
+        accent="#F59E0B"
+        accent2="#38BDF8"
+        icon={<FiAward />}
+        chips={['3.92 / 4.00 GPA', 'Merit Award', '8 Training Tracks', 'Odoo ERP & Accounting', 'QuickBooks']}
+        metrics={[
+          { value: '3.92', label: 'GPA Honor', accent: '#F59E0B' },
+          { value: `${certifications.length || 12}+`, label: 'Verified Certs', accent: '#2DD4BF' },
+          { value: '8', label: 'Trainings', accent: '#38BDF8' },
+        ]}
+      />
+
       {/* 1. VERIFIED ACADEMIC CREDENTIALS, SCANS & GRADUATION VIDEO */}
       <Certifications certifications={certifications} t={t} lang={lang} />
 

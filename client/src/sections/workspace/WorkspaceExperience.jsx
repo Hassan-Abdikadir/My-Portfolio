@@ -5,6 +5,7 @@ import {
   FiChevronUp, FiStar, FiLayers, FiArrowUpRight, FiCpu, FiShield
 } from 'react-icons/fi'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import PageHeroBanner from '../../components/common/PageHeroBanner'
 
 const EXP_FILTERS = ['All', 'Leadership & SaaS', 'Networking & ICT', 'Teamwork & Delivery', 'Full-Stack Engineering']
 
@@ -28,19 +29,28 @@ export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
 
   return (
     <div>
-      {/* Header */}
-      <div className="ov-header">
-        <div>
-          <h1 className="ov-greeting">Experience, Leadership &amp; Achievements</h1>
-          <p className="ov-sub">
-            IT Manager at SomBill POS • Network Technician at ISB • SomDev Solutions • Admas University B.Sc. (3.92 GPA)
-          </p>
-        </div>
-
-        <button type="button" className="os-cta-btn" onClick={() => onNavigate?.('contact')}>
-          Discuss a Role or Project <FiArrowUpRight />
-        </button>
-      </div>
+      {/* Ultra-Premium Spatial Hero Banner */}
+      <PageHeroBanner
+        eyebrow="CAREER & LEADERSHIP TRACK"
+        tag="IT MANAGER • ENGINEER • MENTOR"
+        title="Experience, Leadership &"
+        highlight="Achievements"
+        subtitle="IT Manager & Lead Software Architect at SomBill POS • Network Technician at ISB • Team Collaboration at SomDev Solutions • B.Sc. Computer Science (3.92/4.00 GPA, Admas University)."
+        accent="#F59E0B"
+        accent2="#14B8A6"
+        icon={<FiBriefcase />}
+        chips={['SomBill POS (IT Manager)', 'ISB Networking', 'SomDev Solutions', 'Somaliland Tech Expo']}
+        metrics={[
+          { value: 'IT Mgr', label: 'SomBill POS', accent: '#F59E0B' },
+          { value: '3.92', label: 'GPA / 4.00', accent: '#2DD4BF' },
+          { value: '7+', label: 'Honors', accent: '#38BDF8' },
+        ]}
+        actions={
+          <button type="button" className="os-cta-btn" onClick={() => onNavigate?.('contact')}>
+            Discuss a Role or Project <FiArrowUpRight />
+          </button>
+        }
+      />
 
       {/* 1. FLAGSHIP CURRENT ROLE SPOTLIGHT — SOMBILL POS (IT MANAGER) */}
       <motion.div

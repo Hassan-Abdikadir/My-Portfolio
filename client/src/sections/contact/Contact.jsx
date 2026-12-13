@@ -5,6 +5,7 @@ import { SiKaggle, SiDevdotto, SiLeetcode, SiStackoverflow, SiMedium, SiDiscord,
 import { toast } from 'react-toastify'
 import { sendContactMessage } from '../../services/portfolioService'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import PageHeroBanner from '../../components/common/PageHeroBanner'
 import './Contact.css'
 
 export default function Contact({ developer = {}, t, lang }) {
@@ -114,15 +115,31 @@ export default function Contact({ developer = {}, t, lang }) {
       <div className="contact-glow" />
 
       <div className="container" ref={ref}>
-        <div className={`section-header ${inView ? 'visible' : ''}`}>
-          <div className="section-label">{t?.contact?.label || 'get.in.touch'}</div>
-          <h2 className="section-title">
-            Let&apos;s Build Something <span className="gradient-text">Great</span>
-          </h2>
-          <p className="section-subtitle">
-            {t?.contact?.subtitle || 'Have a project in mind or want to discuss engineering opportunities? Hassan responds within 24 hours.'}
-          </p>
-        </div>
+        {/* Ultra-Premium Spatial Hero Banner */}
+        <PageHeroBanner
+          eyebrow="DIRECT ENGINEERING CHANNEL"
+          tag="HARGEISA, SOMALILAND • GMT+3"
+          title="Let's Build Something"
+          highlight="Extraordinary"
+          subtitle={
+            t?.contact?.subtitle ||
+            'Have a software project, full-stack role, data analytics challenge, or collaboration idea? Send a direct message — Hassan responds within 24 hours.'
+          }
+          accent="#10B981"
+          accent2="#38BDF8"
+          icon={<FiMail />}
+          chips={['Open to Hire', 'Full-Stack & SaaS', 'Data Analytics', 'Open-Source', 'Direct Supabase Inbox']}
+          metrics={[
+            { value: '< 24h', label: 'Response', accent: '#10B981' },
+            { value: '19+', label: 'Channels', accent: '#38BDF8' },
+            { value: 'GMT+3', label: 'Timezone', accent: '#F59E0B' },
+          ]}
+          actions={
+            <button type="button" className="os-cta-btn" onClick={copyContactEmail}>
+              <FiCopy /> Copy Direct Email
+            </button>
+          }
+        />
 
         <div className={`contact-grid ${inView ? 'visible' : ''}`}>
           {/* Info Panel */}

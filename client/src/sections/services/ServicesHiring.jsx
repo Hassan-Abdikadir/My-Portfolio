@@ -6,6 +6,7 @@ import {
 } from 'react-icons/fi'
 import { SiWhatsapp } from 'react-icons/si'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import PageHeroBanner from '../../components/common/PageHeroBanner'
 import './ServicesHiring.css'
 
 const ENGAGEMENT_MODELS = [
@@ -96,20 +97,32 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
   return (
     <section id="services" className="section services-section">
       <div className="container">
-        <div className="ov-header" style={{ marginBottom: 24 }}>
-          <div>
-            <h1 className="ov-greeting">Services &amp; Let&apos;s Collaborate</h1>
-            <p className="ov-sub">
-              {lang === 'so'
-                ? 'Dooro adeegga ama mawduucyada wada-shaqaynta si aad toos fariin ama ballan ugu dirto.'
-                : 'Select a service package and collaboration topics below to generate an instant tailored inquiry.'}
-            </p>
-          </div>
-
-          <button type="button" className="os-icon-btn" onClick={() => onOpenLab?.('estimator')}>
-            <FiCpu /> Open Scope Estimator <FiArrowUpRight />
-          </button>
-        </div>
+        {/* Ultra-Premium Spatial Hero Banner */}
+        <PageHeroBanner
+          eyebrow="SERVICES & COLLABORATION STUDIO"
+          tag="FULL-TIME • CONTRACT • CONSULTING"
+          title="Services &"
+          highlight="Let's Collaborate"
+          subtitle={
+            lang === 'so'
+              ? 'Dooro adeegga ama mawduucyada wada-shaqaynta si aad toos fariin ama ballan ugu dirto.'
+              : 'Select an engineering package and collaboration topics below to generate an instant tailored Email or WhatsApp inquiry.'
+          }
+          accent="#38BDF8"
+          accent2="#14B8A6"
+          icon={<FiUsers />}
+          chips={['Full-Stack Apps', 'SaaS & POS', 'Data & AI', 'Networking & CCTV', 'Odoo ERP']}
+          metrics={[
+            { value: '4', label: 'Packages', accent: '#38BDF8' },
+            { value: '6', label: 'Collab Areas', accent: '#2DD4BF' },
+            { value: 'GMT+3', label: 'EU/UK/MENA', accent: '#F59E0B' },
+          ]}
+          actions={
+            <button type="button" className="os-cta-btn" onClick={() => onOpenLab?.('estimator')}>
+              <FiCpu /> Open Scope Estimator <FiArrowUpRight />
+            </button>
+          }
+        />
 
         {/* 1. 4 INTERACTIVE ENGAGEMENT CARDS (CLICK TO SELECT) */}
         <div className="proj-featured-grid" style={{ marginBottom: 20 }}>

@@ -5,6 +5,7 @@ import {
   FiX, FiLayers, FiSearch, FiStar, FiAward, FiCpu
 } from 'react-icons/fi'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import PageHeroBanner from '../../components/common/PageHeroBanner'
 
 const COLLECTION_FILTERS = [
   'All',
@@ -72,30 +73,39 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
 
   return (
     <div>
-      {/* Page Header */}
-      <div className="ov-header">
-        <div>
-          <h1 className="ov-greeting">Featured Projects &amp; 2026 Collection</h1>
-          <p className="ov-sub">
-            4 Flagship Initiatives + 13 Software Development Projects for 2026 — Click any card for architecture &amp; specs
-          </p>
-        </div>
-
-        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
-          <a
-            href={identity.githubUrl}
-            target="_blank"
-            rel="noreferrer"
-            className="os-icon-btn"
-            style={{ textDecoration: 'none' }}
-          >
-            <FiGithub /> Explore GitHub Repositories
-          </a>
-          <button type="button" className="os-cta-btn" onClick={() => onNavigate?.('contact')}>
-            Build a System With Me <FiArrowUpRight />
-          </button>
-        </div>
-      </div>
+      {/* Ultra-Premium Spatial Hero Banner */}
+      <PageHeroBanner
+        eyebrow="PRODUCTION SYSTEMS ARCHIVE"
+        tag="2026 ENGINEERING PORTFOLIO"
+        title="Featured Projects &"
+        highlight="2026 Collection"
+        subtitle="4 Flagship Initiatives (FullStack Academy, Data Ray, Portfolio, Management Systems) + 13 Software Development Projects for 2026 — click any card to inspect architecture, stack & live specs."
+        accent="#14B8A6"
+        accent2="#38BDF8"
+        icon={<FiLayers />}
+        chips={['SomBill POS', 'FullStack Academy', 'Data Ray', 'SomaliAI', 'SmartQueue', 'KaydPro']}
+        metrics={[
+          { value: '17+', label: 'Systems', accent: '#2DD4BF' },
+          { value: '4', label: 'Flagships', accent: '#F59E0B' },
+          { value: '13', label: '2026 Apps', accent: '#38BDF8' },
+        ]}
+        actions={
+          <>
+            <a
+              href={identity.githubUrl}
+              target="_blank"
+              rel="noreferrer"
+              className="os-icon-btn"
+              style={{ textDecoration: 'none' }}
+            >
+              <FiGithub /> Explore GitHub Repositories
+            </a>
+            <button type="button" className="os-cta-btn" onClick={() => onNavigate?.('contact')}>
+              Build a System With Me <FiArrowUpRight />
+            </button>
+          </>
+        }
+      />
 
       {/* SECTION A: 4 FEATURED FLAGSHIP INITIATIVES */}
       <div style={{ marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>

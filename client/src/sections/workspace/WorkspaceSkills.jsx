@@ -5,6 +5,7 @@ import {
   FiCpu, FiTrendingUp, FiLayers, FiArrowUpRight, FiCheckCircle, FiZap
 } from 'react-icons/fi'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import PageHeroBanner from '../../components/common/PageHeroBanner'
 
 const TechConstellation3D = lazy(() => import('../../components/three/TechConstellation3D'))
 
@@ -67,19 +68,28 @@ export default function WorkspaceSkills({ onNavigate }) {
 
   return (
     <div>
-      {/* Header */}
-      <div className="ov-header">
-        <div>
-          <h1 className="ov-greeting">Technical Skills &amp; 3D Tech Universe</h1>
-          <p className="ov-sub">
-            Full-Stack Development, Relational &amp; NoSQL Databases, Data Analytics, Networking/CCTV, AI &amp; Enterprise Tools
-          </p>
-        </div>
-
-        <button type="button" className="os-cta-btn" onClick={() => onNavigate?.('projects')}>
-          View All 17+ Projects <FiArrowUpRight />
-        </button>
-      </div>
+      {/* Ultra-Premium Spatial Hero Banner */}
+      <PageHeroBanner
+        eyebrow="3D INTERACTIVE TECH UNIVERSE"
+        tag="FULL-STACK • DATA • NETWORKING"
+        title="Technical Skills &"
+        highlight="3D Tech Universe"
+        subtitle="Full-Stack Engineering (React, Node, Express, Django, Go), Relational & NoSQL Databases, Data Analytics, Computer Networking & CCTV, AI/Cybersecurity, and modern developer tools."
+        accent="#818CF8"
+        accent2="#22D3EE"
+        icon={<FiCpu />}
+        chips={['React & Node.js', 'Python & Django', 'Go & SQL', 'PostgreSQL & MongoDB', 'Networking & CCTV', 'Odoo ERP']}
+        metrics={[
+          { value: '30+', label: 'Tech Stack', accent: '#38BDF8' },
+          { value: '6', label: 'Domains', accent: '#818CF8' },
+          { value: '3D', label: 'WebGL Core', accent: '#2DD4BF' },
+        ]}
+        actions={
+          <button type="button" className="os-cta-btn" onClick={() => onNavigate?.('projects')}>
+            View All 17+ Projects <FiArrowUpRight />
+          </button>
+        }
+      />
 
       {/* TOP BENTO: 3D WEBGL CONSTELLATION + TECHNOLOGY STACK WALL */}
       <div className="ov-bento-grid">
