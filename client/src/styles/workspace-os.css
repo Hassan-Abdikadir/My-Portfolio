@@ -328,8 +328,8 @@ body.os-workspace-active .cursor-follower {
 .os-pill-tabs {
   display: flex;
   align-items: center;
-  gap: 4px;
-  padding: 4px;
+  gap: 6px;
+  padding: 5px 6px;
   border-radius: 999px;
   background: rgba(148, 163, 184, 0.08);
   border: 1px solid var(--os-border);
@@ -343,18 +343,18 @@ body.os-workspace-active .cursor-follower {
 
 .os-pill-tab {
   position: relative;
-  padding: 6px 11px;
+  padding: 8px 16px;
   border-radius: 999px;
   border: none;
   background: transparent;
   color: var(--os-text-secondary);
-  font-size: 0.77rem;
+  font-size: 0.85rem;
   font-weight: 600;
   cursor: pointer;
   white-space: nowrap;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
+  gap: 7px;
   transition: color 0.2s ease;
   z-index: 1;
 }
