@@ -271,7 +271,7 @@ const CategoryIllustration = ({ category }) => {
 }
 
 /* ── Main Blog Component ───────────────────────────────────── */
-export default function Blog({ articles = [], t, lang }) {
+export default function Blog({ articles = [], lang }) {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
   const [activeArticle, setActiveArticle] = useState(null)
   const [selectedTag, setSelectedTag] = useState('All')
