@@ -7,12 +7,17 @@ import './styles/design-system.css'
 import './styles/responsive.css'
 import App from './App.jsx'
 
-// Register PWA Service Worker
+// Register PWA Service Worker with automatic update check
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(err => {
-      console.log('PWA ServiceWorker registration failed: ', err)
-    })
+    navigator.serviceWorker
+      .register('/sw.js')
+      .then((registration) => {
+        registration.update().catch(() => {})
+      })
+      .catch((err) => {
+        console.log('PWA ServiceWorker registration failed: ', err)
+      })
   })
 }
 
