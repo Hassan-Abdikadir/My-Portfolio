@@ -3,22 +3,22 @@ import * as THREE from 'three'
 import './TechConstellation3D.css'
 
 const TECH_NODES = [
-  { name: 'React.js', category: 'Frontend', level: 94, color: '#38BDF8' },
+  { name: 'React.js', category: 'Frontend', level: 94, color: '#14B8A6' },
   { name: 'Node.js', category: 'Backend', level: 92, color: '#34D399' },
-  { name: 'MongoDB', category: 'Backend', level: 88, color: '#10B981' },
-  { name: 'Express.js', category: 'Backend', level: 90, color: '#E2E8F0' },
-  { name: 'Python', category: 'Data & AI', level: 88, color: '#F59E0B' },
-  { name: 'Socket.io', category: 'Real-Time', level: 85, color: '#22D3EE' },
-  { name: 'Next.js', category: 'Frontend', level: 86, color: '#F8FAFC' },
-  { name: 'PostgreSQL', category: 'Data & AI', level: 85, color: '#60A5FA' },
-  { name: 'Docker', category: 'DevOps', level: 80, color: '#38BDF8' },
-  { name: 'Pandas', category: 'Data & AI', level: 84, color: '#818CF8' },
-  { name: 'Redux', category: 'Frontend', level: 88, color: '#A78BFA' },
-  { name: 'TailwindCSS', category: 'Frontend', level: 90, color: '#38BDF8' },
-  { name: 'REST APIs', category: 'Architecture', level: 94, color: '#F59E0B' },
-  { name: 'JWT Auth', category: 'Security', level: 90, color: '#FB7185' },
-  { name: 'Chart.js', category: 'Data & AI', level: 89, color: '#34D399' },
-  { name: 'Linux Ops', category: 'DevOps', level: 85, color: '#FBBF24' },
+  { name: 'Express.js', category: 'Backend', level: 90, color: '#5EEAD4' },
+  { name: 'Django', category: 'Backend', level: 86, color: '#10B981' },
+  { name: 'Python', category: 'Data & AI', level: 90, color: '#F59E0B' },
+  { name: 'JavaScript', category: 'Language', level: 93, color: '#FACC15' },
+  { name: 'Go', category: 'Language', level: 82, color: '#38BDF8' },
+  { name: 'SQL', category: 'Database', level: 91, color: '#60A5FA' },
+  { name: 'MongoDB', category: 'Database', level: 90, color: '#10B981' },
+  { name: 'PostgreSQL', category: 'Database', level: 89, color: '#38BDF8' },
+  { name: 'MySQL', category: 'Database', level: 88, color: '#22D3EE' },
+  { name: 'SQL Server', category: 'Database', level: 85, color: '#818CF8' },
+  { name: 'Excel & BI', category: 'Analytics', level: 92, color: '#34D399' },
+  { name: 'Networking', category: 'ICT & CCTV', level: 90, color: '#A78BFA' },
+  { name: 'Odoo ERP', category: 'Enterprise', level: 86, color: '#F59E0B' },
+  { name: 'Cybersecurity', category: 'Security', level: 84, color: '#FB7185' },
 ]
 
 /**

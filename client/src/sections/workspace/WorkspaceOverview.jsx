@@ -1,61 +1,72 @@
-import { useState, lazy, Suspense } from 'react'
+import { useState, useEffect, lazy, Suspense } from 'react'
 import { motion } from 'framer-motion'
 import {
-  FiAward, FiLayers, FiClock, FiZap, FiArrowUpRight,
-  FiFileText, FiCpu, FiCalendar, FiPlay, FiCheckCircle, FiGithub, FiLinkedin
+  FiAward, FiLayers, FiClock, FiZap, FiArrowUpRight, FiFileText,
+  FiCpu, FiCalendar, FiPlay, FiCheckCircle, FiGithub, FiLinkedin,
+  FiMail, FiGlobe, FiMapPin, FiCode, FiDatabase, FiBarChart2,
+  FiWifi, FiTool, FiShield, FiCompass, FiStar, FiTrendingUp, FiUsers
 } from 'react-icons/fi'
+import { hassanMasterProfile } from '../../constants/profileMasterData'
 
 const HeroNeuralCore3D = lazy(() => import('../../components/three/HeroNeuralCore3D'))
 
+const WHAT_I_DO_ICONS = {
+  fullstack: <FiCode />,
+  databases: <FiDatabase />,
+  systems: <FiLayers />,
+  data: <FiBarChart2 />,
+  networking: <FiWifi />,
+  ict: <FiTool />,
+  'ai-cyber': <FiShield />,
+}
+
 const VOYAGE_STOPS = [
   {
-    year: '2022',
-    title: 'Foundation',
-    sub: 'Admas University • B.Sc. SWE',
-    detail: 'Started B.Sc. in Software Engineering & delivered first MERN freelance apps.',
-    progress: 0.14,
+    year: '2022–23',
+    title: 'ISB & Foundations',
+    sub: 'Network Tech • Admas Univ.',
+    detail: 'Started B.Sc. Computer Science (Software Engineering) at Admas University & gained field experience at ISB installing networks, infrastructure, and CCTV systems.',
+    progress: 0.16,
     cx: 90,
     cy: 86,
   },
   {
-    year: '2023',
-    title: 'Data & Analytics',
-    sub: 'Python ETL & BI Dashboards',
-    detail: 'Built automated Python Pandas pipelines & real-time telemetry dashboards (97.4% accuracy).',
-    progress: 0.42,
+    year: '2024',
+    title: 'SomDev & Odoo ERP',
+    sub: 'Team Collab • ERP & Data',
+    detail: 'Collaborated with frontend/backend teams at SomDev Solutions, completed practical Odoo ERP learning, and launched Data Ray for Somali data literacy.',
+    progress: 0.45,
     cx: 260,
     cy: 42,
   },
   {
-    year: '2024',
+    year: '2025',
     title: 'FullStack Academy',
-    sub: 'Flagship MERN + AI System',
-    detail: 'Architected 1,200+ user digital education platform with Socket.io, Redis & GPT-4 interviewer.',
-    progress: 0.72,
+    sub: 'Founder • Somaliland Tech Expo',
+    detail: 'Founded FullStack Academy (Somali digital education platform) and earned recognition for strong performance at Somaliland Tech Expo.',
+    progress: 0.74,
     cx: 440,
     cy: 74,
   },
   {
     year: '2026',
-    title: '3.96 GPA • Ready',
-    sub: 'Very Great Distinction',
-    detail: 'Graduated with Presidential Merit Award. Available for remote Full-Stack, Data & AI roles.',
+    title: '3.92 GPA • 13 Systems',
+    sub: 'B.Sc. Graduate • Ready',
+    detail: 'Graduated from Admas University with 3.92 / 4.00 GPA (3.96 Major) while building a 13-project 2026 software suite including SomBill POS, MaamulHR, and SomaliAI.',
     progress: 0.96,
     cx: 610,
     cy: 26,
   },
 ]
 
-function getGreeting(lang) {
+function getTimeGreeting(lang) {
   const h = new Date().getHours()
   if (lang === 'so') {
-    if (h < 12) return 'Subax wanaagsan, ku soo dhowow Hassan OS'
-    if (h < 18) return 'Galab wanaagsan, ku soo dhowow Hassan OS'
-    return 'Fiid wanaagsan, ku soo dhowow Hassan OS'
+    if (h < 12) return 'Subax wanaagsan — Waxaan ahay Hassan Abdikadir'
+    if (h < 18) return 'Galab wanaagsan — Waxaan ahay Hassan Abdikadir'
+    return 'Fiid wanaagsan — Waxaan ahay Hassan Abdikadir'
   }
-  if (h < 12) return 'Good morning, welcome to Hassan OS'
-  if (h < 18) return 'Good afternoon, welcome to Hassan OS'
-  return 'Good evening, welcome to Hassan OS'
+  return hassanMasterProfile.identity.greeting
 }
 
 export default function WorkspaceOverview({
@@ -66,51 +77,113 @@ export default function WorkspaceOverview({
   lang,
 }) {
   const [activeStop, setActiveStop] = useState(3)
+  const [hargeisaTime, setHargeisaTime] = useState('')
   const currentStop = VOYAGE_STOPS[activeStop]
+  const { identity, aboutParagraphs, whatIDo, education, projects2026, achievements, currentlyLearning, collaborateOpenTo, languagesSpoken } =
+    hassanMasterProfile
 
-  // SVG path total length ~ 560
+  useEffect(() => {
+    const updateClock = () => {
+      try {
+        const formatted = new Intl.DateTimeFormat('en-US', {
+          timeZone: 'Africa/Mogadishu',
+          hour: '2-digit',
+          minute: '2-digit',
+          hour12: true,
+        }).format(new Date())
+        setHargeisaTime(formatted)
+      } catch {
+        setHargeisaTime('GMT+3')
+      }
+    }
+    updateClock()
+    const timer = setInterval(updateClock, 30000)
+    return () => clearInterval(timer)
+  }, [])
+
   const dashLength = 580
   const dashOffset = dashLength * (1 - currentStop.progress)
 
   return (
     <div className="ov-wrap">
-      {/* Top Greeting Header (Cilvo + Moorly style) */}
-      <div className="ov-header">
-        <div>
-          <h1 className="ov-greeting">{getGreeting(lang)}</h1>
-          <p className="ov-sub">
-            {developer?.name || 'Hassan Abdikadir'} — Software Engineer, FullStack MERN Architect &amp; Data Analyst (Hargeisa • GMT+3)
-          </p>
+      {/* 1. EXECUTIVE HERO COMMAND BANNER */}
+      <motion.div
+        className="ov-hero-banner"
+        initial={{ opacity: 0, y: 16 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+      >
+        <div className="ov-hero-aura" aria-hidden="true" />
+
+        <div className="ov-hero-top-row">
+          <div className="ov-hero-chips">
+            <span className="ov-status-badge">
+              <span className="ov-live-dot" />
+              Available for Hire &amp; Collaboration
+            </span>
+            <span className="ov-meta-chip">
+              <FiMapPin /> {identity.location} {hargeisaTime ? `• ${hargeisaTime}` : '• GMT+3'}
+            </span>
+            <span className="ov-meta-chip">
+              <FiAward /> B.Sc. 2026 • {identity.gpaCumulative} GPA
+            </span>
+          </div>
+
+          <div className="ov-header-pills">
+            <button type="button" className="os-icon-btn" onClick={onOpenResume}>
+              <FiFileText /> Interactive CV
+            </button>
+            <button type="button" className="os-cta-btn" onClick={() => onNavigate('contact')}>
+              <FiCalendar /> Let&apos;s Collaborate
+            </button>
+          </div>
         </div>
 
-        <div className="ov-header-pills">
-          <span className="ov-status-badge">
-            <span className="ov-live-dot" />
-            Available for Hire • EU/UK/MENA Overlap
-          </span>
-          <button type="button" className="os-icon-btn" onClick={onOpenResume}>
-            <FiFileText /> Interactive CV
-          </button>
-          <button type="button" className="os-cta-btn" onClick={() => onNavigate('services')}>
-            <FiCalendar /> Book 15-Min Call
-          </button>
-        </div>
-      </div>
+        <h1 className="ov-greeting">{getTimeGreeting(lang)}</h1>
+        <div className="ov-hero-roles">{identity.roles}</div>
+        <p className="ov-hero-tagline">{identity.tagline}</p>
 
-      {/* 4 Bold KPI Cards (Staggered Spring Animation + Moorly Oceanic Gradients) */}
+        <div className="ov-hero-links-row">
+          <div className="ov-social-strip">
+            <a href={identity.portfolioUrl} target="_blank" rel="noreferrer" className="ov-social-pill">
+              <FiGlobe /> Portfolio
+            </a>
+            <a href={developer?.linkedin || identity.linkedinUrl} target="_blank" rel="noreferrer" className="ov-social-pill">
+              <FiLinkedin /> LinkedIn
+            </a>
+            <a href={identity.githubUrl} target="_blank" rel="noreferrer" className="ov-social-pill">
+              <FiGithub /> GitHub
+            </a>
+            <a href={`mailto:${developer?.email || identity.email}`} className="ov-social-pill">
+              <FiMail /> Email
+            </a>
+          </div>
+
+          <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
+            <button type="button" className="os-icon-btn" onClick={() => onNavigate('projects')}>
+              <FiLayers /> Explore All 17+ Projects <FiArrowUpRight />
+            </button>
+            <button type="button" className="os-icon-btn" onClick={() => onOpenLab('nexus')}>
+              <FiCpu /> Open AI &amp; Code Lab
+            </button>
+          </div>
+        </div>
+      </motion.div>
+
+      {/* 2. 4 BOLD KPI CARDS (STAGGERED SPRING + MOORLY/CILVO PALETTE) */}
       <div className="ov-kpi-grid">
         {[
-          { cls: 'kpi-1', label: 'Academic Distinction', icon: <FiAward />, val: '3.96 / 4.0', foot: 'Very Great Distinction • Presidential Merit' },
-          { cls: 'kpi-2', label: 'Systems Shipped', icon: <FiLayers />, val: '20+ Apps', foot: '5 Flagship Full-Stack & Data Platforms' },
-          { cls: 'kpi-3', label: 'Engineering Experience', icon: <FiClock />, val: '3+ Years', foot: 'MERN • Next.js • Python • WebGL 3D' },
-          { cls: 'kpi-4', label: 'Performance Target', icon: <FiZap />, val: '99.9%', foot: '< 42ms API Latency • Production Ready' },
+          { cls: 'kpi-1', label: 'Academic GPA (2026)', icon: <FiAward />, val: '3.92 / 4.00', foot: 'Admas University • Major 3.96 GPA' },
+          { cls: 'kpi-2', label: '2026 & Flagship Suite', icon: <FiLayers />, val: '17+ Systems', foot: '4 Flagships + 13 Projects of 2026' },
+          { cls: 'kpi-3', label: 'Multi-Domain Stack', icon: <FiClock />, val: '7 Domains', foot: 'Full-Stack • Data • AI • Cyber • DB • Net • ERP' },
+          { cls: 'kpi-4', label: 'Recognition & Impact', icon: <FiZap />, val: 'Tech Expo', foot: 'Somaliland Tech Expo • ISB & SomDev' },
         ].map((kpi, idx) => (
           <motion.div
             key={kpi.label}
             className={`ov-kpi-card ${kpi.cls}`}
             initial={{ opacity: 0, y: 18, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.42, delay: idx * 0.07, ease: [0.16, 1, 0.3, 1] }}
+            transition={{ duration: 0.42, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -5, scale: 1.015 }}
             whileTap={{ scale: 0.98 }}
           >
@@ -124,9 +197,116 @@ export default function WorkspaceOverview({
         ))}
       </div>
 
-      {/* Main Bento Row: Moorly SVG Career Voyage + Live 3D WebGL Neural Core */}
+      {/* 3. ABOUT ME + MISSION + EDUCATION + PHILOSOPHY */}
+      <div className="ov-about-mission-grid">
+        <motion.div
+          className="os-card"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.1 }}
+        >
+          <div className="os-card-head">
+            <div>
+              <h2 className="os-card-title">About Me &amp; Long-Term Vision</h2>
+              <p className="os-card-sub">Software Engineer &amp; Technologist from Hargeisa, Somaliland</p>
+            </div>
+            <span className="os-brand-tag">EXECUTIVE BIO</span>
+          </div>
+
+          {aboutParagraphs.map((para, i) => (
+            <p key={i} className="ov-bio-para">{para}</p>
+          ))}
+          <p className="ov-bio-para" style={{ color: 'var(--os-accent-bright)', fontWeight: 600 }}>
+            {identity.vision}
+          </p>
+        </motion.div>
+
+        <motion.div
+          className="os-card"
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.16 }}
+          style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}
+        >
+          <div>
+            <div className="os-card-head">
+              <div>
+                <h2 className="os-card-title">Mission, Education &amp; Philosophy</h2>
+                <p className="os-card-sub">Purpose-driven software engineering</p>
+              </div>
+              <span className="os-brand-tag">CLASS OF 2026</span>
+            </div>
+
+            <div className="ov-mission-box">
+              <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code, monospace)', color: 'var(--os-accent-bright)', fontWeight: 800, marginBottom: 4 }}>
+                MY MISSION
+              </div>
+              <div style={{ fontSize: '0.86rem', lineHeight: 1.6, color: 'var(--os-text)' }}>
+                {identity.mission}
+              </div>
+            </div>
+
+            <div
+              style={{
+                padding: '14px 16px',
+                borderRadius: 14,
+                background: 'var(--os-bg)',
+                border: '1px solid var(--os-border)',
+                marginBottom: 14,
+              }}
+            >
+              <div style={{ fontSize: '0.7rem', fontFamily: 'var(--font-code, monospace)', color: 'var(--os-accent)', fontWeight: 700 }}>
+                EDUCATION • {education.location.toUpperCase()}
+              </div>
+              <div style={{ fontSize: '0.92rem', fontWeight: 800, color: 'var(--os-text)', marginTop: 4 }}>
+                {education.institution} — {education.degree}
+              </div>
+              <div style={{ fontSize: '0.78rem', color: 'var(--os-text-secondary)', marginTop: 4 }}>
+                Graduation Year: <strong>{education.graduationYear}</strong> • {education.achievement}
+              </div>
+            </div>
+          </div>
+
+          <div className="ov-philosophy-quote">
+            <FiStar style={{ color: '#F59E0B', fontSize: '1.3rem', flexShrink: 0 }} />
+            <span>&ldquo;{identity.philosophy}&rdquo;</span>
+          </div>
+        </motion.div>
+      </div>
+
+      {/* 4. WHAT I DO — ALL 7 CORE CAPABILITIES */}
+      <div className="os-card" style={{ marginBottom: 20 }}>
+        <div className="os-card-head">
+          <div>
+            <h2 className="os-card-title">What I Do — 7 Core Engineering Capabilities</h2>
+            <p className="os-card-sub">End-to-end delivery from full-stack apps and databases to networking, CCTV, AI &amp; analytics</p>
+          </div>
+          <button type="button" className="os-icon-btn" onClick={() => onNavigate('services')}>
+            Services &amp; Collaboration <FiArrowUpRight />
+          </button>
+        </div>
+
+        <div className="ov-whatido-grid" style={{ marginBottom: 0 }}>
+          {whatIDo.map((item, idx) => (
+            <motion.div
+              key={item.id}
+              className="ov-whatido-card"
+              style={{ '--card-accent': item.accent }}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: idx * 0.04 }}
+              whileHover={{ y: -5 }}
+            >
+              <div className="ov-whatido-icon">{WHAT_I_DO_ICONS[item.id] || <FiCompass />}</div>
+              <h3 className="ov-whatido-title">{item.title}</h3>
+              <p className="ov-whatido-desc">{item.desc}</p>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* 5. ANIMATED SVG CAREER VOYAGE + 3D WEBGL NEURAL CORE */}
       <div className="ov-bento-grid">
-        {/* Left: Animated SVG Career Voyage Path */}
         <div className="os-card">
           <div className="os-card-head">
             <div>
@@ -146,7 +326,6 @@ export default function WorkspaceOverview({
                 </linearGradient>
               </defs>
 
-              {/* Dashed Base Route */}
               <path
                 d="M 40 94 C 130 94, 180 42, 260 42 C 340 42, 370 78, 440 74 C 520 70, 550 26, 640 26"
                 fill="none"
@@ -155,7 +334,6 @@ export default function WorkspaceOverview({
                 strokeDasharray="6 6"
               />
 
-              {/* Animated Glowing Active Path */}
               <motion.path
                 d="M 40 94 C 130 94, 180 42, 260 42 C 340 42, 370 78, 440 74 C 520 70, 550 26, 640 26"
                 fill="none"
@@ -167,7 +345,6 @@ export default function WorkspaceOverview({
                 transition={{ duration: 0.75, ease: [0.16, 1, 0.3, 1] }}
               />
 
-              {/* Milestone Nodes */}
               {VOYAGE_STOPS.map((stop, idx) => {
                 const reached = idx <= activeStop
                 const isCurrent = idx === activeStop
@@ -235,7 +412,7 @@ export default function WorkspaceOverview({
           </div>
         </div>
 
-        {/* Right: Embedded True WebGL 3D Neural Core */}
+        {/* Embedded True WebGL 3D Neural Core */}
         <div className="os-card" style={{ display: 'flex', flexDirection: 'column', justifyContent: 'space-between' }}>
           <div className="os-card-head" style={{ marginBottom: 4 }}>
             <div>
@@ -253,27 +430,151 @@ export default function WorkspaceOverview({
         </div>
       </div>
 
-      {/* Bottom Bento Row: Architecture Capability Curve + Quick Executive Actions */}
+      {/* 6. 2026 SOFTWARE DEVELOPMENT PROJECTS COLLECTION (ALL 13 SYSTEMS) */}
+      <div className="os-card" style={{ marginBottom: 20 }}>
+        <div className="os-card-head">
+          <div>
+            <h2 className="os-card-title">2026 Software Development Collection (13 Systems)</h2>
+            <p className="os-card-sub">A comprehensive collection of practical systems engineered for 2026 — click any to explore in Projects</p>
+          </div>
+          <button type="button" className="os-cta-btn" onClick={() => onNavigate('projects')}>
+            View Full Projects Hub <FiArrowUpRight />
+          </button>
+        </div>
+
+        <div className="ov-2026-grid">
+          {projects2026.map((proj, idx) => (
+            <motion.button
+              key={proj.slug}
+              type="button"
+              className="ov-2026-tile"
+              style={{ '--tile-accent': proj.accent }}
+              onClick={() => onNavigate('projects')}
+              initial={{ opacity: 0, y: 10 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: idx * 0.025 }}
+              whileHover={{ y: -3 }}
+              whileTap={{ scale: 0.97 }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', width: '100%', alignItems: 'center' }}>
+                <span className="ov-2026-num">#{proj.number}</span>
+                <FiArrowUpRight style={{ fontSize: '0.8rem', color: 'var(--os-text-muted)' }} />
+              </div>
+              <div className="ov-2026-name">{proj.title}</div>
+              <div className="ov-2026-cat">{proj.category}</div>
+            </motion.button>
+          ))}
+        </div>
+      </div>
+
+      {/* 7. ACHIEVEMENTS (7) + CURRENTLY LEARNING (7) + LANGUAGES + COLLABORATE */}
+      <div className="ov-dual-list-grid">
+        <div className="os-card">
+          <div className="os-card-head">
+            <div>
+              <h2 className="os-card-title">Key Achievements &amp; Recognition</h2>
+              <p className="os-card-sub">Academic honors, Somaliland Tech Expo, ISB, Odoo ERP &amp; SomDev</p>
+            </div>
+            <span className="os-brand-tag">7 MILESTONES</span>
+          </div>
+
+          <ul className="ov-ach-list">
+            {achievements.map((item, i) => (
+              <li key={i} className="ov-ach-item">
+                <FiAward style={{ color: i === 3 ? '#F59E0B' : 'var(--os-accent-bright)', flexShrink: 0, marginTop: 2 }} />
+                <span>{item}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="os-card" style={{ display: 'flex', flexDirection: 'column', gap: 18 }}>
+          <div>
+            <div className="os-card-head" style={{ marginBottom: 12 }}>
+              <div>
+                <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <FiTrendingUp style={{ color: 'var(--os-accent-bright)' }} /> Currently Learning &amp; Improving
+                </h2>
+                <p className="os-card-sub">Continuous engineering &amp; enterprise growth</p>
+              </div>
+            </div>
+            <div className="ov-learning-pills">
+              {currentlyLearning.map((topic) => (
+                <span key={topic} className="ov-learning-pill">
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--os-accent-bright)' }} />
+                  {topic}
+                </span>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-code, monospace)', color: 'var(--os-accent)', fontWeight: 700, marginBottom: 8 }}>
+              LANGUAGES SPOKEN
+            </div>
+            <div className="ov-lang-bars">
+              {languagesSpoken.map((l) => (
+                <div
+                  key={l.name}
+                  style={{
+                    padding: '10px 12px',
+                    borderRadius: 12,
+                    background: 'var(--os-bg)',
+                    border: '1px solid var(--os-border)',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.8rem', fontWeight: 700, marginBottom: 6 }}>
+                    <span>{l.name}</span>
+                    <span style={{ color: 'var(--os-accent-bright)' }}>{l.level}</span>
+                  </div>
+                  <div style={{ height: 5, borderRadius: 999, background: 'rgba(148,163,184,0.16)', overflow: 'hidden' }}>
+                    <div style={{ width: `${l.pct}%`, height: '100%', background: 'var(--os-accent-bright)', borderRadius: 999 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-code, monospace)', color: 'var(--os-accent)', fontWeight: 700, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+              <FiUsers /> OPEN TO COLLABORATE ON
+            </div>
+            <div className="ov-learning-pills" style={{ marginBottom: 0 }}>
+              {collaborateOpenTo.map((item) => (
+                <button
+                  key={item}
+                  type="button"
+                  className="ov-learning-pill"
+                  style={{ cursor: 'pointer' }}
+                  onClick={() => onNavigate('contact')}
+                >
+                  {item}
+                </button>
+              ))}
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 8. BOTTOM ROW: VELOCITY WAVE CHART + QUICK ACTIONS */}
       <div className="ov-bottom-grid">
-        {/* Left: Core Stack Strength Area Visual */}
         <div className="os-card">
           <div className="os-card-head">
             <div>
               <h2 className="os-card-title">Core Engineering Stack &amp; Velocity</h2>
-              <p className="os-card-sub">Production proficiency across Full-Stack, Data &amp; Cloud Systems</p>
+              <p className="os-card-sub">Full-Stack (React/Node/Django), Databases (SQL/NoSQL), Data Analytics &amp; Networking</p>
             </div>
             <button type="button" className="os-icon-btn" onClick={() => onNavigate('skills')}>
               Inspect 3D Constellation <FiArrowUpRight />
             </button>
           </div>
 
-          {/* Moorly-Style Glowing Oceanic Wave Area Chart */}
           <div style={{ marginBottom: 14, borderRadius: 14, background: 'var(--os-bg)', border: '1px solid var(--os-border)', padding: '12px 14px 4px' }}>
             <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 6 }}>
               <span style={{ fontSize: '0.72rem', fontFamily: 'var(--font-code, monospace)', color: 'var(--os-accent)' }}>
                 DELIVERY VELOCITY • 2022–2026
               </span>
-              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#2DD4BF' }}>+148% Output</span>
+              <span style={{ fontSize: '0.74rem', fontWeight: 700, color: '#2DD4BF' }}>17+ Production Systems</span>
             </div>
             <svg viewBox="0 0 520 84" style={{ width: '100%', height: 74, overflow: 'visible' }}>
               <defs>
@@ -305,10 +606,10 @@ export default function WorkspaceOverview({
 
           <div className="ov-stack-grid">
             {[
-              { name: 'React / Next.js / Three.js', pct: 94, color: '#14B8A6' },
-              { name: 'Node.js / Express / Socket.io', pct: 92, color: '#3B82F6' },
-              { name: 'MongoDB / PostgreSQL / Redis', pct: 89, color: '#8B5CF6' },
-              { name: 'Python / Pandas / AI & BI', pct: 88, color: '#F59E0B' },
+              { name: 'React / Node / Express / Django', pct: 94, color: '#14B8A6' },
+              { name: 'MongoDB / PostgreSQL / MySQL / SQL Server', pct: 91, color: '#38BDF8' },
+              { name: 'Python / SQL / Excel / Data Analytics', pct: 89, color: '#F59E0B' },
+              { name: 'Networking / CCTV / Odoo ERP / Security', pct: 87, color: '#34D399' },
             ].map((bar) => (
               <div
                 key={bar.name}
@@ -319,7 +620,7 @@ export default function WorkspaceOverview({
                   border: '1px solid var(--os-border)',
                 }}
               >
-                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.82rem', fontWeight: 700, marginBottom: 8 }}>
+                <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem', fontWeight: 700, marginBottom: 8 }}>
                   <span>{bar.name}</span>
                   <span style={{ color: bar.color, fontFamily: 'var(--font-code, monospace)' }}>{bar.pct}%</span>
                 </div>
@@ -334,18 +635,8 @@ export default function WorkspaceOverview({
               </div>
             ))}
           </div>
-
-          <div style={{ display: 'flex', gap: 10, marginTop: 16, flexWrap: 'wrap' }}>
-            <a href={developer?.github || 'https://github.com/HassanAbdikadir'} target="_blank" rel="noreferrer" className="os-icon-btn" style={{ textDecoration: 'none' }}>
-              <FiGithub /> GitHub Profile
-            </a>
-            <a href={developer?.linkedin || 'https://linkedin.com/in/hassanabdikadir'} target="_blank" rel="noreferrer" className="os-icon-btn" style={{ textDecoration: 'none' }}>
-              <FiLinkedin /> LinkedIn Profile
-            </a>
-          </div>
         </div>
 
-        {/* Right: Quick Executive Actions (Cilvo "Today" Panel) */}
         <div className="os-card">
           <div className="os-card-head">
             <div>
@@ -359,8 +650,8 @@ export default function WorkspaceOverview({
               <div className="ov-check-left">
                 <div className="ov-check-icon"><FiLayers /></div>
                 <div>
-                  <div className="ov-check-title">Explore Project Pipeline &amp; Quote Slider</div>
-                  <div className="ov-check-desc">6 production systems + live interactive estimator</div>
+                  <div className="ov-check-title">Explore 4 Flagships + 13 Projects of 2026</div>
+                  <div className="ov-check-desc">FullStack Academy, Data Ray, SomBill POS, MaamulHR &amp; more</div>
                 </div>
               </div>
               <FiArrowUpRight />
@@ -370,8 +661,8 @@ export default function WorkspaceOverview({
               <div className="ov-check-left">
                 <div className="ov-check-icon"><FiPlay /></div>
                 <div>
-                  <div className="ov-check-title">View 3.96 GPA Degree &amp; Graduation Video</div>
-                  <div className="ov-check-desc">Admas University Presidential Merit Award 2026</div>
+                  <div className="ov-check-title">View 3.92 GPA Degree, Odoo ERP &amp; Video</div>
+                  <div className="ov-check-desc">Admas University 2026 + Training &amp; Enterprise Software</div>
                 </div>
               </div>
               <FiArrowUpRight />
@@ -392,7 +683,7 @@ export default function WorkspaceOverview({
               <div className="ov-check-left">
                 <div className="ov-check-icon"><FiCalendar /></div>
                 <div>
-                  <div className="ov-check-title">Hire Hassan or Start a Project</div>
+                  <div className="ov-check-title">Hire Hassan or Start a Collaboration</div>
                   <div className="ov-check-desc">Direct email, WhatsApp &amp; instant scope call</div>
                 </div>
               </div>

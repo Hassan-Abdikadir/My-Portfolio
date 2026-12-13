@@ -1,14 +1,30 @@
-import { useState } from 'react'
+import { useState, useMemo } from 'react'
 import { motion } from 'framer-motion'
-import { FiCheck, FiGithub, FiExternalLink, FiSliders, FiArrowUpRight, FiX, FiLayers } from 'react-icons/fi'
+import {
+  FiCheck, FiGithub, FiExternalLink, FiSliders, FiArrowUpRight,
+  FiX, FiLayers, FiSearch, FiStar, FiAward, FiCpu
+} from 'react-icons/fi'
+import { hassanMasterProfile } from '../../constants/profileMasterData'
 
-const FILTER_TABS = ['All', 'FullStack App', 'Data & AI', 'System', 'Web Platform']
+const COLLECTION_FILTERS = [
+  'All',
+  'Enterprise / ERP',
+  'Management System',
+  'SaaS / Commerce',
+  'AI & Security',
+  'Networking',
+  'Education & Data',
+]
 
 /**
- * Cilvo "Install Projects" Pipeline Cards + Moorly Live Interactive Quote Slider
+ * Page 2: Projects Hub
+ * - 4 Featured Flagship Initiatives (FullStack Academy, Data Ray, Portfolio, Edu/Mgmt Systems)
+ * - Complete 2026 Collection (All 13 Projects with search, category filter & inspection modal)
+ * - Live Interactive Quote & Scope Estimator Slider
  */
 export default function WorkspaceProjects({ projects = [], onNavigate, onSliderTick }) {
   const [filter, setFilter] = useState('All')
+  const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(null)
 
   // Moorly-style interactive project scope & budget slider state
@@ -18,106 +34,233 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
 
   const estimatedBudget = modulesCount * 650 + weeks * 350 + (includeAI ? 900 : 0)
 
-  const filtered = filter === 'All' ? projects : projects.filter((p) => p.category === filter)
+  const { featuredInitiatives, projects2026, identity } = hassanMasterProfile
+
+  const filtered2026 = useMemo(() => {
+    const q = search.trim().toLowerCase()
+    return projects2026.filter((p) => {
+      const matchCat = filter === 'All' || p.category === filter
+      const matchSearch =
+        !q ||
+        p.title.toLowerCase().includes(q) ||
+        p.tagline.toLowerCase().includes(q) ||
+        p.desc.toLowerCase().includes(q) ||
+        p.tech.some((t) => t.toLowerCase().includes(q))
+      return matchCat && matchSearch
+    })
+  }, [projects2026, filter, search])
+
+  // Look up matching deep case study from portfolioData if available
+  const openModalWithDetails = (item) => {
+    const matched = projects.find(
+      (p) => p.id === item.id || p.id === item.slug || p.title.toLowerCase() === item.title.toLowerCase()
+    )
+    setSelected({
+      title: item.title,
+      subtitle: item.role || item.tagline || item.subtitle,
+      category: item.category,
+      description: item.summary || item.desc || item.description,
+      longDesc: matched?.longDesc || item.desc || item.summary,
+      highlights: item.highlights || [],
+      tech: item.tech || matched?.tech || [],
+      github: matched?.github || identity.githubUrl,
+      live: matched?.live || null,
+      caseStudy: matched?.caseStudy || null,
+      accent: item.accent || '#14B8A6',
+    })
+  }
 
   return (
     <div>
-      {/* Header + Filter Pills */}
+      {/* Page Header */}
       <div className="ov-header">
         <div>
-          <h1 className="ov-greeting">Projects Pipeline</h1>
+          <h1 className="ov-greeting">Featured Projects &amp; 2026 Collection</h1>
           <p className="ov-sub">
-            {filtered.length} production systems • Click any card to inspect architecture &amp; benchmarks
+            4 Flagship Initiatives + 13 Software Development Projects for 2026 — Click any card for architecture &amp; specs
           </p>
         </div>
 
-        <div className="os-pill-tabs">
-          {FILTER_TABS.map((tab) => (
-            <button
-              key={tab}
-              type="button"
-              className={`os-pill-tab ${filter === tab ? 'active' : ''}`}
-              onClick={() => setFilter(tab)}
-            >
-              {filter === tab && <span className="os-pill-active-bg" />}
-              {tab}
-            </button>
-          ))}
+        <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+          <a
+            href={identity.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="os-icon-btn"
+            style={{ textDecoration: 'none' }}
+          >
+            <FiGithub /> Explore GitHub Repositories
+          </a>
+          <button type="button" className="os-cta-btn" onClick={() => onNavigate?.('contact')}>
+            Build a System With Me <FiArrowUpRight />
+          </button>
         </div>
       </div>
 
-      {/* Cilvo-Style 3-Column Project Pipeline Cards with Spring Stagger */}
-      <div className="pipe-grid">
-        {filtered.map((proj, idx) => (
+      {/* SECTION A: 4 FEATURED FLAGSHIP INITIATIVES */}
+      <div style={{ marginBottom: 12, display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
+        <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+          <FiAward style={{ color: '#F59E0B', fontSize: '1.1rem' }} />
+          <h2 className="os-card-title" style={{ fontSize: '1.12rem' }}>Featured Flagship Platforms (4 Core Initiatives)</h2>
+        </div>
+        <span className="os-brand-tag">FOUNDER &amp; ARCHITECT</span>
+      </div>
+
+      <div className="proj-featured-grid">
+        {featuredInitiatives.map((feat, idx) => (
           <motion.div
-            key={proj.id}
-            className="pipe-card"
-            onClick={() => setSelected(proj)}
-            initial={{ opacity: 0, y: 18, scale: 0.97 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.36, delay: idx * 0.055, ease: [0.16, 1, 0.3, 1] }}
-            whileHover={{ y: -6, scale: 1.01 }}
-            whileTap={{ scale: 0.98 }}
+            key={feat.id}
+            className="proj-featured-card"
+            style={{ '--feat-accent': feat.accent }}
+            onClick={() => openModalWithDetails(feat)}
+            initial={{ opacity: 0, y: 18 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
+            whileHover={{ y: -6 }}
+            whileTap={{ scale: 0.985 }}
           >
             <div className="pipe-card-top">
               <div>
-                <h3 className="pipe-title">{proj.title}</h3>
-                <p className="pipe-sub">{proj.subtitle}</p>
+                <div className="proj-feat-role">{feat.role}</div>
+                <h3 className="pipe-title" style={{ fontSize: '1.08rem', marginTop: 4 }}>{feat.title}</h3>
               </div>
-              <span className="pipe-badge">{proj.flagship ? '★ Flagship' : proj.category}</span>
+              <span className="pipe-badge">
+                <FiStar style={{ marginRight: 4, verticalAlign: '-1px' }} />
+                {feat.category}
+              </span>
             </div>
 
-            <p style={{ fontSize: '0.8rem', color: 'var(--os-text-secondary)', lineHeight: 1.55, margin: 0 }}>
-              {proj.description.slice(0, 128)}...
+            <p style={{ fontSize: '0.84rem', color: 'var(--os-text-secondary)', lineHeight: 1.6, margin: 0 }}>
+              {feat.summary}
             </p>
 
-            {/* 4-Stage Delivery Stepper (Cilvo Signature) */}
-            <div className="pipe-stepper">
-              {['Design', 'Build', 'Security', 'Scale'].map((stage) => (
-                <div key={stage} className="pipe-step">
-                  <span className="pipe-step-dot"><FiCheck /></span>
-                  <span>{stage}</span>
-                </div>
+            <ul className="proj-feat-list">
+              {feat.highlights.map((h) => (
+                <li key={h}>
+                  <FiCheck style={{ color: feat.accent, flexShrink: 0, marginTop: 3 }} />
+                  <span>{h}</span>
+                </li>
               ))}
-            </div>
+            </ul>
 
-            <div className="pipe-tags">
-              {proj.tech.slice(0, 4).map((t) => (
+            <div className="pipe-tags" style={{ marginTop: 'auto' }}>
+              {feat.tech.map((t) => (
                 <span key={t} className="pipe-tag">{t}</span>
               ))}
-              {proj.tech.length > 4 && <span className="pipe-tag">+{proj.tech.length - 4}</span>}
             </div>
 
-            <div className="pipe-footer">
-              <span>Inspect Architecture</span>
-              <div style={{ display: 'flex', gap: 10 }}>
-                <a
-                  href={proj.github}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={(e) => e.stopPropagation()}
-                  style={{ color: 'var(--os-text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4, textDecoration: 'none' }}
-                >
-                  <FiGithub /> Repo
-                </a>
-                {proj.live && proj.live !== proj.github && (
-                  <a
-                    href={proj.live}
-                    target="_blank"
-                    rel="noreferrer"
-                    onClick={(e) => e.stopPropagation()}
-                    style={{ color: 'var(--os-accent)', display: 'inline-flex', alignItems: 'center', gap: 4, textDecoration: 'none' }}
-                  >
-                    <FiExternalLink /> Live
-                  </a>
-                )}
-              </div>
+            <div className="pipe-footer" style={{ paddingTop: 8, borderTop: '1px solid var(--os-border)' }}>
+              <span>Inspect Deep Architecture</span>
+              <FiArrowUpRight />
             </div>
           </motion.div>
         ))}
       </div>
 
-      {/* Moorly-Style Live Interactive Project Quote & Scope Slider */}
+      {/* SECTION B: COMPLETE 2026 SOFTWARE DEVELOPMENT COLLECTION (ALL 13 PROJECTS) */}
+      <div className="os-card" style={{ marginBottom: 24 }}>
+        <div className="os-card-head" style={{ marginBottom: 14 }}>
+          <div>
+            <h2 className="os-card-title" style={{ fontSize: '1.15rem', display: 'flex', alignItems: 'center', gap: 8 }}>
+              <FiCpu style={{ color: 'var(--os-accent-bright)' }} /> 2026 Software Development Projects ({filtered2026.length} / {projects2026.length})
+            </h2>
+            <p className="os-card-sub">
+              A collection of my software development projects for 2026 — spanning ERP, POS, HR, AI, Cybersecurity, Networking &amp; Data
+            </p>
+          </div>
+          <span className="os-brand-tag">2026 ROADMAP &amp; BUILDS</span>
+        </div>
+
+        {/* Search + Category Filter Pills */}
+        <div className="proj-search-bar">
+          <div className="proj-search-wrap">
+            <FiSearch className="proj-search-icon" />
+            <input
+              type="text"
+              className="proj-search-input"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Search 2026 projects by name, domain, or tech (e.g. POS, AI, Go, ERP)..."
+            />
+          </div>
+
+          <div className="os-pill-tabs">
+            {COLLECTION_FILTERS.map((tab) => (
+              <button
+                key={tab}
+                type="button"
+                className={`os-pill-tab ${filter === tab ? 'active' : ''}`}
+                onClick={() => setFilter(tab)}
+              >
+                {filter === tab && <span className="os-pill-active-bg" />}
+                {tab}
+              </button>
+            ))}
+          </div>
+        </div>
+
+        {/* 13 Project Pipeline Cards */}
+        <div className="pipe-grid" style={{ marginBottom: 0 }}>
+          {filtered2026.map((proj, idx) => (
+            <motion.div
+              key={proj.slug}
+              className="pipe-card"
+              onClick={() => openModalWithDetails(proj)}
+              initial={{ opacity: 0, y: 16, scale: 0.97 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.34, delay: idx * 0.035, ease: [0.16, 1, 0.3, 1] }}
+              whileHover={{ y: -6, scale: 1.01 }}
+              whileTap={{ scale: 0.98 }}
+            >
+              <div className="pipe-card-top">
+                <div>
+                  <span style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code, monospace)', fontWeight: 800, color: proj.accent }}>
+                    PROJECT #{proj.number}
+                  </span>
+                  <h3 className="pipe-title" style={{ marginTop: 2 }}>{proj.title}</h3>
+                  <p className="pipe-sub">{proj.tagline}</p>
+                </div>
+                <span className="pipe-badge">{proj.category}</span>
+              </div>
+
+              <p style={{ fontSize: '0.8rem', color: 'var(--os-text-secondary)', lineHeight: 1.55, margin: 0 }}>
+                {proj.desc}
+              </p>
+
+              {/* 4-Stage Delivery Stepper */}
+              <div className="pipe-stepper">
+                {['Design', 'Build', 'Security', 'Scale'].map((stage) => (
+                  <div key={stage} className="pipe-step">
+                    <span className="pipe-step-dot"><FiCheck /></span>
+                    <span>{stage}</span>
+                  </div>
+                ))}
+              </div>
+
+              <div className="pipe-tags">
+                {proj.tech.map((t) => (
+                  <span key={t} className="pipe-tag">{t}</span>
+                ))}
+              </div>
+
+              <div className="pipe-footer">
+                <span>View Specifications</span>
+                <a
+                  href={identity.githubUrl}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={(e) => e.stopPropagation()}
+                  style={{ color: 'var(--os-text-secondary)', display: 'inline-flex', alignItems: 'center', gap: 4, textDecoration: 'none' }}
+                >
+                  <FiGithub /> GitHub
+                </a>
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* SECTION C: MOORLY LIVE INTERACTIVE QUOTE & SCOPE SLIDER */}
       <div className="os-card">
         <div className="os-card-head">
           <div>
@@ -193,7 +336,7 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
             </div>
             <div className="quote-summary-row">
               <span>Architecture</span>
-              <strong>MERN / Next.js + Cloud</strong>
+              <strong>React / Node / Django + SQL/NoSQL</strong>
             </div>
             <div className="quote-summary-row">
               <span>Modules Included</span>
@@ -220,16 +363,17 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
         </div>
       </div>
 
-      {/* Case Study Slide-Over Modal */}
+      {/* Case Study / System Inspection Modal */}
       {selected && (
         <div className="lab-modal-backdrop" onClick={() => setSelected(null)}>
           <div
             className="os-card"
-            style={{ width: 'min(760px, 95vw)', maxHeight: '86vh', overflowY: 'auto' }}
+            style={{ width: 'min(780px, 95vw)', maxHeight: '86vh', overflowY: 'auto' }}
             onClick={(e) => e.stopPropagation()}
           >
             <div className="os-card-head">
               <div>
+                <span className="os-brand-tag" style={{ marginBottom: 6, display: 'inline-block' }}>{selected.category}</span>
                 <h2 className="os-card-title" style={{ fontSize: '1.3rem' }}>{selected.title}</h2>
                 <p className="os-card-sub">{selected.subtitle}</p>
               </div>
@@ -238,9 +382,25 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
               </button>
             </div>
 
-            <p style={{ fontSize: '0.9rem', lineHeight: 1.65, color: 'var(--os-text-secondary)', marginBottom: 18 }}>
+            <p style={{ fontSize: '0.9rem', lineHeight: 1.65, color: 'var(--os-text-secondary)', marginBottom: 16 }}>
               {selected.longDesc || selected.description}
             </p>
+
+            {selected.highlights?.length > 0 && (
+              <div style={{ marginBottom: 18 }}>
+                <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-code, monospace)', color: 'var(--os-accent)', fontWeight: 700, marginBottom: 8 }}>
+                  KEY FEATURES &amp; OBJECTIVES
+                </div>
+                <ul className="proj-feat-list">
+                  {selected.highlights.map((h) => (
+                    <li key={h}>
+                      <FiCheck style={{ color: selected.accent, flexShrink: 0, marginTop: 3 }} />
+                      <span>{h}</span>
+                    </li>
+                  ))}
+                </ul>
+              </div>
+            )}
 
             {selected.caseStudy?.architecture && (
               <div className="case-arch-grid" style={{ marginBottom: 18 }}>
@@ -263,32 +423,23 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
               </div>
             )}
 
-            {selected.caseStudy?.benchmarks && (
-              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap', marginBottom: 18 }}>
-                {selected.caseStudy.benchmarks.map((b) => (
-                  <div
-                    key={b.label}
-                    style={{
-                      padding: '8px 14px',
-                      borderRadius: 12,
-                      background: 'var(--os-accent-soft)',
-                      color: 'var(--os-accent)',
-                      fontSize: '0.8rem',
-                      fontWeight: 700,
-                    }}
-                  >
-                    {b.label}: {b.value}
-                  </div>
-                ))}
-              </div>
-            )}
+            <div className="pipe-tags" style={{ marginBottom: 18 }}>
+              {selected.tech.map((t) => (
+                <span key={t} className="pipe-tag">{t}</span>
+              ))}
+            </div>
 
             <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
               <a href={selected.github} target="_blank" rel="noreferrer" className="os-cta-btn" style={{ textDecoration: 'none' }}>
                 <FiGithub /> View Source on GitHub
               </a>
+              {selected.live && selected.live !== selected.github && (
+                <a href={selected.live} target="_blank" rel="noreferrer" className="os-icon-btn" style={{ textDecoration: 'none' }}>
+                  <FiExternalLink /> Live Preview
+                </a>
+              )}
               <button type="button" className="os-icon-btn" onClick={() => setSelected(null)}>
-                <FiLayers /> Back to Pipeline
+                <FiLayers /> Back to Projects
               </button>
             </div>
           </div>

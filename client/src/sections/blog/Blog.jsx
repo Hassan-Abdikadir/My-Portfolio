@@ -1,7 +1,9 @@
-import { useState, useEffect } from 'react'
+import { useState, useEffect, useMemo } from 'react'
+import { motion } from 'framer-motion'
 import { useInView } from 'react-intersection-observer'
-import { FiClock, FiArrowRight, FiBookOpen, FiBookmark, FiZap, FiCpu } from 'react-icons/fi'
+import { FiClock, FiArrowRight, FiBookOpen, FiBookmark, FiZap, FiCpu, FiSearch, FiStar } from 'react-icons/fi'
 import ArticleModal from '../../components/ui/ArticleModal'
+import { hassanMasterProfile } from '../../constants/profileMasterData'
 import './Blog.css'
 
 /* ── Category SVG Illustrations ───────────────────────────── */
@@ -272,7 +274,22 @@ export default function Blog({ articles = [], t, lang }) {
   const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
   const [activeArticle, setActiveArticle] = useState(null)
   const [selectedTag, setSelectedTag] = useState('All')
-  const [bookmarkedMap, setBookmarkedMap] = useState({})
+  const [searchQuery, setSearchQuery] = useState('')
+  const [savedOnly, setSavedOnly] = useState(false)
+  const [bookmarkedMap, setBookmarkedMap] = useState(() => {
+    try {
+      const saved = localStorage.getItem('hassan_saved_articles')
+      return saved ? JSON.parse(saved) : {}
+    } catch {
+      return {}
+    }
+  })
+
+  const allArticles = useMemo(() => {
+    const extras = hassanMasterProfile.extraArticles || []
+    const seen = new Set(extras.map((a) => a.id))
+    return [...extras, ...articles.filter((a) => !seen.has(a.id))]
+  }, [articles])
 
   useEffect(() => {
     const onOpenArticle = (e) => {
@@ -284,14 +301,37 @@ export default function Blog({ articles = [], t, lang }) {
 
   const toggleBookmark = (e, id) => {
     e.stopPropagation()
-    setBookmarkedMap(prev => ({ ...prev, [id]: !prev[id] }))
+    setBookmarkedMap((prev) => {
+      const next = { ...prev, [id]: !prev[id] }
+      try {
+        localStorage.setItem('hassan_saved_articles', JSON.stringify(next))
+      } catch {
+        // ignore storage errors
+      }
+      return next
+    })
   }
 
-  const tags = ['All', ...new Set(articles.map(a => a.category).filter(Boolean))]
+  const savedCount = Object.values(bookmarkedMap).filter(Boolean).length
+  const tags = ['All', ...new Set(allArticles.map((a) => a.category).filter(Boolean))]
 
-  const filteredArticles = articles.filter(a =>
-    selectedTag === 'All' || a.category === selectedTag
-  )
+  const filteredArticles = useMemo(() => {
+    const q = searchQuery.trim().toLowerCase()
+    return allArticles.filter((a, idx) => {
+      const key = a.id || idx
+      const matchTag = selectedTag === 'All' || a.category === selectedTag
+      const matchSaved = !savedOnly || Boolean(bookmarkedMap[key])
+      const matchQuery =
+        !q ||
+        (a.title || '').toLowerCase().includes(q) ||
+        (a.title_so || '').toLowerCase().includes(q) ||
+        (a.snippet || '').toLowerCase().includes(q) ||
+        (a.category || '').toLowerCase().includes(q)
+      return matchTag && matchSaved && matchQuery
+    })
+  }, [allArticles, selectedTag, savedOnly, searchQuery, bookmarkedMap])
+
+  const featuredArticle = allArticles[0]
 
   const categoryIcons = {
     'System Architecture':  <FiCpu />,
@@ -322,6 +362,62 @@ export default function Blog({ articles = [], t, lang }) {
           <p className="section-subtitle">
             Deep technical breakdowns on scalable backend systems, data analytics pipelines, MERN security, and full-stack performance tuning.
           </p>
+        </div>
+
+        {/* Featured Spotlight Article */}
+        {featuredArticle && (
+          <motion.div
+            className="exp-flagship-banner"
+            style={{ cursor: 'pointer', marginBottom: 22 }}
+            onClick={() => setActiveArticle(featuredArticle)}
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            whileHover={{ y: -4 }}
+          >
+            <div className="ov-hero-aura" aria-hidden="true" />
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', flexWrap: 'wrap', gap: 10, marginBottom: 10 }}>
+              <span className="ov-meta-chip">
+                <FiStar /> FEATURED ENGINEERING PAPER • {featuredArticle.date}
+              </span>
+              <span className="os-brand-tag">{lang === 'so' && featuredArticle.readTime_so ? featuredArticle.readTime_so : featuredArticle.readTime}</span>
+            </div>
+            <h3 className="exp-flagship-title" style={{ fontSize: '1.35rem', marginBottom: 8 }}>
+              {lang === 'so' && featuredArticle.title_so ? featuredArticle.title_so : featuredArticle.title}
+            </h3>
+            <p style={{ fontSize: '0.88rem', color: 'var(--os-text-secondary)', lineHeight: 1.6, margin: '0 0 14px', maxWidth: 820 }}>
+              {lang === 'so' && featuredArticle.snippet_so ? featuredArticle.snippet_so : featuredArticle.snippet}
+            </p>
+            <span className="os-cta-btn" style={{ width: 'fit-content' }}>
+              {lang === 'so' ? 'Akhri Maqaalka' : 'Read Full Engineering Paper'} <FiArrowRight />
+            </span>
+          </motion.div>
+        )}
+
+        {/* Search + Saved Bookmarks Bar */}
+        <div className="proj-search-bar">
+          <div className="proj-search-wrap">
+            <FiSearch className="proj-search-icon" />
+            <input
+              type="text"
+              className="proj-search-input"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
+              placeholder={lang === 'so' ? 'Raadi maqaallada (tusaale: SomBill POS, SQL, React)...' : 'Search articles by topic (e.g. SomBill POS, SQL, React, Security)...'}
+            />
+          </div>
+
+          <button
+            type="button"
+            className="os-icon-btn"
+            onClick={() => setSavedOnly((prev) => !prev)}
+            style={{
+              borderColor: savedOnly ? 'var(--os-accent-bright)' : undefined,
+              background: savedOnly ? 'var(--os-accent-soft)' : undefined,
+              color: savedOnly ? 'var(--os-accent-bright)' : undefined,
+            }}
+          >
+            <FiBookmark /> {savedOnly ? `Showing Saved (${savedCount})` : `Saved (${savedCount})`}
+          </button>
         </div>
 
         {/* Filter Bar */}
@@ -376,7 +472,7 @@ export default function Blog({ articles = [], t, lang }) {
                   <div className="banner-top-row">
                     <span className="article-badge">
                       {categoryIcons[article.category] || <FiBookOpen />}
-                      {article.category}
+                      {lang === 'so' && article.category_so ? article.category_so : article.category}
                     </span>
                     <button
                       className={`article-bookmark-btn ${isBookmarked ? 'active' : ''}`}
@@ -390,7 +486,7 @@ export default function Blog({ articles = [], t, lang }) {
                   {/* Bottom row: read time */}
                   <div className="banner-bottom-row">
                     <div className="article-time-badge">
-                      <FiClock /> {article.readTime}
+                      <FiClock /> {lang === 'so' && article.readTime_so ? article.readTime_so : article.readTime}
                     </div>
                   </div>
                 </div>
@@ -400,8 +496,8 @@ export default function Blog({ articles = [], t, lang }) {
                   <div className="article-date-row">
                     <span className="article-date-chip">{article.date}</span>
                   </div>
-                  <h3 className="article-title">{article.title}</h3>
-                  <p className="article-snippet">{article.snippet}</p>
+                  <h3 className="article-title">{lang === 'so' && article.title_so ? article.title_so : article.title}</h3>
+                  <p className="article-snippet">{lang === 'so' && article.snippet_so ? article.snippet_so : article.snippet}</p>
 
                   <div className="article-footer">
                     <div className="article-author">

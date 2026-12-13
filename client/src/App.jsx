@@ -8,12 +8,10 @@ import {
 
 import WorkspaceOverview from './sections/workspace/WorkspaceOverview'
 import WorkspaceProjects from './sections/workspace/WorkspaceProjects'
-import About from './sections/about/About'
-import Skills from './sections/skills/Skills'
-import Experience from './sections/experience/Experience'
+import WorkspaceSkills from './sections/workspace/WorkspaceSkills'
+import WorkspaceExperience from './sections/workspace/WorkspaceExperience'
+import WorkspaceCredentials from './sections/workspace/WorkspaceCredentials'
 import ServicesHiring from './sections/services/ServicesHiring'
-import Certifications from './sections/certifications/Certifications'
-import Testimonials from './sections/testimonials/Testimonials'
 import Blog from './sections/blog/Blog'
 import Contact from './sections/contact/Contact'
 import CinematicPreloader from './components/common/CinematicPreloader'
@@ -36,10 +34,10 @@ const TerminalOverlay = lazy(() => import('./sections/terminal/TerminalOverlay')
 
 const WORKSPACE_TABS = [
   { id: 'overview', label: 'Overview', labelSo: 'Guudmar', icon: <FiGrid /> },
-  { id: 'projects', label: 'Projects', labelSo: 'Mashaariic', icon: <FiLayers />, badge: '6' },
+  { id: 'projects', label: 'Projects', labelSo: 'Mashaariic', icon: <FiLayers />, badge: '17' },
   { id: 'skills', label: 'Skills & 3D', labelSo: 'Xirfadaha', icon: <FiCpu /> },
   { id: 'experience', label: 'Experience', labelSo: 'Khibrad', icon: <FiBriefcase /> },
-  { id: 'credentials', label: 'Credentials', labelSo: 'Shahaadooyin', icon: <FiAward />, badge: '3.96' },
+  { id: 'credentials', label: 'Credentials', labelSo: 'Shahaadooyin', icon: <FiAward />, badge: '3.92' },
   { id: 'services', label: 'Services', labelSo: 'Adeegyo', icon: <FiCompass /> },
   { id: 'insights', label: 'Insights', labelSo: 'Qoraallo', icon: <FiBookOpen /> },
   { id: 'contact', label: 'Contact', labelSo: 'Xiriir', icon: <FiMail /> },
@@ -54,7 +52,7 @@ function App() {
   const [labTab, setLabTab] = useState('nexus')
 
   const { lang, switchLang, t } = useLanguage()
-  const { developer, projects, skills, experiences, certifications, testimonials, articles } = usePortfolioData()
+  const { developer, projects, certifications, testimonials, articles } = usePortfolioData()
   const {
     soundEnabled,
     toggleSound,
@@ -316,25 +314,19 @@ function App() {
                 )}
 
                 {activeTab === 'skills' && (
-                  <>
-                    <About developer={developer} t={t} lang={lang} onNavigate={navigateTab} onOpenLab={openLab} />
-                    <Skills skills={skills} t={t} lang={lang} />
-                  </>
+                  <WorkspaceSkills onNavigate={navigateTab} />
                 )}
 
                 {activeTab === 'experience' && (
-                  <>
-                    <Experience experiences={experiences} t={t} lang={lang} />
-                    <Testimonials testimonials={testimonials} t={t} lang={lang} />
-                  </>
+                  <WorkspaceExperience testimonials={testimonials} onNavigate={navigateTab} />
                 )}
 
                 {activeTab === 'credentials' && (
-                  <Certifications certifications={certifications} t={t} lang={lang} />
+                  <WorkspaceCredentials certifications={certifications} t={t} lang={lang} />
                 )}
 
                 {activeTab === 'services' && (
-                  <ServicesHiring developer={developer} onOpenLab={openLab} lang={lang} />
+                  <ServicesHiring developer={developer} onOpenLab={openLab} onNavigate={navigateTab} lang={lang} />
                 )}
 
                 {activeTab === 'insights' && (

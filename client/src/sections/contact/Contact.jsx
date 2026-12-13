@@ -1,9 +1,10 @@
 import { useState } from 'react'
 import { useInView } from 'react-intersection-observer'
-import { FiMail, FiMapPin, FiPhone, FiGithub, FiLinkedin, FiSend, FiCheck } from 'react-icons/fi'
+import { FiMail, FiMapPin, FiPhone, FiGithub, FiLinkedin, FiSend, FiCheck, FiCopy, FiStar, FiUsers } from 'react-icons/fi'
 import { SiKaggle, SiDevdotto, SiLeetcode, SiStackoverflow, SiMedium, SiDiscord, SiFacebook, SiWhatsapp, SiInstagram, SiTiktok, SiTelegram, SiX, SiYoutube, SiReddit } from 'react-icons/si'
 import { toast } from 'react-toastify'
 import { sendContactMessage } from '../../services/portfolioService'
+import { hassanMasterProfile } from '../../constants/profileMasterData'
 import './Contact.css'
 
 export default function Contact({ developer = {}, t, lang }) {
@@ -11,6 +12,14 @@ export default function Contact({ developer = {}, t, lang }) {
   const [form, setForm] = useState({ name: '', email: '', subject: '', message: '' })
   const [loading, setLoading] = useState(false)
   const [sent, setSent] = useState(false)
+  const { collaborateOpenTo, identity } = hassanMasterProfile
+
+  const copyContactEmail = () => {
+    const emailToCopy = developer?.email || identity.email
+    navigator.clipboard?.writeText(emailToCopy).then(() => {
+      toast.success(`Copied ${emailToCopy} to clipboard!`)
+    }).catch(() => {})
+  }
 
   const socials = [
     { icon: <FiGithub />, label: 'GitHub', url: developer?.github || 'https://github.com/HassanAbdikadir', color: 'var(--os-text, #38BDF8)' },
@@ -200,6 +209,36 @@ export default function Contact({ developer = {}, t, lang }) {
               </span>
             </div>
 
+            {/* Quick Collaboration Intent Chips (Click to auto-fill Subject) */}
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: '0.7rem', fontFamily: 'var(--font-code)', color: 'var(--os-accent-bright)', fontWeight: 700, marginBottom: 8, display: 'flex', alignItems: 'center', gap: 6 }}>
+                <FiUsers /> QUICK SELECT TOPIC (AUTO-FILLS SUBJECT):
+              </div>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                {collaborateOpenTo.map((topic) => {
+                  const active = form.subject === topic
+                  return (
+                    <button
+                      key={topic}
+                      type="button"
+                      className="ov-learning-pill"
+                      style={{
+                        cursor: 'pointer',
+                        fontSize: '0.72rem',
+                        padding: '5px 10px',
+                        borderColor: active ? 'var(--os-accent-bright)' : undefined,
+                        background: active ? 'var(--os-accent-soft)' : undefined,
+                        color: active ? 'var(--os-accent-bright)' : undefined,
+                      }}
+                      onClick={() => setForm((f) => ({ ...f, subject: topic }))}
+                    >
+                      {topic}
+                    </button>
+                  )
+                })}
+              </div>
+            </div>
+
             {/* Live Payload Stream Inspector */}
             <div className="payload-inspector-strip">
               <div className="inspector-label font-code">// LIVE HTTP REQUEST PAYLOAD STREAM</div>
@@ -274,29 +313,77 @@ export default function Contact({ developer = {}, t, lang }) {
                 />
               </div>
 
-              <button
-                id="contact-submit"
-                type="submit"
-                className={`btn-primary submit-btn ${sent ? 'sent' : ''}`}
-                disabled={loading}
-                data-hover
-              >
-                {loading ? (
-                  <>
-                    <span className="loading-spin" /> Sending...
-                  </>
-                ) : sent ? (
-                  <>
-                    <FiCheck /> Message Sent!
-                  </>
-                ) : (
-                  <>
-                    <FiSend /> Send Message
-                  </>
-                )}
-              </button>
+              <div style={{ display: 'flex', gap: 10, flexWrap: 'wrap' }}>
+                <button
+                  id="contact-submit"
+                  type="submit"
+                  className={`btn-primary submit-btn ${sent ? 'sent' : ''}`}
+                  style={{ flex: 1 }}
+                  disabled={loading}
+                  data-hover
+                >
+                  {loading ? (
+                    <>
+                      <span className="loading-spin" /> Sending...
+                    </>
+                  ) : sent ? (
+                    <>
+                      <FiCheck /> Message Sent!
+                    </>
+                  ) : (
+                    <>
+                      <FiSend /> {lang === 'so' ? (t?.contact?.sendMsg || 'Dir Fariinta') : 'Send Message'}
+                    </>
+                  )}
+                </button>
+                <button
+                  type="button"
+                  className="os-icon-btn"
+                  style={{ height: 'auto', padding: '0 16px', borderRadius: 14 }}
+                  onClick={copyContactEmail}
+                  title="Copy Email Address"
+                >
+                  <FiCopy /> Copy Email
+                </button>
+              </div>
             </form>
           </div>
+        </div>
+
+        {/* Personal Philosophy & Sign-Off Banner */}
+        <div
+          className="os-card"
+          style={{
+            marginTop: 24,
+            display: 'flex',
+            alignItems: 'center',
+            justifyContent: 'space-between',
+            flexWrap: 'wrap',
+            gap: 16,
+          }}
+        >
+          <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
+            <FiStar style={{ color: '#F59E0B', fontSize: '1.6rem', flexShrink: 0 }} />
+            <div>
+              <div style={{ fontSize: '1.05rem', fontWeight: 900, color: 'var(--os-text)' }}>
+                &ldquo;{identity.philosophy}&rdquo;
+              </div>
+              <div style={{ fontSize: '0.8rem', color: 'var(--os-text-secondary)', marginTop: 3 }}>
+                Thank you for visiting! ⭐ Feel free to explore my repositories and connect with me —{' '}
+                <strong>{identity.name}</strong> ({identity.roles})
+              </div>
+            </div>
+          </div>
+
+          <a
+            href={identity.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="os-cta-btn"
+            style={{ textDecoration: 'none' }}
+          >
+            <FiGithub /> Star on GitHub
+          </a>
         </div>
       </div>
     </section>

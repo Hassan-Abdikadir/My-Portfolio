@@ -1,142 +1,271 @@
-import { useInView } from 'react-intersection-observer'
-import { FiCode, FiLayers, FiBarChart2, FiClock, FiCalendar, FiCheck, FiArrowUpRight, FiCpu, FiMail } from 'react-icons/fi'
+import { useState } from 'react'
+import { motion } from 'framer-motion'
+import {
+  FiCode, FiLayers, FiBarChart2, FiWifi, FiClock, FiCalendar,
+  FiCheck, FiArrowUpRight, FiCpu, FiMail, FiUsers, FiGlobe
+} from 'react-icons/fi'
 import { SiWhatsapp } from 'react-icons/si'
+import { hassanMasterProfile } from '../../constants/profileMasterData'
 import './ServicesHiring.css'
 
 const ENGAGEMENT_MODELS = [
   {
+    id: 'fullstack',
     icon: <FiCode />,
-    accent: '#38BDF8',
+    accent: '#14B8A6',
     badge: 'FULL-TIME / REMOTE',
     title: 'Software Engineer (Full-Stack)',
-    desc: 'Join your engineering team remotely to architect, ship, and scale production React, Next.js, Node.js, and MongoDB/PostgreSQL applications.',
+    desc: 'Join your engineering team to architect, ship, and scale production React.js, Node.js, Express, Django, and SQL/NoSQL applications.',
     deliverables: [
-      'Clean, tested TypeScript / ES6+ architecture',
-      'REST & WebSocket (Socket.io) backend engineering',
-      'Security-first JWT auth, RBAC & CI/CD workflows',
+      'Clean JavaScript, Python, SQL & Go architecture',
+      'REST APIs, JWT Auth & real-time WebSocket engines',
+      'MongoDB, PostgreSQL, MySQL & SQL Server mastery',
       'Full daily overlap with UK, EU & MENA teams (GMT+3)',
     ],
   },
   {
+    id: 'saas-erp',
     icon: <FiLayers />,
     accent: '#F59E0B',
-    badge: 'CONTRACT / MVP BUILD',
-    title: 'End-to-End SaaS & MVP Delivery',
-    desc: 'Go from concept to deployed production MVP in 2–6 weeks — complete with luxury UI, payment integration, admin dashboard, and cloud hosting.',
+    badge: 'CONTRACT / SAAS & ERP',
+    title: 'SaaS, POS, E-Learning & ERP Builds',
+    desc: 'End-to-end delivery of custom platforms like SomBill POS, MaamulHR, FullStack Academy, and Odoo ERP workflows in 2–6 weeks.',
     deliverables: [
-      'Full-stack MERN / Next.js product architecture',
-      'Stripe payments, multi-role portals & real-time chat',
-      'Responsive 3D / luxury UI & performance tuning',
-      'Complete documentation, repo handoff & post-launch support',
+      'Multi-role dashboards, billing & inventory systems',
+      'Supabase PostgreSQL + RLS or MERN stack backends',
+      'Odoo ERP configuration & computerized accounting',
+      'Responsive 3D / luxury UI + production cloud deploy',
     ],
   },
   {
+    id: 'data-ai',
     icon: <FiBarChart2 />,
-    accent: '#10B981',
+    accent: '#38BDF8',
     badge: 'DATA & AI CONSULTING',
-    title: 'Data Analytics & AI Systems',
-    desc: 'Transform raw operational data into real-time executive dashboards, automated Python ETL pipelines, and GPT-4 powered workflows.',
+    title: 'Data Analytics & AI Solutions',
+    desc: 'Transform raw business data into executive intelligence dashboards, SQL/Excel reporting systems, and practical AI assistants.',
     deliverables: [
-      'Python (Pandas/NumPy) data pipelines & cleaning',
-      'Interactive BI & telemetry dashboards (React + Chart.js)',
-      'SQL / MongoDB aggregation optimization',
-      'Custom LLM / AI assistant & workflow integrations',
+      'Python, SQL & Microsoft Excel analytical pipelines',
+      'Interactive BI & KPI telemetry dashboards',
+      'Database query optimization & data management',
+      'Bilingual Somali/English AI assistant workflows',
+    ],
+  },
+  {
+    id: 'network-ict',
+    icon: <FiWifi />,
+    accent: '#818CF8',
+    badge: 'INFRASTRUCTURE & ICT',
+    title: 'Networking, CCTV & IT Management',
+    desc: 'Practical enterprise IT management, network installation, CCTV surveillance setup, and hardware/software troubleshooting (ISB & SomBill POS experience).',
+    deliverables: [
+      'LAN/WAN network installation & router configuration',
+      'CCTV surveillance system deployment & maintenance',
+      'POS hardware, server & network uptime monitoring',
+      'Dedicated ICT technical support & diagnostics',
     ],
   },
 ]
 
-export default function ServicesHiring({ developer, onOpenLab, lang }) {
-  const { ref, inView } = useInView({ threshold: 0.1, triggerOnce: true })
-  const email = developer?.email || 'hasanabdikadir15@gmail.com'
-  const whatsapp = developer?.whatsapp || 'https://wa.me/252636364115'
+export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang }) {
+  const [selectedServiceId, setSelectedServiceId] = useState('saas-erp')
+  const [selectedTopics, setSelectedTopics] = useState(['Software Development Opportunities', 'Full-Stack Development Projects'])
+
+  const { collaborateOpenTo, languagesSpoken, identity } = hassanMasterProfile
+  const email = developer?.email || identity.email
+  const whatsappBase = developer?.whatsapp || identity.whatsappUrl
+
+  const selectedService = ENGAGEMENT_MODELS.find((m) => m.id === selectedServiceId) || ENGAGEMENT_MODELS[0]
+
+  const toggleTopic = (topic) => {
+    setSelectedTopics((prev) =>
+      prev.includes(topic) ? prev.filter((t) => t !== topic) : [...prev, topic]
+    )
+  }
+
+  const inquirySummary = `Hi Hassan, I'm interested in "${selectedService.title}"${
+    selectedTopics.length > 0 ? ` — Focus areas: ${selectedTopics.join(', ')}` : ''
+  }. Let's connect!`
+
+  const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(
+    `Collaboration Inquiry: ${selectedService.title}`
+  )}&body=${encodeURIComponent(inquirySummary)}`
+
+  const whatsappHref = `${whatsappBase}?text=${encodeURIComponent(inquirySummary)}`
 
   return (
     <section id="services" className="section services-section">
-      <div className="container" ref={ref}>
-        <div className={`services-header ${inView ? 'visible' : ''}`}>
-          <div className="section-label">services.hiring</div>
-          <h2 className="section-title">
-            Work With Me — <span className="gradient-text">Built for Impact</span>
-          </h2>
-          <p className="section-subtitle">
-            {lang === 'so'
-              ? 'Diyaar u ah shaqo remote ah, dhisidda mashaariic MVP/SaaS, iyo la-talinta Data & AI — iyadoo la heli karo jadwal toos ah.'
-              : 'Available for remote software engineering roles, rapid SaaS MVP builds, and data intelligence consulting with seamless international timezone overlap.'}
-          </p>
+      <div className="container">
+        <div className="ov-header" style={{ marginBottom: 24 }}>
+          <div>
+            <h1 className="ov-greeting">Services &amp; Let&apos;s Collaborate</h1>
+            <p className="ov-sub">
+              {lang === 'so'
+                ? 'Dooro adeegga ama mawduucyada wada-shaqaynta si aad toos fariin ama ballan ugu dirto.'
+                : 'Select a service package and collaboration topics below to generate an instant tailored inquiry.'}
+            </p>
+          </div>
+
+          <button type="button" className="os-icon-btn" onClick={() => onOpenLab?.('estimator')}>
+            <FiCpu /> Open Scope Estimator <FiArrowUpRight />
+          </button>
         </div>
 
-        {/* 3 Engagement Cards */}
-        <div className={`services-grid ${inView ? 'visible' : ''}`}>
-          {ENGAGEMENT_MODELS.map((item, idx) => (
-            <div
-              key={idx}
-              className="service-card glass-card"
-              style={{ '--svc-accent': item.accent, transitionDelay: `${idx * 0.1}s` }}
-            >
-              <div className="service-top">
-                <div className="service-icon" style={{ color: item.accent, background: `${item.accent}18`, borderColor: `${item.accent}40` }}>
-                  {item.icon}
+        {/* 1. 4 INTERACTIVE ENGAGEMENT CARDS (CLICK TO SELECT) */}
+        <div className="proj-featured-grid" style={{ marginBottom: 20 }}>
+          {ENGAGEMENT_MODELS.map((item, idx) => {
+            const isSelected = selectedServiceId === item.id
+            return (
+              <motion.div
+                key={item.id}
+                className="service-card glass-card"
+                onClick={() => setSelectedServiceId(item.id)}
+                style={{
+                  '--svc-accent': item.accent,
+                  cursor: 'pointer',
+                  borderColor: isSelected ? item.accent : undefined,
+                  boxShadow: isSelected
+                    ? `0 20px 48px rgba(0, 12, 16, 0.5), 0 0 28px ${item.accent}33`
+                    : undefined,
+                }}
+                initial={{ opacity: 0, y: 16 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.38, delay: idx * 0.05 }}
+                whileHover={{ y: -6 }}
+                whileTap={{ scale: 0.985 }}
+              >
+                <div className="service-top">
+                  <div className="service-icon" style={{ color: item.accent, background: `${item.accent}18`, borderColor: `${item.accent}40` }}>
+                    {item.icon}
+                  </div>
+                  <div style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                    {isSelected && (
+                      <span className="sk-tech-chip" style={{ '--chip-accent': item.accent }}>
+                        SELECTED ✓
+                      </span>
+                    )}
+                    <span className="service-badge font-code" style={{ color: item.accent, borderColor: `${item.accent}35` }}>
+                      {item.badge}
+                    </span>
+                  </div>
                 </div>
-                <span className="service-badge font-code" style={{ color: item.accent, borderColor: `${item.accent}35` }}>
-                  {item.badge}
-                </span>
-              </div>
 
-              <h3 className="service-title">{item.title}</h3>
-              <p className="service-desc">{item.desc}</p>
+                <h3 className="service-title">{item.title}</h3>
+                <p className="service-desc">{item.desc}</p>
 
-              <ul className="service-list">
-                {item.deliverables.map((d, i) => (
-                  <li key={i}>
-                    <FiCheck className="svc-check" style={{ color: item.accent }} />
-                    <span>{d}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
+                <ul className="service-list">
+                  {item.deliverables.map((d, i) => (
+                    <li key={i}>
+                      <FiCheck className="svc-check" style={{ color: item.accent }} />
+                      <span>{d}</span>
+                    </li>
+                  ))}
+                </ul>
+              </motion.div>
+            )
+          })}
         </div>
 
-        {/* Direct Booking & Timezone Advantage Banner */}
+        {/* 2. LET'S COLLABORATE (ALL 6 OPEN OPPORTUNITIES — INTERACTIVE MULTI-SELECT) + LANGUAGES */}
+        <div className="ov-dual-list-grid" style={{ marginBottom: 20 }}>
+          <div className="os-card">
+            <div className="os-card-head">
+              <div>
+                <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <FiUsers style={{ color: 'var(--os-accent-bright)' }} /> Let&apos;s Collaborate — Select Your Interests
+                </h2>
+                <p className="os-card-sub">
+                  Toggle one or more areas below to customize your direct WhatsApp or Email message
+                </p>
+              </div>
+              <span className="os-brand-tag">{selectedTopics.length} SELECTED</span>
+            </div>
+
+            <div className="ov-learning-pills" style={{ marginBottom: 0 }}>
+              {collaborateOpenTo.map((topic) => {
+                const active = selectedTopics.includes(topic)
+                return (
+                  <button
+                    key={topic}
+                    type="button"
+                    onClick={() => toggleTopic(topic)}
+                    className="ov-learning-pill"
+                    style={{
+                      cursor: 'pointer',
+                      borderColor: active ? 'var(--os-accent-bright)' : undefined,
+                      background: active ? 'var(--os-accent-soft)' : undefined,
+                      color: active ? 'var(--os-accent-bright)' : undefined,
+                    }}
+                  >
+                    <FiCheck style={{ opacity: active ? 1 : 0.35 }} />
+                    {topic}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          <div className="os-card">
+            <div className="os-card-head">
+              <div>
+                <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+                  <FiGlobe style={{ color: 'var(--os-accent-bright)' }} /> Communication &amp; Languages
+                </h2>
+                <p className="os-card-sub">Seamless collaboration across Somaliland, MENA, UK &amp; EU</p>
+              </div>
+            </div>
+
+            <div className="ov-lang-bars">
+              {languagesSpoken.map((l) => (
+                <div
+                  key={l.name}
+                  style={{
+                    padding: '12px 14px',
+                    borderRadius: 12,
+                    background: 'var(--os-bg)',
+                    border: '1px solid var(--os-border)',
+                  }}
+                >
+                  <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.84rem', fontWeight: 700, marginBottom: 6 }}>
+                    <span>{l.name}</span>
+                    <span style={{ color: 'var(--os-accent-bright)' }}>{l.level}</span>
+                  </div>
+                  <div style={{ height: 6, borderRadius: 999, background: 'rgba(148,163,184,0.16)', overflow: 'hidden' }}>
+                    <div style={{ width: `${l.pct}%`, height: '100%', background: 'var(--os-accent-bright)', borderRadius: 999 }} />
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+
+        {/* 3. LIVE TAILORED INQUIRY & DIRECT BOOKING BANNER */}
         <div className="hiring-cta-banner glass-card">
           <div className="hcb-left">
             <div className="hcb-tz-pill font-code">
-              <FiClock /> HARGEISA (GMT+3) • FULL EU / UK / DUBAI OVERLAP • &lt; 12H RESPONSE
+              <FiClock /> HARGEISA (GMT+3) • FULL EU / UK / MENA OVERLAP • &lt; 12H RESPONSE
             </div>
-            <h3 className="hcb-title">Ready to ship your next system or hire a 3.96 GPA engineer?</h3>
+            <h3 className="hcb-title">Ready to start: {selectedService.title}?</h3>
             <p className="hcb-desc">
-              Book a 15-minute discovery call, message directly on WhatsApp, or run the interactive AI Job-Match &amp; Project Scope Estimator in the Engineering Lab.
+              {inquirySummary}
             </p>
           </div>
 
           <div className="hcb-actions">
-            <a
-              href={`mailto:${email}?subject=15-Min%20Discovery%20Call%20—%20Hassan%20Abdikadir&body=Hi%20Hassan,%0A%0AI'd%20love%20to%20discuss%20a%20role%20or%20project%20with%20you.`}
-              className="btn-primary hcb-btn"
-              data-hover
-            >
-              <FiCalendar /> Book 15-Min Call <FiArrowUpRight />
+            <a href={mailtoHref} className="btn-primary hcb-btn" data-hover>
+              <FiCalendar /> Send Tailored Email <FiArrowUpRight />
             </a>
-            <a
-              href={whatsapp}
-              target="_blank"
-              rel="noreferrer"
-              className="btn-outline hcb-btn"
-              data-hover
-            >
-              <SiWhatsapp /> WhatsApp Direct
+            <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-outline hcb-btn" data-hover>
+              <SiWhatsapp /> Send via WhatsApp
             </a>
             <button
               type="button"
               className="hcb-lab-btn"
-              onClick={() => onOpenLab?.('estimator')}
+              onClick={() => onNavigate?.('contact')}
               data-hover
             >
-              <FiCpu /> Scope Estimator &amp; AI Fit Score
+              <FiMail /> Open Full Contact Form
             </button>
-            <a href={`mailto:${email}`} className="hcb-email-link">
-              <FiMail /> {email}
-            </a>
           </div>
         </div>
       </div>
