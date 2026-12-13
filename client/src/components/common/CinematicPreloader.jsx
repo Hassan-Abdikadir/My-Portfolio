@@ -1,5 +1,20 @@
 import { useEffect, useState } from 'react'
+import { FiCheck, FiCpu, FiDatabase, FiLayers, FiZap } from 'react-icons/fi'
 import './CinematicPreloader.css'
+
+const BOOT_MODULES = [
+  { label: '3D WEBGL CORE', threshold: 22, icon: <FiCpu /> },
+  { label: 'SUPABASE SQL', threshold: 48, icon: <FiDatabase /> },
+  { label: '17+ SYSTEMS', threshold: 74, icon: <FiLayers /> },
+  { label: 'AI ASSISTANT', threshold: 94, icon: <FiZap /> },
+]
+
+function getBootStage(p) {
+  if (p < 26) return 'INITIALIZING 3D WEBGL NEURAL CORE...'
+  if (p < 56) return 'SYNCING SUPABASE POSTGRESQL & 17+ SYSTEMS...'
+  if (p < 86) return 'CALIBRATING MOORLY OCEANIC WORKSPACE OS...'
+  return 'SYSTEM ONLINE • WELCOME TO HASSAN OS'
+}
 
 export default function CinematicPreloader() {
   const [done, setDone] = useState(() => Boolean(sessionStorage.getItem('ha_intro_seen')))
@@ -10,13 +25,13 @@ export default function CinematicPreloader() {
 
     let current = 0
     const interval = setInterval(() => {
-      current += Math.random() * 24 + 14
+      current += Math.random() * 14 + 8
       if (current >= 100) {
         current = 100
         setProgress(100)
         clearInterval(interval)
         sessionStorage.setItem('ha_intro_seen', '1')
-        setTimeout(() => setDone(true), 260)
+        setTimeout(() => setDone(true), 420)
       } else {
         setProgress(Math.round(current))
       }
@@ -27,22 +42,82 @@ export default function CinematicPreloader() {
 
   if (done) return null
 
+  const radius = 64
+  const circumference = 2 * Math.PI * radius
+  const strokeDashoffset = circumference * (1 - progress / 100)
+
   return (
     <div className={`cinematic-preloader ${progress === 100 ? 'exiting' : ''}`} aria-hidden="true">
-      <div className="cp-inner">
+      {/* Volumetric Oceanic Aurora & Subtle Grid */}
+      <div className="cp-aurora-a" />
+      <div className="cp-aurora-b" />
+      <div className="cp-grid-overlay" />
+
+      <div className="cp-stage">
+        {/* Holographic Dual-Ring Circular Progress Reactor */}
+        <div className="cp-reactor">
+          <svg className="cp-ring-svg" viewBox="0 0 156 156">
+            <defs>
+              <linearGradient id="cpRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" stopColor="#14B8A6" />
+                <stop offset="50%" stopColor="#38BDF8" />
+                <stop offset="100%" stopColor="#F59E0B" />
+              </linearGradient>
+            </defs>
+            {/* Outer dashed orbit */}
+            <circle cx="78" cy="78" r="73" className="cp-orbit-dashed" />
+            {/* Base track */}
+            <circle cx="78" cy="78" r={radius} className="cp-track-circle" />
+            {/* Glowing active progress arc */}
+            <circle
+              cx="78"
+              cy="78"
+              r={radius}
+              className="cp-progress-circle"
+              stroke="url(#cpRingGrad)"
+              strokeDasharray={circumference}
+              strokeDashoffset={strokeDashoffset}
+            />
+          </svg>
+
+          {/* Center Executive Portrait Core */}
+          <div className="cp-avatar-core">
+            <img src="/hassan-profile.jpg" alt="Hassan Abdikadir" className="cp-avatar-img" />
+            <div className="cp-avatar-scan" />
+          </div>
+        </div>
+
+        {/* Brand Identity + Oversized Glowing Counter */}
         <div className="cp-brand">
-          <span className="cp-monogram">HA</span>
-          <span className="cp-name">HASSAN ABDIKADIR</span>
-          <span className="cp-role">SOFTWARE ENGINEER • 3D SPATIAL PORTFOLIO</span>
+          <div className="cp-big-pct">
+            {String(progress).padStart(2, '0')}
+            <span className="cp-pct-sym">%</span>
+          </div>
+          <div className="cp-name">HASSAN ABDIKADIR</div>
+          <div className="cp-role">SOFTWARE ENGINEER • FULL-STACK • DATA ANALYST</div>
         </div>
 
-        <div className="cp-bar-wrap">
-          <div className="cp-bar-fill" style={{ width: `${progress}%` }} />
+        {/* High-Precision Glowing Linear Progress Bar */}
+        <div className="cp-bar-shell">
+          <div className="cp-bar-track">
+            <div className="cp-bar-fill" style={{ width: `${progress}%` }}>
+              <span className="cp-bar-spark" />
+            </div>
+          </div>
+          <div className="cp-stage-text">{getBootStage(progress)}</div>
         </div>
 
-        <div className="cp-meta">
-          <span>INITIALIZING WEBGL SPATIAL ENGINE</span>
-          <span className="cp-pct">{String(progress).padStart(3, '0')}%</span>
+        {/* 4 Live Boot Verification Pills */}
+        <div className="cp-modules-row">
+          {BOOT_MODULES.map((mod) => {
+            const ready = progress >= mod.threshold
+            return (
+              <div key={mod.label} className={`cp-mod-pill ${ready ? 'ready' : ''}`}>
+                <span className="cp-mod-icon">{ready ? <FiCheck /> : mod.icon}</span>
+                <span>{mod.label}</span>
+              </div>
+            )
+          })}
         </div>
       </div>
     </div>
