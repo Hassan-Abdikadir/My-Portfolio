@@ -1,0 +1,442 @@
+.about-section {
+  position: relative;
+  padding: 100px 0;
+}
+
+.about-header {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 0.6s ease;
+}
+
+.about-header.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-grid {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  margin-top: 40px;
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s cubic-bezier(0.16, 1, 0.3, 1) 0.1s;
+}
+
+.about-grid.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.about-profile {
+  padding: 28px 28px 24px;
+  border-radius: 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  position: relative;
+}
+
+.profile-verified-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 12px;
+  border-radius: 20px;
+  background: rgba(var(--cyan-rgb, 6, 182, 212), 0.1);
+  border: 1px solid var(--border-glow, rgba(6, 182, 212, 0.3));
+  color: var(--cyan, #06B6D4);
+  font-family: var(--font-code, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  margin-bottom: 18px;
+}
+
+.honors-callout {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 14px;
+  border-radius: 14px;
+  background: rgba(245, 158, 11, 0.08);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  margin-bottom: 18px;
+  text-align: left;
+  width: 100%;
+}
+
+.honors-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: rgba(245, 158, 11, 0.15);
+  color: #F59E0B;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  flex-shrink: 0;
+}
+
+.honors-text {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.honors-degree {
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #F8FAFC;
+}
+
+.honors-gpa {
+  font-family: var(--font-code, monospace);
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #FBBF24;
+}
+
+.profile-avatar {
+  position: relative;
+  width: 100px;
+  height: 100px;
+  margin-bottom: 20px;
+}
+
+.avatar-ring {
+  position: absolute;
+  inset: -6px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #3B82F6, #EC4899, #8B5CF6);
+  animation: rotateOrbit 12s linear infinite;
+}
+
+.avatar-core {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: #0F172A;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.avatar-logo-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.avatar-status {
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+  background: rgba(15, 23, 42, 0.9);
+  padding: 2px 8px;
+  border-radius: 12px;
+  border: 1px solid rgba(16, 185, 129, 0.3);
+}
+
+.profile-name {
+  font-size: 1.4rem;
+  font-weight: 800;
+  margin-bottom: 4px;
+}
+
+.profile-role {
+  font-size: 0.85rem;
+  font-family: var(--font-code, monospace);
+  margin-bottom: 16px;
+}
+
+.profile-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  width: 100%;
+  margin-bottom: 24px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: #9CA3AF;
+}
+
+.profile-quick-stats {
+  display: flex;
+  align-items: center;
+  justify-content: space-around;
+  width: 100%;
+  padding: 14px 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  margin-bottom: 20px;
+}
+
+.quick-stat {
+  display: flex;
+  flex-direction: column;
+}
+
+.qs-value {
+  font-size: 1.1rem;
+  font-weight: 800;
+}
+
+.qs-label {
+  font-size: 0.7rem;
+  color: #9CA3AF;
+}
+
+.qs-divider {
+  width: 1px;
+  height: 24px;
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.profile-sphere-box {
+  width: 100%;
+  padding: 16px;
+  border-radius: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.about-bento-right {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.about-pillars {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.pillar-body {
+  flex: 1;
+}
+
+.pillar-top-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.pillar-metric-badge {
+  font-family: var(--font-code, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid;
+}
+
+.metric-blue {
+  color: #60A5FA;
+  background: rgba(59, 130, 246, 0.12);
+  border-color: rgba(59, 130, 246, 0.3);
+}
+
+.metric-cyan {
+  color: #22D3EE;
+  background: rgba(6, 182, 212, 0.12);
+  border-color: rgba(6, 182, 212, 0.3);
+}
+
+.metric-emerald {
+  color: #34D399;
+  background: rgba(16, 185, 129, 0.12);
+  border-color: rgba(16, 185, 129, 0.3);
+}
+
+/* 4th Bento Card: Global Engineering & Collaboration Hub */
+.bento-collab-hub {
+  padding: 22px 24px;
+  border-radius: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  background: linear-gradient(135deg, rgba(15, 23, 42, 0.85), rgba(6, 182, 212, 0.08));
+  border: 1px solid var(--border-glow, rgba(6, 182, 212, 0.25));
+}
+
+.bento-collab-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.bento-collab-title-wrap {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.bento-collab-icon {
+  width: 42px;
+  height: 42px;
+  border-radius: 12px;
+  background: rgba(var(--cyan-rgb, 6, 182, 212), 0.14);
+  color: var(--cyan, #06B6D4);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.25rem;
+  flex-shrink: 0;
+}
+
+.bento-collab-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+  color: var(--text-primary, #F9FAFB);
+  margin-bottom: 2px;
+}
+
+.bento-collab-sub {
+  font-size: 0.68rem;
+  color: var(--text-muted, #94A3B8);
+  letter-spacing: 0.04em;
+}
+
+.bento-live-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: rgba(16, 185, 129, 0.12);
+  border: 1px solid rgba(16, 185, 129, 0.3);
+  color: #34D399;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.bento-clock-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #10B981;
+  box-shadow: 0 0 8px #10B981;
+}
+
+.bento-philosophy {
+  font-size: 0.88rem;
+  line-height: 1.6;
+  color: var(--text-secondary, #CBD5E1);
+  font-style: italic;
+  padding-left: 12px;
+  border-left: 2px solid var(--cyan, #06B6D4);
+}
+
+.bento-collab-actions {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bento-jump-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 16px;
+  border-radius: 12px;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.bento-jump-btn.primary {
+  background: var(--grad-btn, linear-gradient(135deg, #2563EB, #7C3AED));
+  color: #FFFFFF;
+  border: none;
+  box-shadow: 0 4px 16px var(--border-glow, rgba(59, 130, 246, 0.35));
+}
+
+.bento-jump-btn.primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 24px var(--border-glow, rgba(59, 130, 246, 0.5));
+}
+
+.bento-jump-btn.secondary {
+  background: rgba(255, 255, 255, 0.04);
+  color: var(--cyan, #38BDF8);
+  border: 1px solid var(--border-glow, rgba(6, 182, 212, 0.35));
+}
+
+.bento-jump-btn.secondary:hover {
+  background: rgba(var(--cyan-rgb, 6, 182, 212), 0.14);
+  transform: translateY(-2px);
+}
+
+.pillar-card {
+  padding: 20px 24px;
+  border-radius: 16px;
+  display: flex;
+  gap: 18px;
+  align-items: flex-start;
+  transition: all 0.3s ease;
+}
+
+.pillar-card:hover {
+  transform: translateX(6px);
+  border-color: rgba(59, 130, 246, 0.4);
+}
+
+.pillar-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.3rem;
+  flex-shrink: 0;
+}
+
+.pillar-icon-blue { background: rgba(59, 130, 246, 0.15); color: #60A5FA; }
+.pillar-icon-cyan { background: rgba(6, 182, 212, 0.15); color: #06B6D4; }
+.pillar-icon-emerald { background: rgba(16, 185, 129, 0.15); color: #10B981; }
+
+.pillar-title {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin-bottom: 6px;
+}
+
+.pillar-desc {
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: #9CA3AF;
+  margin-bottom: 12px;
+}
+
+.pillar-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+@media (max-width: 992px) {
+  .about-grid {
+    grid-template-columns: 1fr;
+  }
+}

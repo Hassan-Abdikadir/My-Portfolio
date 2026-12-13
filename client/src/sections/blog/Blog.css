@@ -1,0 +1,460 @@
+/* ================================================================
+   BLOG — WAALI ULTRA-PREMIUM ENGINEERING INSIGHTS
+================================================================ */
+
+.blog-section {
+  position: relative;
+  overflow: hidden;
+}
+
+/* Orbs */
+.blog-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(140px);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.blog-orb.orb-a {
+  top: -5%;  left: -8%;
+  width: 500px; height: 500px;
+  background: rgba(59, 130, 246, 0.07);
+  animation: orbDrift 12s ease-in-out infinite alternate;
+}
+
+.blog-orb.orb-b {
+  bottom: 5%; right: -8%;
+  width: 440px; height: 440px;
+  background: rgba(139, 92, 246, 0.07);
+  animation: orbDrift 15s ease-in-out infinite alternate-reverse;
+}
+
+.blog-orb.orb-c {
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 600px; height: 300px;
+  background: rgba(6, 182, 212, 0.03);
+}
+
+@keyframes orbDrift {
+  from { transform: translateY(0) scale(1); }
+  to   { transform: translateY(-30px) scale(1.05); }
+}
+
+/* Header */
+.blog-header {
+  text-align: center;
+  margin-bottom: 36px;
+  opacity: 0;
+  transform: translateY(24px);
+  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative; z-index: 1;
+}
+
+.blog-header.visible { opacity: 1; transform: translateY(0); }
+
+/* Filter Bar */
+.blog-filter-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 40px;
+  flex-wrap: wrap;
+  opacity: 0;
+  transform: translateY(16px);
+  transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.15s;
+  position: relative; z-index: 1;
+}
+
+.blog-filter-bar.visible { opacity: 1; transform: translateY(0); }
+
+.blog-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+
+.blog-tag-btn {
+  padding: 7px 16px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.08);
+  background: rgba(255,255,255,0.03);
+  color: #9CA3AF;
+  font-size: 0.8rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-main);
+}
+
+.blog-tag-btn:hover {
+  color: #fff;
+  border-color: rgba(6,182,212,0.4);
+  background: rgba(6,182,212,0.06);
+}
+
+.blog-tag-btn.active {
+  background: rgba(6,182,212,0.12);
+  border-color: #06B6D4;
+  color: #22D3EE;
+  box-shadow: 0 0 16px rgba(6,182,212,0.18);
+}
+
+.blog-count-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-code, monospace);
+  font-size: 0.72rem;
+  color: var(--cyan, #06B6D4);
+  background: rgba(6,182,212,0.07);
+  border: 1px solid rgba(6,182,212,0.22);
+  padding: 7px 14px;
+  border-radius: 20px;
+  white-space: nowrap;
+}
+
+/* ================================================================
+   ARTICLE CARD — WAALI DESIGN
+================================================================ */
+.blog-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  position: relative; z-index: 1;
+}
+
+.article-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  cursor: pointer;
+  background: rgba(10, 14, 28, 0.9);
+  border: 1px solid rgba(255,255,255,0.07);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+  opacity: 0;
+  transform: translateY(32px);
+  outline: none;
+}
+
+.article-card.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.article-card:hover {
+  transform: translateY(-8px) scale(1.01);
+  border-color: rgba(255,255,255,0.14);
+  box-shadow:
+    0 24px 60px rgba(0,0,0,0.6),
+    0 0 0 1px rgba(255,255,255,0.05),
+    0 0 40px rgba(6,182,212,0.07);
+}
+
+/* Corner accents */
+.card-corner-tl,
+.card-corner-br {
+  position: absolute;
+  width: 16px;
+  height: 16px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 10;
+  pointer-events: none;
+}
+
+.card-corner-tl {
+  top: 10px; left: 10px;
+  border-top: 2px solid rgba(6,182,212,0.6);
+  border-left: 2px solid rgba(6,182,212,0.6);
+  border-radius: 3px 0 0 0;
+}
+
+.card-corner-br {
+  bottom: 10px; right: 10px;
+  border-bottom: 2px solid rgba(6,182,212,0.6);
+  border-right: 2px solid rgba(6,182,212,0.6);
+  border-radius: 0 0 3px 0;
+}
+
+.article-card:hover .card-corner-tl,
+.article-card:hover .card-corner-br {
+  opacity: 1;
+}
+
+/* Scanner line on hover */
+.card-scan-line {
+  position: absolute;
+  top: -2px;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, rgba(6,182,212,0.8), transparent);
+  z-index: 10;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
+  animation: scanMove 1.8s ease-in-out infinite;
+}
+
+.article-card:hover .card-scan-line { opacity: 1; }
+
+@keyframes scanMove {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* Hover glow */
+.card-hover-glow {
+  position: absolute;
+  inset: 0;
+  background: var(--card-gradient);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.4s ease;
+  mix-blend-mode: overlay;
+  z-index: 0;
+}
+
+.article-card:hover .card-hover-glow { opacity: 0.04; }
+
+/* ---- BANNER ---- */
+.article-banner {
+  height: 160px;
+  padding: 16px 18px 14px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.article-banner-noise {
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 128 128' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.article-banner-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255,255,255,0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255,255,255,0.05) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+}
+
+.article-banner-glow {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 80% 20%, rgba(255,255,255,0.18), transparent 60%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* Banner SVG illustration container */
+.banner-illustration {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  z-index: 1;
+  padding: 10px 16px;
+  opacity: 0.88;
+  transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+}
+
+.article-card:hover .banner-illustration {
+  transform: scale(1.06) translateY(-2px);
+  opacity: 1;
+}
+
+.card-illustration {
+  width: 100%;
+  height: 100%;
+  max-height: 110px;
+  object-fit: contain;
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.3));
+}
+
+.banner-top-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  position: relative; z-index: 2;
+}
+
+.banner-bottom-row {
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-end;
+  position: relative; z-index: 2;
+}
+
+.article-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-code, monospace);
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(12px);
+  color: #FFFFFF;
+  padding: 4px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.22);
+}
+
+.article-time-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-code, monospace);
+  font-size: 0.68rem;
+  font-weight: 600;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  color: rgba(255,255,255,0.8);
+  padding: 3px 10px;
+  border-radius: 20px;
+  border: 1px solid rgba(255,255,255,0.15);
+}
+
+.article-bookmark-btn {
+  width: 30px; height: 30px;
+  border-radius: 8px;
+  background: rgba(0,0,0,0.5);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255,255,255,0.18);
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-size: 0.85rem;
+}
+
+.article-bookmark-btn:hover,
+.article-bookmark-btn.active {
+  background: rgba(6,182,212,0.3);
+  border-color: #06B6D4;
+  box-shadow: 0 0 10px rgba(6,182,212,0.4);
+  color: #22D3EE;
+}
+
+/* ---- ARTICLE BODY ---- */
+.article-body {
+  padding: 20px 20px 18px;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+  position: relative;
+  z-index: 1;
+}
+
+.article-date-row {
+  margin-bottom: 10px;
+}
+
+.article-date-chip {
+  font-family: var(--font-code, monospace);
+  font-size: 0.68rem;
+  color: #6B7280;
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(255,255,255,0.06);
+  padding: 2px 10px;
+  border-radius: 20px;
+}
+
+.article-title {
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #F9FAFB;
+  line-height: 1.35;
+  margin-bottom: 10px;
+}
+
+.article-snippet {
+  font-size: 0.84rem;
+  line-height: 1.6;
+  color: #6B7280;
+  margin-bottom: 20px;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.article-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 14px;
+  border-top: 1px solid rgba(255,255,255,0.05);
+}
+
+.article-author {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.75rem;
+  color: #6B7280;
+  font-weight: 600;
+}
+
+.author-img {
+  width: 22px; height: 22px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 1px solid rgba(6,182,212,0.4);
+}
+
+.read-more-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: #9CA3AF;
+  transition: all 0.25s ease;
+}
+
+.article-card:hover .read-more-btn {
+  color: #22D3EE;
+  transform: translateX(3px);
+  text-shadow: 0 0 10px rgba(6,182,212,0.4);
+}
+
+/* ================================================================
+   RESPONSIVE
+================================================================ */
+@media (max-width: 1024px) {
+  .blog-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 640px) {
+  .blog-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .blog-filter-bar {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .blog-count-badge {
+    align-self: flex-start;
+  }
+}

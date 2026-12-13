@@ -1,0 +1,272 @@
+/* ============================================================================
+   LUXURY SPATIAL 3D DESIGN SYSTEM — OBSIDIAN, TITANIUM & ELECTRIC CYAN/GOLD
+   Overrides heavy cyberpunk clutter for an Awwwards / Apple-meets-Linear feel
+============================================================================ */
+
+:root {
+  --bg-primary: #030712;
+  --bg-secondary: #080f20;
+  --bg-card: rgba(9, 15, 30, 0.66);
+  --bg-card-hover: rgba(14, 23, 44, 0.84);
+  --border-subtle: rgba(255, 255, 255, 0.08);
+  --border-glow: rgba(56, 189, 248, 0.35);
+}
+
+body {
+  background: #030712;
+  color: #F8FAFC;
+}
+
+/* Remove harsh cyberpunk scan-line overlay */
+.scan-line {
+  display: none !important;
+}
+
+/* Let persistent 3D SpatialUniverse3D shine through sections smoothly */
+main {
+  position: relative;
+  z-index: 2;
+}
+
+main > section,
+footer {
+  position: relative;
+  z-index: 2;
+}
+
+#home,
+#about,
+#projects,
+#skills,
+#experience,
+#services,
+#certifications,
+#testimonials,
+#blog,
+#contact {
+  background: linear-gradient(
+    180deg,
+    rgba(3, 7, 18, 0.35) 0%,
+    rgba(3, 7, 18, 0.62) 50%,
+    rgba(3, 7, 18, 0.35) 100%
+  ) !important;
+}
+
+/* Subtle refined section spacing */
+section {
+  padding: 108px 0;
+}
+
+/* ============================================================================
+   LUXURY FLOATING 1-TIER GLASS NAVBAR
+============================================================================ */
+.navbar.luxury-nav {
+  position: fixed;
+  top: 16px;
+  left: 50%;
+  right: auto;
+  transform: translateX(-50%);
+  width: min(1240px, calc(100% - 28px));
+  z-index: 1000;
+  transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.navbar.luxury-nav.scrolled {
+  top: 10px;
+}
+
+.luxury-nav-shell {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: rgba(6, 11, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.navbar.luxury-nav.scrolled .luxury-nav-shell {
+  background: rgba(4, 8, 18, 0.88);
+  border-color: rgba(56, 189, 248, 0.22);
+}
+
+.luxury-monogram {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 900;
+  font-size: 0.85rem;
+  letter-spacing: 0.5px;
+  color: #F8FAFC;
+  background: linear-gradient(135deg, rgba(56, 189, 248, 0.25), rgba(245, 158, 11, 0.22));
+  border: 1px solid rgba(56, 189, 248, 0.4);
+  flex-shrink: 0;
+}
+
+.luxury-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.luxury-link {
+  padding: 7px 13px !important;
+  border-radius: 999px !important;
+  font-size: 0.82rem !important;
+  font-weight: 600 !important;
+  color: #94A3B8 !important;
+  background: transparent;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.luxury-link:hover {
+  color: #F8FAFC !important;
+  background: rgba(255, 255, 255, 0.05);
+}
+
+.luxury-link.active {
+  color: #F8FAFC !important;
+  background: rgba(56, 189, 248, 0.14);
+  border-color: rgba(56, 189, 248, 0.3);
+}
+
+.luxury-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.luxury-compact-controls {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.luxury-lab-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 7px 13px;
+  border-radius: 999px;
+  border: 1px solid rgba(245, 158, 11, 0.35);
+  background: rgba(245, 158, 11, 0.1);
+  color: #FBBF24;
+  font-size: 0.78rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.luxury-lab-pill:hover {
+  background: rgba(245, 158, 11, 0.2);
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(245, 158, 11, 0.22);
+}
+
+.luxury-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 10px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.04);
+  color: #CBD5E1;
+  font-size: 0.82rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.luxury-icon-btn:hover {
+  color: #F8FAFC;
+  border-color: rgba(56, 189, 248, 0.35);
+  background: rgba(56, 189, 248, 0.1);
+}
+
+.kbd-mini {
+  font-family: var(--font-code, monospace);
+  font-size: 0.68rem;
+  opacity: 0.8;
+}
+
+.luxury-hire-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 16px;
+  border-radius: 999px;
+  border: none;
+  background: linear-gradient(135deg, #0EA5E9, #2563EB);
+  color: #FFFFFF;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(14, 165, 233, 0.32);
+  transition: all 0.25s ease;
+}
+
+.luxury-hire-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 12px 28px rgba(14, 165, 233, 0.48);
+}
+
+.luxury-mobile-drawer {
+  margin-top: 10px;
+  border-radius: 24px !important;
+  padding: 20px !important;
+}
+
+@media (max-width: 1100px) {
+  .luxury-nav-links,
+  .luxury-compact-controls,
+  .luxury-hire-btn {
+    display: none !important;
+  }
+}
+
+/* ============================================================================
+   HERO SPATIAL REFINEMENTS
+============================================================================ */
+.hero {
+  padding-top: 128px !important;
+  min-height: 100vh;
+}
+
+.hero-name {
+  background: linear-gradient(135deg, #F8FAFC 0%, #38BDF8 45%, #F59E0B 100%) !important;
+  background-size: 200% 200% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+.neural-core-fallback {
+  width: 420px;
+  height: 420px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(56, 189, 248, 0.16), transparent 65%);
+}
+
+/* ============================================================================
+   3D DEPTH ELEVATION ON PROJECT CARDS
+============================================================================ */
+.project-card {
+  transform-style: preserve-3d;
+  perspective: 1000px;
+  background: rgba(9, 15, 30, 0.72) !important;
+  border: 1px solid rgba(255, 255, 255, 0.08) !important;
+}
+
+.project-card:hover {
+  transform: translateY(-10px) rotateX(2deg) !important;
+  border-color: rgba(56, 189, 248, 0.4) !important;
+}

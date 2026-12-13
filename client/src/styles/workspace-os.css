@@ -1,0 +1,1262 @@
+/* ============================================================================
+   HASSAN.DEV — EXECUTIVE WORKSPACE OS (MOORLY DARK + CILVO LIGHT)
+   Inspired by Moorly oceanic-teal dark UI & Cilvo crisp porcelain light UI
+============================================================================ */
+
+:root,
+[data-os-theme="dark"] {
+  --os-bg: #031317;
+  --os-bg-gradient: linear-gradient(145deg, #031317 0%, #062127 40%, #082d33 70%, #04171c 100%);
+  --os-bg-elevated: rgba(5, 22, 27, 0.78);
+  --os-surface: rgba(7, 29, 35, 0.62);
+  --os-surface-hover: rgba(11, 41, 49, 0.78);
+  --os-rail-bg: rgba(3, 15, 19, 0.92);
+  --os-border: rgba(94, 234, 212, 0.13);
+  --os-border-strong: rgba(45, 212, 191, 0.42);
+  --os-text: #f0fdfa;
+  --os-text-secondary: #99d5cf;
+  --os-text-muted: #5e9a95;
+  --os-accent: #14b8a6;
+  --os-accent-bright: #2dd4bf;
+  --os-accent-soft: rgba(20, 184, 166, 0.16);
+  --os-pill-active-bg: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #2dd4bf 100%);
+  --os-pill-active-text: #021417;
+  --os-shadow: 0 24px 64px rgba(0, 10, 14, 0.65);
+  --os-card-shadow: 0 1px 0 rgba(94, 234, 212, 0.14) inset, 0 14px 38px rgba(0, 10, 14, 0.36);
+
+  /* KPI Card Palette (Moorly Video 2 Bioluminescent Oceanic-Teal Gradients) */
+  --kpi-1-bg: linear-gradient(135deg, rgba(20, 184, 166, 0.34) 0%, rgba(13, 148, 136, 0.14) 55%, rgba(6, 29, 35, 0.86) 100%);
+  --kpi-1-border: rgba(45, 212, 191, 0.38);
+  --kpi-1-text: #f0fdfa;
+  --kpi-2-bg: linear-gradient(135deg, rgba(6, 182, 212, 0.28) 0%, rgba(14, 116, 144, 0.14) 55%, rgba(6, 29, 35, 0.86) 100%);
+  --kpi-2-border: rgba(34, 211, 238, 0.32);
+  --kpi-2-text: #f0fdfa;
+  --kpi-3-bg: linear-gradient(135deg, rgba(16, 185, 129, 0.24) 0%, rgba(6, 78, 59, 0.16) 55%, rgba(6, 29, 35, 0.86) 100%);
+  --kpi-3-border: rgba(52, 211, 153, 0.3);
+  --kpi-3-text: #f0fdfa;
+  --kpi-4-bg: linear-gradient(135deg, rgba(45, 212, 191, 0.26) 0%, rgba(245, 158, 11, 0.16) 55%, rgba(6, 29, 35, 0.86) 100%);
+  --kpi-4-border: rgba(94, 234, 212, 0.35);
+  --kpi-4-text: #f0fdfa;
+}
+
+[data-os-theme="light"] {
+  --os-bg: #f4f6f8;
+  --os-bg-gradient: linear-gradient(145deg, #f4f6f8 0%, #eef5f6 55%, #f8fafc 100%);
+  --os-bg-elevated: #ffffff;
+  --os-surface: #ffffff;
+  --os-surface-hover: #f8fafc;
+  --os-rail-bg: #111827;
+  --os-border: #e5e7eb;
+  --os-border-strong: rgba(37, 99, 235, 0.3);
+  --os-text: #0f172a;
+  --os-text-secondary: #475569;
+  --os-text-muted: #64748b;
+  --os-accent: #2563eb;
+  --os-accent-bright: #1d4ed8;
+  --os-accent-soft: rgba(37, 99, 235, 0.08);
+  --os-pill-active-bg: #111827;
+  --os-pill-active-text: #ffffff;
+  --os-shadow: 0 20px 50px rgba(15, 23, 42, 0.08);
+  --os-card-shadow: 0 1px 3px rgba(15, 23, 42, 0.05), 0 6px 20px rgba(15, 23, 42, 0.03);
+
+  /* Override legacy globals.css / design-system.css tokens for crisp Light Mode */
+  --bg-primary: #f4f6f8;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-card-hover: #f8fafc;
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --border-subtle: #e5e7eb;
+  --border-glow: rgba(37, 99, 235, 0.28);
+
+  /* KPI Card Palette (Cilvo Crisp Editorial Light) */
+  --kpi-1-bg: linear-gradient(135deg, #3b63f6, #254de6);
+  --kpi-1-border: transparent;
+  --kpi-1-text: #ffffff;
+  --kpi-2-bg: linear-gradient(135deg, #1b88a8, #147391);
+  --kpi-2-border: transparent;
+  --kpi-2-text: #ffffff;
+  --kpi-3-bg: #ffffff;
+  --kpi-3-border: #e5e7eb;
+  --kpi-3-text: #0f172a;
+  --kpi-4-bg: linear-gradient(135deg, #facc15, #eab308);
+  --kpi-4-border: transparent;
+  --kpi-4-text: #111827;
+}
+
+/* Override cursor: none so OS workspace feels super crisp & native */
+body.os-workspace-active {
+  cursor: auto !important;
+  background: var(--os-bg) !important;
+  color: var(--os-text) !important;
+  overflow-x: hidden;
+}
+
+body.os-workspace-active .cursor,
+body.os-workspace-active .cursor-follower {
+  display: none !important;
+}
+
+/* ============================================================================
+   APP SHELL LAYOUT (SLIM LEFT RAIL + TOP BAR + WORKSPACE STAGE)
+============================================================================ */
+.os-shell {
+  min-height: 100vh;
+  display: flex;
+  background: var(--os-bg-gradient, var(--os-bg));
+  color: var(--os-text);
+  position: relative;
+  z-index: 2;
+  overflow-x: hidden;
+  transition: background 0.35s ease, color 0.3s ease;
+}
+
+/* ============================================================================
+   BIOLUMINESCENT OCEANIC MIST & AURORA LAYER ("HUBMAAGYO" — MOORLY VIDEO 2)
+============================================================================ */
+.os-aurora-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.os-mist-orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(95px);
+  opacity: 0.42;
+  will-change: transform;
+}
+
+.os-mist-1 {
+  width: 560px;
+  height: 560px;
+  top: -140px;
+  left: 12%;
+  background: radial-gradient(circle, rgba(20, 184, 166, 0.48), rgba(13, 148, 136, 0.12) 60%, transparent 75%);
+  animation: mistDriftA 18s ease-in-out infinite;
+}
+
+.os-mist-2 {
+  width: 620px;
+  height: 620px;
+  bottom: -180px;
+  right: 6%;
+  background: radial-gradient(circle, rgba(6, 182, 212, 0.38), rgba(16, 185, 129, 0.14) 55%, transparent 75%);
+  animation: mistDriftB 22s ease-in-out infinite;
+}
+
+.os-mist-3 {
+  width: 440px;
+  height: 440px;
+  top: 38%;
+  left: 46%;
+  background: radial-gradient(circle, rgba(45, 212, 191, 0.24), transparent 70%);
+  animation: mistDriftC 16s ease-in-out infinite;
+}
+
+[data-os-theme="light"] .os-aurora-layer {
+  opacity: 0.25;
+}
+
+@keyframes mistDriftA {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(70px, 45px, 0) scale(1.12); }
+}
+
+@keyframes mistDriftB {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(1); }
+  50% { transform: translate3d(-85px, -55px, 0) scale(1.15); }
+}
+
+@keyframes mistDriftC {
+  0%, 100% { transform: translate3d(0, 0, 0) scale(0.95); }
+  50% { transform: translate3d(-45px, 50px, 0) scale(1.08); }
+}
+
+/* Slim Left Icon Rail (Fixed — Locked on Scroll) */
+.os-rail {
+  width: 64px;
+  flex-shrink: 0;
+  background: var(--os-rail-bg);
+  border-right: 1px solid rgba(94, 234, 212, 0.12);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 0;
+  gap: 8px;
+  position: fixed;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  height: 100vh;
+  z-index: 60;
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+}
+
+.os-rail-brand {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #14b8a6, #2563eb);
+  color: #ffffff;
+  font-weight: 900;
+  font-size: 0.9rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 14px;
+  cursor: pointer;
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.35);
+}
+
+.os-rail-nav {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  flex: 1;
+}
+
+.os-rail-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 11px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: #94a3b8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.05rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.os-rail-btn:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.os-rail-btn.active {
+  color: #ffffff;
+  background: rgba(20, 184, 166, 0.2);
+  border-color: rgba(45, 212, 191, 0.45);
+}
+
+.os-rail-bottom {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  align-items: center;
+}
+
+/* Main Right Column (Offset for Fixed Rail & Fixed Topbar) */
+.os-main-col {
+  flex: 1;
+  min-width: 0;
+  margin-left: 64px;
+  padding-top: 64px;
+  display: flex;
+  flex-direction: column;
+}
+
+/* Top Workspace Header Bar (Fixed — Locked on Scroll) */
+.os-topbar {
+  position: fixed;
+  top: 0;
+  left: 64px;
+  right: 0;
+  z-index: 50;
+  height: 64px;
+  padding: 0 24px;
+  background: var(--os-bg-elevated);
+  border-bottom: 1px solid var(--os-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+}
+
+.os-topbar-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  cursor: pointer;
+}
+
+.os-brand-name {
+  font-size: 1.02rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--os-text);
+}
+
+.os-brand-tag {
+  font-size: 0.68rem;
+  font-family: var(--font-code, monospace);
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--os-accent-soft);
+  color: var(--os-accent);
+  font-weight: 700;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+/* Center Pill Tab Navigation */
+.os-pill-tabs {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.08);
+  border: 1px solid var(--os-border);
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.os-pill-tabs::-webkit-scrollbar {
+  display: none;
+}
+
+.os-pill-tab {
+  position: relative;
+  padding: 7px 14px;
+  border-radius: 999px;
+  border: none;
+  background: transparent;
+  color: var(--os-text-secondary);
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: color 0.2s ease;
+  z-index: 1;
+}
+
+.os-pill-tab:hover {
+  color: var(--os-text);
+}
+
+.os-pill-tab.active {
+  color: var(--os-pill-active-text);
+}
+
+.os-pill-active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 999px;
+  background: var(--os-pill-active-bg);
+  z-index: -1;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.16);
+}
+
+.os-tab-badge {
+  font-size: 0.66rem;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: rgba(148, 163, 184, 0.2);
+  font-weight: 700;
+}
+
+.os-pill-tab.active .os-tab-badge {
+  background: rgba(255, 255, 255, 0.22);
+}
+
+/* Topbar Right Controls */
+.os-topbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.os-icon-btn {
+  height: 36px;
+  padding: 0 10px;
+  border-radius: 10px;
+  border: 1px solid var(--os-border);
+  background: var(--os-surface);
+  color: var(--os-text-secondary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.os-icon-btn:hover {
+  color: var(--os-text);
+  border-color: var(--os-border-strong);
+}
+
+.os-cta-btn {
+  height: 36px;
+  padding: 0 16px;
+  border-radius: 999px;
+  border: none;
+  background: var(--os-pill-active-bg);
+  color: var(--os-pill-active-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+}
+
+.os-cta-btn:hover {
+  transform: translateY(-1px);
+  opacity: 0.92;
+}
+
+/* Workspace Stage Content Area */
+.os-stage {
+  flex: 1;
+  width: 100%;
+  max-width: 1380px;
+  margin: 0 auto;
+  padding: 28px 28px 56px;
+}
+
+/* Clean Section Overrides when mounted inside OS Stage */
+.os-stage section {
+  padding: 16px 0 !important;
+  min-height: auto !important;
+  background: transparent !important;
+  border-top: none !important;
+}
+
+.os-stage .grid-bg,
+.os-stage .certs-orb,
+.os-stage .cert-particles {
+  display: none !important;
+}
+
+/* ============================================================================
+   UNIFIED MOORLY OCEANIC-TEAL GLASS + ANIMATED GLOWING GRADIENT TEXT (ALL PAGES)
+============================================================================ */
+@keyframes moorlyTextFlow {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes moorlyGlowPulse {
+  0%, 100% {
+    filter: drop-shadow(0 0 14px rgba(45, 212, 191, 0.35))
+            drop-shadow(0 0 32px rgba(20, 184, 166, 0.18));
+  }
+  50% {
+    filter: drop-shadow(0 0 22px rgba(94, 234, 212, 0.58))
+            drop-shadow(0 0 46px rgba(6, 182, 212, 0.28));
+  }
+}
+
+/* Animated flowing gradient text + luminous aura ("humaagyo") across ALL tabs */
+[data-os-theme="dark"] .os-stage .gradient-text,
+[data-os-theme="dark"] .os-stage .gradient-text-data,
+[data-os-theme="dark"] .os-stage .gradient-text-flagship,
+[data-os-theme="dark"] .os-stage .ocean-gradient-text,
+[data-os-theme="dark"] .os-stage .ov-greeting,
+[data-os-theme="dark"] .os-stage .quote-amount,
+[data-os-theme="dark"] .os-stage .os-brand-name {
+  background: linear-gradient(
+    120deg,
+    #f0fdfa 0%,
+    #5eead4 24%,
+    #14b8a6 48%,
+    #38bdf8 72%,
+    #34d399 88%,
+    #f0fdfa 100%
+  ) !important;
+  background-size: 260% 260% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: moorlyTextFlow 6s ease-in-out infinite, moorlyGlowPulse 4.5s ease-in-out infinite !important;
+}
+
+/* Subtle glowing aura on main section titles in Dark Mode */
+[data-os-theme="dark"] .os-stage .section-title,
+[data-os-theme="dark"] .os-stage .os-card-title,
+[data-os-theme="dark"] .os-stage .ov-kpi-value {
+  color: #f0fdfa;
+  text-shadow: 0 0 24px rgba(45, 212, 191, 0.22);
+}
+
+/* Light Mode animated crisp gradient text (Cilvo Cobalt -> Teal) */
+[data-os-theme="light"] .os-stage .gradient-text,
+[data-os-theme="light"] .os-stage .gradient-text-data,
+[data-os-theme="light"] .os-stage .gradient-text-flagship,
+[data-os-theme="light"] .os-stage .ov-greeting {
+  background: linear-gradient(120deg, #0f172a 0%, #2563eb 38%, #0d9488 72%, #0f172a 100%) !important;
+  background-size: 240% 240% !important;
+  -webkit-background-clip: text !important;
+  background-clip: text !important;
+  -webkit-text-fill-color: transparent !important;
+  animation: moorlyTextFlow 7s ease-in-out infinite !important;
+  filter: drop-shadow(0 4px 14px rgba(37, 99, 235, 0.14));
+}
+
+/* Apply Moorly Oceanic-Teal Glass Palette to EVERY existing page's cards, badges & inputs */
+[data-os-theme="dark"] .os-stage .glass-card,
+[data-os-theme="dark"] .os-stage .skill-card,
+[data-os-theme="dark"] .os-stage .exp-card,
+[data-os-theme="dark"] .os-stage .cert-card,
+[data-os-theme="dark"] .os-stage .service-card,
+[data-os-theme="dark"] .os-stage .pillar-card,
+[data-os-theme="dark"] .os-stage .testimonial-card,
+[data-os-theme="dark"] .os-stage .blog-card,
+[data-os-theme="dark"] .os-stage .contact-form-wrap,
+[data-os-theme="dark"] .os-stage .info-item,
+[data-os-theme="dark"] .os-stage .hiring-cta-banner,
+[data-os-theme="dark"] .os-stage .about-profile,
+[data-os-theme="dark"] .os-stage .honors-callout {
+  background: linear-gradient(
+    145deg,
+    rgba(8, 33, 40, 0.72) 0%,
+    rgba(4, 20, 25, 0.82) 100%
+  ) !important;
+  border: 1px solid rgba(94, 234, 212, 0.15) !important;
+  backdrop-filter: blur(22px) !important;
+  -webkit-backdrop-filter: blur(22px) !important;
+  box-shadow: 0 1px 0 rgba(94, 234, 212, 0.14) inset, 0 18px 42px rgba(0, 10, 14, 0.42) !important;
+}
+
+[data-os-theme="dark"] .os-stage .glass-card:hover,
+[data-os-theme="dark"] .os-stage .skill-card:hover,
+[data-os-theme="dark"] .os-stage .exp-card:hover,
+[data-os-theme="dark"] .os-stage .cert-card:hover,
+[data-os-theme="dark"] .os-stage .service-card:hover,
+[data-os-theme="dark"] .os-stage .pillar-card:hover,
+[data-os-theme="dark"] .os-stage .testimonial-card:hover,
+[data-os-theme="dark"] .os-stage .blog-card:hover {
+  border-color: rgba(45, 212, 191, 0.45) !important;
+  box-shadow: 0 1px 0 rgba(94, 234, 212, 0.25) inset,
+              0 22px 52px rgba(0, 12, 16, 0.55),
+              0 0 30px rgba(20, 184, 166, 0.18) !important;
+}
+
+/* Unify section pills, labels, highlights & buttons across all tabs */
+[data-os-theme="dark"] .os-stage .section-label,
+[data-os-theme="dark"] .os-stage .certs-badge-pill,
+[data-os-theme="dark"] .os-stage .filter-btn.active {
+  background: rgba(20, 184, 166, 0.16) !important;
+  border-color: rgba(45, 212, 191, 0.42) !important;
+  color: #5eead4 !important;
+  box-shadow: 0 0 20px rgba(20, 184, 166, 0.22) !important;
+}
+
+[data-os-theme="dark"] .os-stage .btn-primary,
+[data-os-theme="dark"] .os-stage .submit-btn {
+  background: linear-gradient(135deg, #0d9488 0%, #14b8a6 55%, #2dd4bf 100%) !important;
+  color: #021417 !important;
+  box-shadow: 0 10px 28px rgba(20, 184, 166, 0.35) !important;
+}
+
+[data-os-theme="dark"] .os-stage .btn-outline {
+  border-color: rgba(45, 212, 191, 0.4) !important;
+  color: #5eead4 !important;
+  background: rgba(20, 184, 166, 0.08) !important;
+}
+
+[data-os-theme="dark"] .os-stage .form-input {
+  background: rgba(4, 19, 24, 0.85) !important;
+  border-color: rgba(94, 234, 212, 0.18) !important;
+  color: #f0fdfa !important;
+}
+
+[data-os-theme="dark"] .os-stage .form-input:focus {
+  border-color: #2dd4bf !important;
+  box-shadow: 0 0 22px rgba(20, 184, 166, 0.28) !important;
+}
+
+/* Glowing highlighted text inside subtitles (like Credentials & About) */
+[data-os-theme="dark"] .os-stage .c-hl-blue,
+[data-os-theme="dark"] .os-stage .c-hl-cyan,
+[data-os-theme="dark"] .os-stage .c-hl-emerald {
+  color: #5eead4 !important;
+  text-shadow: 0 0 16px rgba(45, 212, 191, 0.45);
+}
+
+[data-os-theme="dark"] .os-stage .c-hl-gold {
+  color: #fcd34d !important;
+  text-shadow: 0 0 16px rgba(251, 191, 36, 0.45);
+}
+
+/* Make existing sections readable in Light Mode too */
+[data-os-theme="light"] .os-stage .section-title,
+[data-os-theme="light"] .os-stage h1,
+[data-os-theme="light"] .os-stage h2,
+[data-os-theme="light"] .os-stage h3 {
+  color: #0f172a;
+}
+
+[data-os-theme="light"] .os-stage .glass-card,
+[data-os-theme="light"] .os-stage .skill-card,
+[data-os-theme="light"] .os-stage .exp-card,
+[data-os-theme="light"] .os-stage .cert-card,
+[data-os-theme="light"] .os-stage .service-card {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #0f172a !important;
+  box-shadow: var(--os-card-shadow) !important;
+}
+
+[data-os-theme="light"] .os-stage p,
+[data-os-theme="light"] .os-stage .section-subtitle,
+[data-os-theme="light"] .os-stage .certs-subtitle,
+[data-os-theme="light"] .os-stage .exp-desc,
+[data-os-theme="light"] .os-stage .exp-achievements li,
+[data-os-theme="light"] .os-stage .exp-period,
+[data-os-theme="light"] .os-stage .t-spotlight-text,
+[data-os-theme="light"] .os-stage .t-text,
+[data-os-theme="light"] .os-stage .service-list li {
+  color: #475569 !important;
+}
+
+[data-os-theme="light"] .os-stage .sc-name,
+[data-os-theme="light"] .os-stage .search-input,
+[data-os-theme="light"] .os-stage .t-spotlight-name,
+[data-os-theme="light"] .os-stage .t-name,
+[data-os-theme="light"] .os-stage .t-nav-btn,
+[data-os-theme="light"] .os-stage .honors-degree,
+[data-os-theme="light"] .os-stage .bento-collab-title,
+[data-os-theme="light"] .os-stage .ci-name,
+[data-os-theme="light"] .os-stage .exp-title,
+[data-os-theme="light"] .os-stage .cert-name,
+[data-os-theme="light"] .os-stage .service-title,
+[data-os-theme="light"] .os-stage .hcb-title,
+[data-os-theme="light"] .os-stage .hub-link,
+[data-os-theme="light"] .os-stage .blog-tag-btn {
+  color: #0f172a !important;
+}
+
+[data-os-theme="light"] .os-stage .skills-meta-bar,
+[data-os-theme="light"] .os-stage .certs-meta-bar,
+[data-os-theme="light"] .os-stage .cert-graduation-spotlight,
+[data-os-theme="light"] .os-stage .article-card,
+[data-os-theme="light"] .os-stage .avatar-status,
+[data-os-theme="light"] .os-stage .profile-sphere-box,
+[data-os-theme="light"] .os-stage .bento-collab-hub,
+[data-os-theme="light"] .os-stage .constellation-inspector,
+[data-os-theme="light"] .os-stage .payload-inspector-strip,
+[data-os-theme="light"] .os-stage .hiring-cta-banner {
+  background: #ffffff !important;
+  border-color: #e5e7eb !important;
+  color: #0f172a !important;
+}
+
+[data-os-theme="light"] .os-stage .form-input {
+  background: #f8fafc !important;
+  border: 1px solid #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+[data-os-theme="light"] .os-stage .form-input:focus {
+  background: #ffffff !important;
+  border-color: #2563eb !important;
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.14) !important;
+}
+
+[data-os-theme="light"] .os-stage .btn-outline {
+  color: #2563eb !important;
+  border-color: rgba(37, 99, 235, 0.35) !important;
+  background: rgba(37, 99, 235, 0.06) !important;
+}
+
+[data-os-theme="light"] .os-stage .constellation-tag {
+  background: rgba(255, 255, 255, 0.92) !important;
+  border-color: #cbd5e1 !important;
+  color: #0f172a !important;
+}
+
+/* ============================================================================
+   OVERVIEW DASHBOARD (CILVO KPI + MOORLY SVG VOYAGE + 3D CORE)
+============================================================================ */
+.ov-header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 24px;
+  flex-wrap: wrap;
+}
+
+.ov-greeting {
+  font-size: clamp(1.7rem, 2.8vw, 2.35rem);
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--os-text);
+  margin: 0;
+  line-height: 1.15;
+}
+
+.ov-sub {
+  margin: 6px 0 0;
+  font-size: 0.9rem;
+  color: var(--os-text-secondary);
+}
+
+.ov-header-pills {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.ov-status-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 14px;
+  border-radius: 999px;
+  background: var(--os-surface);
+  border: 1px solid var(--os-border);
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--os-text);
+}
+
+.ov-live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #10b981;
+  box-shadow: 0 0 10px #10b981;
+}
+
+/* 4-Column KPI Row */
+.ov-kpi-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 20px;
+}
+
+.ov-kpi-card {
+  padding: 20px 22px;
+  border-radius: 18px;
+  border: 1px solid var(--os-border);
+  box-shadow: var(--os-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.ov-kpi-card:hover {
+  transform: translateY(-4px);
+}
+
+.ov-kpi-card.kpi-1 {
+  background: var(--kpi-1-bg);
+  border-color: var(--kpi-1-border);
+  color: var(--kpi-1-text);
+}
+.ov-kpi-card.kpi-2 {
+  background: var(--kpi-2-bg);
+  border-color: var(--kpi-2-border);
+  color: var(--kpi-2-text);
+}
+.ov-kpi-card.kpi-3 {
+  background: var(--kpi-3-bg);
+  border-color: var(--kpi-3-border);
+  color: var(--kpi-3-text);
+}
+.ov-kpi-card.kpi-4 {
+  background: var(--kpi-4-bg);
+  border-color: var(--kpi-4-border);
+  color: var(--kpi-4-text);
+}
+
+.ov-kpi-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.78rem;
+  font-weight: 600;
+  opacity: 0.85;
+}
+
+.ov-kpi-value {
+  font-size: 2rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.ov-kpi-foot {
+  font-size: 0.74rem;
+  opacity: 0.78;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+/* Bento Main Grid (Voyage + 3D Core) */
+.ov-bento-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+  margin-bottom: 20px;
+}
+
+.os-card {
+  position: relative;
+  background: var(--os-surface);
+  border: 1px solid var(--os-border);
+  border-radius: 20px;
+  padding: 22px 24px;
+  box-shadow: var(--os-card-shadow);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  overflow: hidden;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease, transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.os-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 12%;
+  right: 12%;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(45, 212, 191, 0.5), transparent);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+.os-card:hover {
+  border-color: var(--os-border-strong);
+  box-shadow: 0 1px 0 rgba(94, 234, 212, 0.25) inset, 0 22px 50px rgba(0, 12, 16, 0.48), 0 0 28px rgba(20, 184, 166, 0.12);
+}
+
+/* Tactile button press feedback across all workspace buttons */
+.os-icon-btn:active,
+.os-cta-btn:active,
+.os-pill-tab:active,
+.os-rail-btn:active,
+.ov-check-item:active,
+.voyage-stop:active {
+  transform: scale(0.96) !important;
+}
+
+.os-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.os-card-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--os-text);
+  margin: 0;
+}
+
+.os-card-sub {
+  font-size: 0.78rem;
+  color: var(--os-text-secondary);
+  margin: 2px 0 0;
+}
+
+/* Animated SVG Voyage Path (Inspired by Moorly voyage.tsx) */
+.voyage-stage {
+  position: relative;
+  padding: 18px 8px 10px;
+}
+
+.voyage-svg {
+  width: 100%;
+  height: 130px;
+  overflow: visible;
+}
+
+.voyage-milestones {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.voyage-stop {
+  padding: 10px 12px;
+  border-radius: 12px;
+  border: 1px solid var(--os-border);
+  background: var(--os-bg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.voyage-stop:hover,
+.voyage-stop.active {
+  border-color: var(--os-accent);
+  background: var(--os-accent-soft);
+}
+
+.vs-year {
+  font-size: 0.68rem;
+  font-family: var(--font-code, monospace);
+  color: var(--os-accent);
+  font-weight: 700;
+}
+
+.vs-title {
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--os-text);
+  margin-top: 2px;
+}
+
+.vs-sub {
+  font-size: 0.7rem;
+  color: var(--os-text-secondary);
+  margin-top: 2px;
+}
+
+/* Quick Action Checklist (Cilvo "Today" Panel) */
+.ov-bottom-grid {
+  display: grid;
+  grid-template-columns: 1.45fr 1fr;
+  gap: 18px;
+}
+
+.ov-checklist {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.ov-check-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 13px;
+  border: 1px solid var(--os-border);
+  background: var(--os-bg);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+  width: 100%;
+  color: var(--os-text);
+}
+
+.ov-check-item:hover {
+  border-color: var(--os-accent);
+  transform: translateX(3px);
+}
+
+.ov-check-left {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.ov-check-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background: var(--os-accent-soft);
+  color: var(--os-accent);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.ov-check-title {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--os-text);
+}
+
+.ov-check-desc {
+  font-size: 0.74rem;
+  color: var(--os-text-secondary);
+}
+
+/* ============================================================================
+   PROJECTS PIPELINE & INTERACTIVE MOORLY QUOTE SLIDER
+============================================================================ */
+.pipe-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.pipe-card {
+  background: var(--os-surface);
+  border: 1px solid var(--os-border);
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: var(--os-card-shadow);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  cursor: pointer;
+  transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s ease;
+}
+
+.pipe-card:hover {
+  transform: translateY(-5px);
+  border-color: var(--os-accent);
+}
+
+.pipe-card-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.pipe-title {
+  font-size: 1rem;
+  font-weight: 800;
+  color: var(--os-text);
+  margin: 0;
+}
+
+.pipe-sub {
+  font-size: 0.76rem;
+  color: var(--os-text-secondary);
+  margin: 3px 0 0;
+}
+
+.pipe-badge {
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 3px 9px;
+  border-radius: 999px;
+  background: var(--os-accent-soft);
+  color: var(--os-accent);
+  white-space: nowrap;
+}
+
+/* 4-Stage Stepper inside each Project Card (Cilvo Install Projects style) */
+.pipe-stepper {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  padding: 10px 0;
+  border-top: 1px solid var(--os-border);
+  border-bottom: 1px solid var(--os-border);
+}
+
+.pipe-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.66rem;
+  color: var(--os-text-secondary);
+}
+
+.pipe-step-dot {
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  background: var(--os-accent);
+  color: #ffffff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.65rem;
+}
+
+.pipe-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.pipe-tag {
+  font-size: 0.7rem;
+  padding: 3px 8px;
+  border-radius: 7px;
+  background: var(--os-bg);
+  border: 1px solid var(--os-border);
+  color: var(--os-text-secondary);
+  font-weight: 600;
+}
+
+.pipe-footer {
+  margin-top: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 0.76rem;
+  color: var(--os-accent);
+  font-weight: 700;
+}
+
+/* Moorly-style Interactive Quote / Scope Slider Card */
+.quote-grid {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 20px;
+}
+
+.quote-amount {
+  font-size: 2.3rem;
+  font-weight: 900;
+  letter-spacing: -0.03em;
+  color: var(--os-text);
+  margin: 6px 0 18px;
+}
+
+.quote-slider-group {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.quote-slider-row {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.quote-slider-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--os-text-secondary);
+}
+
+.quote-slider-label strong {
+  color: var(--os-text);
+}
+
+.os-range {
+  width: 100%;
+  accent-color: var(--os-accent);
+  height: 6px;
+  cursor: pointer;
+}
+
+.quote-summary-box {
+  background: var(--os-bg);
+  border: 1px solid var(--os-border);
+  border-radius: 16px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.quote-summary-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.82rem;
+  color: var(--os-text-secondary);
+  padding-bottom: 8px;
+  border-bottom: 1px solid var(--os-border);
+}
+
+.quote-summary-row strong {
+  color: var(--os-text);
+}
+
+/* Mobile Responsive */
+@media (max-width: 1120px) {
+  .ov-kpi-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .ov-bento-grid,
+  .ov-bottom-grid,
+  .quote-grid {
+    grid-template-columns: 1fr;
+  }
+  .pipe-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* Fallback backdrop for Project Case Study modal before EngineeringLabModal lazy-loads */
+.lab-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9500;
+  background: rgba(2, 10, 14, 0.82);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.ov-stack-grid,
+.case-arch-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+@media (max-width: 1024px) {
+  .os-rail {
+    display: none;
+  }
+  .os-main-col {
+    margin-left: 0;
+    padding-top: 112px;
+  }
+  .os-topbar {
+    left: 0;
+    height: auto;
+    padding: 10px 14px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .os-pill-tabs {
+    order: 3;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 768px) {
+  .os-stage {
+    padding: 18px 14px 48px;
+  }
+  .ov-kpi-grid,
+  .pipe-grid,
+  .voyage-milestones,
+  .ov-stack-grid,
+  .case-arch-grid {
+    grid-template-columns: 1fr;
+  }
+  .os-brand-tag {
+    display: none;
+  }
+  .os-cta-btn span {
+    display: none;
+  }
+}
