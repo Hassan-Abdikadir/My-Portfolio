@@ -135,6 +135,20 @@ function App() {
     }
   }, [])
 
+  // Desktop magnetic cursor-follow aura on primary cards (zero cost on touch screens)
+  useEffect(() => {
+    if (!window.matchMedia?.('(hover: hover) and (pointer: fine)').matches) return
+    const onPointerMove = (e) => {
+      const card = e.target?.closest?.('.os-card, .proj-featured-card, .pipe-card, .ov-kpi-card')
+      if (!card) return
+      const rect = card.getBoundingClientRect()
+      card.style.setProperty('--mx', `${e.clientX - rect.left}px`)
+      card.style.setProperty('--my', `${e.clientY - rect.top}px`)
+    }
+    document.addEventListener('pointermove', onPointerMove, { passive: true })
+    return () => document.removeEventListener('pointermove', onPointerMove)
+  }, [])
+
   // Global tactile click & subtle hover audio for every interactive button/link
   useEffect(() => {
     const onGlobalClick = (e) => {
@@ -396,15 +410,16 @@ function App() {
                       projects={projects}
                       onNavigate={navigateTab}
                       onSliderTick={playSliderSound}
+                      lang={lang}
                     />
                   )}
 
                   {activeTab === 'skills' && (
-                    <WorkspaceSkills onNavigate={navigateTab} />
+                    <WorkspaceSkills onNavigate={navigateTab} lang={lang} />
                   )}
 
                   {activeTab === 'experience' && (
-                    <WorkspaceExperience testimonials={testimonials} onNavigate={navigateTab} />
+                    <WorkspaceExperience testimonials={testimonials} onNavigate={navigateTab} lang={lang} />
                   )}
 
                   {activeTab === 'credentials' && (

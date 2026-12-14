@@ -26,7 +26,7 @@ const CAT_ICONS = {
  * - Interactive Project-to-Skill Matrix covering ALL 4 Featured + 13 Projects of 2026
  * - Other Technical Interests (6) + Currently Learning & Improving (7)
  */
-export default function WorkspaceSkills({ onNavigate }) {
+export default function WorkspaceSkills({ onNavigate, lang = 'en' }) {
   const {
     skillCategories,
     techStackBadges,
@@ -71,11 +71,15 @@ export default function WorkspaceSkills({ onNavigate }) {
     <div>
       {/* Ultra-Premium Spatial Hero Banner */}
       <PageHeroBanner
-        eyebrow="3D INTERACTIVE TECH UNIVERSE"
+        eyebrow={lang === 'so' ? 'XIRFADAHA & DUNIDA 3D' : '3D INTERACTIVE TECH UNIVERSE'}
         tag="FULL-STACK • DATA • NETWORKING"
-        title="Technical Skills &"
-        highlight="3D Tech Universe"
-        subtitle="Full-Stack Engineering (React, Node, Express, Django, Go), Relational & NoSQL Databases, Data Analytics, Computer Networking & CCTV, AI/Cybersecurity, and modern developer tools."
+        title={lang === 'so' ? 'Xirfadaha Farsamo &' : 'Technical Skills &'}
+        highlight={lang === 'so' ? 'Dunida 3D Tech' : '3D Tech Universe'}
+        subtitle={
+          lang === 'so'
+            ? 'Full-Stack Engineering (React, Node, Express, Django, Go), Databases (SQL & NoSQL), Data Analytics, Computer Networking & CCTV, AI, iyo Odoo ERP.'
+            : 'Full-Stack Engineering (React, Node, Express, Django, Go), Relational & NoSQL Databases, Data Analytics, Computer Networking & CCTV, AI/Cybersecurity, and modern developer tools.'
+        }
         accent="#818CF8"
         accent2="#22D3EE"
         icon={<FiCpu />}

@@ -24,13 +24,54 @@ const FLAGSHIP_PREVIEWS = {
   'edu-mgmt-systems': '/projects/ecommerce-platform.png',
 }
 
+function ProjectMicroMockup({ proj }) {
+  return (
+    <div
+      className="proj-micro-mockup"
+      style={{ '--mock-accent': proj.accent }}
+      aria-hidden="true"
+    >
+      <div className="proj-micro-bar">
+        <div className="proj-micro-dots">
+          <span /><span /><span />
+        </div>
+        <span className="proj-micro-slug">{proj.slug}.app</span>
+        <span className="proj-micro-live">LIVE</span>
+      </div>
+      <div className="proj-micro-canvas">
+        <div className="proj-micro-sidebar">
+          <span className="active" />
+          <span />
+          <span />
+        </div>
+        <div className="proj-micro-main">
+          <div className="proj-micro-kpis">
+            <div />
+            <div />
+            <div />
+          </div>
+          <svg className="proj-micro-wave" viewBox="0 0 180 34" fill="none">
+            <path
+              d="M2 26 C 28 24, 38 10, 62 14 C 86 18, 96 6, 122 10 C 146 14, 158 4, 178 6"
+              stroke={proj.accent}
+              strokeWidth="2.2"
+              strokeLinecap="round"
+            />
+            <circle cx="178" cy="6" r="3" fill={proj.accent} />
+          </svg>
+        </div>
+      </div>
+    </div>
+  )
+}
+
 /**
  * Page 2: Projects Hub
  * - 4 Featured Flagship Initiatives (FullStack Academy, Data Ray, Portfolio, Edu/Mgmt Systems)
- * - Complete 2026 Collection (All 13 Projects with search, category filter & inspection modal)
+ * - Complete 2026 Collection (All 13 Projects with search, category filter, micro-UI mockups & inspection modal)
  * - Live Interactive Quote & Scope Estimator Slider
  */
-export default function WorkspaceProjects({ projects = [], onNavigate, onSliderTick }) {
+export default function WorkspaceProjects({ projects = [], onNavigate, onSliderTick, lang = 'en' }) {
   const [filter, setFilter] = useState('All')
   const [search, setSearch] = useState('')
   const [selected, setSelected] = useState(null)
@@ -82,11 +123,15 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
     <div>
       {/* Ultra-Premium Spatial Hero Banner */}
       <PageHeroBanner
-        eyebrow="PRODUCTION SYSTEMS ARCHIVE"
+        eyebrow={lang === 'so' ? 'KAYDKA MASHAARIICDA 2026' : 'PRODUCTION SYSTEMS ARCHIVE'}
         tag="2026 ENGINEERING PORTFOLIO"
-        title="Featured Projects &"
-        highlight="2026 Collection"
-        subtitle="4 Flagship Initiatives (FullStack Academy, Data Ray, Portfolio, Management Systems) + 13 Software Development Projects for 2026 — click any card to inspect architecture, stack & live specs."
+        title={lang === 'so' ? 'Mashaariicda Waaweyn &' : 'Featured Projects &'}
+        highlight={lang === 'so' ? 'Ururinta 2026' : '2026 Collection'}
+        subtitle={
+          lang === 'so'
+            ? '4 Mashruuc oo waaweyn (FullStack Academy, Data Ray, Portfolio, Edu/Mgmt) + 13 Mashruuc oo 2026 ah — taabo kaadh kasta si aad u aragto naqshadda iyo tignoolajiyada.'
+            : '4 Flagship Initiatives (FullStack Academy, Data Ray, Portfolio, Management Systems) + 13 Software Development Projects for 2026 — click any card to inspect architecture, stack & live specs.'
+        }
         accent="#14B8A6"
         accent2="#38BDF8"
         icon={<FiLayers />}
@@ -251,6 +296,7 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
               whileHover={{ y: -6, scale: 1.01 }}
               whileTap={{ scale: 0.98 }}
             >
+              <ProjectMicroMockup proj={proj} />
               <div className="pipe-card-top">
                 <div>
                   <span style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code, monospace)', fontWeight: 800, color: proj.accent }}>

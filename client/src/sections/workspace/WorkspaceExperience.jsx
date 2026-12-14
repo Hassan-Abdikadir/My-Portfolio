@@ -16,7 +16,7 @@ const EXP_FILTERS = ['All', 'Leadership & SaaS', 'Networking & ICT', 'Teamwork &
  * - Achievements & Recognition Wall (All 7 incl. Somaliland Tech Expo)
  * - Testimonials / Endorsements
  */
-export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
+export default function WorkspaceExperience({ testimonials = [], onNavigate, lang = 'en' }) {
   const { professionalExperience, education, achievements, projects2026, researchExperience } = hassanMasterProfile
   const [filter, setFilter] = useState('All')
   const [expandedId, setExpandedId] = useState('sombill-pos-it-manager')
@@ -32,11 +32,15 @@ export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
     <div>
       {/* Ultra-Premium Spatial Hero Banner */}
       <PageHeroBanner
-        eyebrow="CAREER & LEADERSHIP TRACK"
+        eyebrow={lang === 'so' ? 'KHIBRADA SHAQO & CILMI-BAADHISTA' : 'CAREER & LEADERSHIP TRACK'}
         tag="IT MANAGER • ENGINEER • MENTOR"
-        title="Experience, Leadership &"
-        highlight="Achievements"
-        subtitle="IT Manager & Lead Software Architect at SomBill POS • Network Technician at ISB • Team Collaboration at SomDev Solutions • B.Sc. Computer Science (3.92/4.00 GPA, Admas University)."
+        title={lang === 'so' ? 'Khibradda, Hoggaaminta &' : 'Experience, Leadership &'}
+        highlight={lang === 'so' ? 'Guulaha La Gaaray' : 'Achievements'}
+        subtitle={
+          lang === 'so'
+            ? 'IT Manager & Lead Software Architect ee SomBill POS • Network Technician ee ISB • SomDev Solutions • Cilmi-baadhista IoT Deep Learning (2025) • Admas University (3.92 GPA).'
+            : 'IT Manager & Lead Software Architect at SomBill POS • Network Technician at ISB • Team Collaboration at SomDev Solutions • B.Sc. Computer Science (3.92/4.00 GPA, Admas University).'
+        }
         accent="#F59E0B"
         accent2="#14B8A6"
         icon={<FiBriefcase />}

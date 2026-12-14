@@ -2846,3 +2846,214 @@ textarea,
     margin-bottom: 64px;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   2026 PROJECTS MICRO-UI MOCKUPS, MAGNETIC AURA & @MEDIA PRINT CV
+═══════════════════════════════════════════════════════════════════════ */
+.proj-micro-mockup {
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--mock-accent, #14B8A6) 30%, rgba(255, 255, 255, 0.08));
+  background: linear-gradient(145deg, rgba(4, 18, 24, 0.9), rgba(7, 26, 32, 0.92));
+  margin-bottom: 12px;
+}
+
+.proj-micro-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.04);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+.proj-micro-dots {
+  display: flex;
+  gap: 4px;
+}
+
+.proj-micro-dots span {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+}
+
+.proj-micro-dots span:nth-child(1) { background: #FB7185; }
+.proj-micro-dots span:nth-child(2) { background: #FBBF24; }
+.proj-micro-dots span:nth-child(3) { background: #34D399; }
+
+.proj-micro-slug {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.62rem;
+  color: #94B0B7;
+}
+
+.proj-micro-live {
+  font-family: 'Fira Code', monospace;
+  font-size: 0.56rem;
+  font-weight: 800;
+  padding: 1px 6px;
+  border-radius: 999px;
+  color: var(--mock-accent, #2DD4BF);
+  background: color-mix(in srgb, var(--mock-accent, #14B8A6) 16%, transparent);
+}
+
+.proj-micro-canvas {
+  display: grid;
+  grid-template-columns: 36px 1fr;
+  gap: 8px;
+  padding: 8px 10px;
+  align-items: center;
+}
+
+.proj-micro-sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.proj-micro-sidebar span {
+  height: 5px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.proj-micro-sidebar span.active {
+  background: var(--mock-accent, #14B8A6);
+}
+
+.proj-micro-main {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.proj-micro-kpis {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+}
+
+.proj-micro-kpis div {
+  height: 8px;
+  border-radius: 4px;
+  background: color-mix(in srgb, var(--mock-accent, #14B8A6) 18%, rgba(255, 255, 255, 0.05));
+}
+
+.proj-micro-wave {
+  width: 100%;
+  height: 24px;
+  display: block;
+}
+
+[data-os-theme="light"] .proj-micro-mockup {
+  background: linear-gradient(145deg, #FFFFFF, #F0FDFA);
+  border-color: color-mix(in srgb, var(--mock-accent, #0D9488) 28%, rgba(15, 23, 42, 0.08));
+}
+
+[data-os-theme="light"] .proj-micro-bar {
+  background: rgba(15, 23, 42, 0.04);
+  border-bottom-color: rgba(15, 23, 42, 0.07);
+}
+
+[data-os-theme="light"] .proj-micro-slug {
+  color: #475569;
+}
+
+[data-os-theme="light"] .proj-micro-sidebar span {
+  background: rgba(15, 23, 42, 0.12);
+}
+
+/* Magnetic Cursor-Follow Bioluminescent Aura (Desktop Hover) */
+@media (hover: hover) and (pointer: fine) {
+  .os-card,
+  .proj-featured-card,
+  .pipe-card,
+  .ov-kpi-card {
+    position: relative;
+  }
+
+  .os-card::after,
+  .proj-featured-card::after,
+  .pipe-card::after,
+  .ov-kpi-card::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(
+      340px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(45, 212, 191, 0.12),
+      transparent 65%
+    );
+    transition: opacity 0.28s ease;
+    z-index: 0;
+  }
+
+  .os-card:hover::after,
+  .proj-featured-card:hover::after,
+  .pipe-card:hover::after,
+  .ov-kpi-card:hover::after {
+    opacity: 1;
+  }
+
+  [data-os-theme="light"] .os-card::after,
+  [data-os-theme="light"] .proj-featured-card::after,
+  [data-os-theme="light"] .pipe-card::after,
+  [data-os-theme="light"] .ov-kpi-card::after {
+    background: radial-gradient(
+      320px circle at var(--mx, 50%) var(--my, 50%),
+      rgba(13, 148, 136, 0.1),
+      transparent 65%
+    );
+  }
+}
+
+/* Unified Card Border-Radius Harmony */
+.os-card {
+  border-radius: 22px;
+}
+
+.proj-featured-card,
+.pipe-card {
+  border-radius: 20px;
+}
+
+/* Dedicated Clean @media print Stylesheet for Interactive CV */
+@media print {
+  .os-rail,
+  .os-topbar,
+  .os-mobile-dock,
+  .os-footer,
+  .os-aurora-layer,
+  .ai-chatbot-wrapper,
+  .resume-role-selector-bar,
+  .resume-actions-group,
+  .modal-close {
+    display: none !important;
+  }
+
+  .os-main-col {
+    margin-left: 0 !important;
+    padding-top: 0 !important;
+  }
+
+  .modal-backdrop {
+    position: static !important;
+    background: #FFFFFF !important;
+    padding: 0 !important;
+  }
+
+  .resume-modal-card {
+    max-width: 100% !important;
+    max-height: none !important;
+    box-shadow: none !important;
+    border: none !important;
+    background: #FFFFFF !important;
+    color: #0F172A !important;
+    padding: 0 !important;
+  }
+}
