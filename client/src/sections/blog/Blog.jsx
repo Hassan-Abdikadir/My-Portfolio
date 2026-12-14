@@ -354,11 +354,15 @@ export default function Blog({ articles = [], lang }) {
 
         {/* Ultra-Premium Spatial Hero Banner */}
         <PageHeroBanner
-          eyebrow="ENGINEERING RESEARCH & PAPERS"
-          tag="BILINGUAL EN / SO • DEEP DIVES"
+          eyebrow={lang === 'so' ? 'CILMI-BAADHISTA & QORAALLADA' : 'ENGINEERING RESEARCH & PAPERS'}
+          tag={lang === 'so' ? 'LABA-LUUQADLE EN / SO • FALANQAYN QOTO DHEER' : 'BILINGUAL EN / SO • DEEP DIVES'}
           title={lang === 'so' ? 'Qoraallada &' : 'Engineering Insights &'}
           highlight={lang === 'so' ? 'Falanqaynta Farsamo' : 'Architectural Writings'}
-          subtitle="Deep technical breakdowns authored by Hassan Abdikadir on SomBill POS architecture, FullStack Academy, PostgreSQL vs MongoDB, LAN/CCTV security, and data pipelines."
+          subtitle={
+            lang === 'so'
+              ? 'Qoraallo farsamo oo uu diyaariyey Hassan Abdikadir kuna saabsan SomBill POS, FullStack Academy, PostgreSQL vs MongoDB, amniga LAN/CCTV, iyo xogta.'
+              : 'Deep technical breakdowns authored by Hassan Abdikadir on SomBill POS architecture, FullStack Academy, PostgreSQL vs MongoDB, LAN/CCTV security, and data pipelines.'
+          }
           accent="#818CF8"
           accent2="#14B8A6"
           icon={<FiBookOpen />}

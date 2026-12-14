@@ -156,26 +156,28 @@ export default function Contact({ developer = {}, t, lang }) {
       <div className="container" ref={ref}>
         {/* Ultra-Premium Spatial Hero Banner */}
         <PageHeroBanner
-          eyebrow="DIRECT ENGINEERING CHANNEL"
+          eyebrow={lang === 'so' ? 'KANAALKA XIRIIRKA TOOSKA AH' : 'DIRECT ENGINEERING CHANNEL'}
           tag="HARGEISA, SOMALILAND • GMT+3"
-          title="Let's Build Something"
-          highlight="Extraordinary"
+          title={lang === 'so' ? 'Aan Wada Dhisno Wax' : "Let's Build Something"}
+          highlight={lang === 'so' ? 'Cajiib ah' : 'Extraordinary'}
           subtitle={
-            t?.contact?.subtitle ||
-            'Have a software project, full-stack role, data analytics challenge, or collaboration idea? Send a direct message — Hassan responds within 24 hours.'
+            lang === 'so'
+              ? 'Ma haysaa mashruuc software ah, fursad shaqo, ama fikrad wada-shaqayn? Soo dir fariin toos ah — Hassan wuxuu ku soo jawaabayaa 24 saacadood gudahood.'
+              : t?.contact?.subtitle ||
+                'Have a software project, full-stack role, data analytics challenge, or collaboration idea? Send a direct message — Hassan responds within 24 hours.'
           }
           accent="#10B981"
           accent2="#38BDF8"
           icon={<FiMail />}
-          chips={['Open to Hire', 'Full-Stack & SaaS', 'Data Analytics', 'Open-Source', 'Direct Supabase Inbox']}
+          chips={lang === 'so' ? ['Diyaar u ah Shaqo', 'Full-Stack & SaaS', 'Data Analytics', 'Open-Source', 'Email & Supabase Toos ah'] : ['Open to Hire', 'Full-Stack & SaaS', 'Data Analytics', 'Open-Source', 'Direct Supabase Inbox']}
           metrics={[
-            { value: '< 24h', label: 'Response', accent: '#10B981' },
-            { value: '19+', label: 'Channels', accent: '#38BDF8' },
-            { value: 'GMT+3', label: 'Timezone', accent: '#F59E0B' },
+            { value: '< 24h', label: lang === 'so' ? 'Jawaab' : 'Response', accent: '#10B981' },
+            { value: '19+', label: lang === 'so' ? 'Kanaal' : 'Channels', accent: '#38BDF8' },
+            { value: 'GMT+3', label: lang === 'so' ? 'Waqti' : 'Timezone', accent: '#F59E0B' },
           ]}
           actions={
             <button type="button" className="os-cta-btn" onClick={copyContactEmail}>
-              <FiCopy /> Copy Direct Email
+              <FiCopy /> {lang === 'so' ? 'Nuqul Ka Qaad Email-ka' : 'Copy Direct Email'}
             </button>
           }
         />
@@ -186,8 +188,8 @@ export default function Contact({ developer = {}, t, lang }) {
             <div className="contact-status-card glass-card">
               <div className="cs-pulse" />
               <div>
-                <div className="cs-title">Open for Work</div>
-                <div className="cs-desc">Full-time, Freelance & System Consulting</div>
+                <div className="cs-title">{lang === 'so' ? 'Diyaar u ah Shaqo & Mashaariic' : 'Open for Work'}</div>
+                <div className="cs-desc">{lang === 'so' ? 'Shaqo joogto ah, Freelance & La-talin Nidaamyo' : 'Full-time, Freelance & System Consulting'}</div>
               </div>
             </div>
 

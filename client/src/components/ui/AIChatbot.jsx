@@ -10,17 +10,20 @@ const PRESET_PROMPTS = [
   '🤝 How can I hire or collaborate with Hassan?',
 ]
 
-const createWelcomeMessage = () => ({
+const createWelcomeMessage = (lang = 'en') => ({
   sender: 'bot',
-  text: `Welcome! I'm Hassan's Neural AI Concierge. ✨\nAsk me anything about his Software Engineering work, SomBill POS leadership, 17+ projects, Data Analytics, or hiring availability!`,
+  text:
+    lang === 'so'
+      ? `Ku soo dhawoow! Waxaan ahay Kaaliyaha AI ee Hassan. ✨\nI weydii wax kasta oo ku saabsan shaqadiisa Software Engineering, SomBill POS, 17+ mashaariic, Data Analytics, ama sida loola shaqeeyo!`
+      : `Welcome! I'm Hassan's Neural AI Concierge. ✨\nAsk me anything about his Software Engineering work, SomBill POS leadership, 17+ projects, Data Analytics, or hiring availability!`,
   time: new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' }),
 })
 
-export default function AIChatbot() {
+export default function AIChatbot({ lang = 'en' }) {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
-  const [messages, setMessages] = useState(() => [createWelcomeMessage()])
+  const [messages, setMessages] = useState(() => [createWelcomeMessage(lang)])
   const [sessionId] = useState(() => `visitor_${Math.random().toString(36).slice(2, 10)}`)
   const messagesEndRef = useRef(null)
 
@@ -98,9 +101,9 @@ export default function AIChatbot() {
             <span className="ai-btn-pulse" />
           </span>
           <span className="ai-toggle-copy">
-            <span className="ai-btn-text">Ask Hassan AI</span>
+            <span className="ai-btn-text">{lang === 'so' ? 'Weydii Hassan AI' : 'Ask Hassan AI'}</span>
             <span className="ai-btn-sub">
-              <FiZap /> Instant Neural Reply
+              <FiZap /> {lang === 'so' ? 'Jawaab Degdeg ah' : 'Instant Neural Reply'}
             </span>
           </span>
         </button>
@@ -222,7 +225,7 @@ export default function AIChatbot() {
                 className="ai-input"
                 value={input}
                 onChange={(e) => setInput(e.target.value)}
-                placeholder="Ask anything about Hassan..."
+                placeholder={lang === 'so' ? 'Weydii wax ku saabsan Hassan...' : 'Ask anything about Hassan...'}
                 maxLength={300}
               />
               <button

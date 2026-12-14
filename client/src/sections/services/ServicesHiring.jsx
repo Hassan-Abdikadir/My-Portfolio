@@ -101,13 +101,13 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
       <div className="container">
         {/* Ultra-Premium Spatial Hero Banner */}
         <PageHeroBanner
-          eyebrow="SERVICES & COLLABORATION STUDIO"
+          eyebrow={lang === 'so' ? 'ADEEGYADA & WADA-SHAQAYNTA' : 'SERVICES & COLLABORATION STUDIO'}
           tag="FULL-TIME • CONTRACT • CONSULTING"
-          title="Services &"
-          highlight="Let's Collaborate"
+          title={lang === 'so' ? 'Adeegyada &' : 'Services &'}
+          highlight={lang === 'so' ? 'Aan Wada Shaqayno' : "Let's Collaborate"}
           subtitle={
             lang === 'so'
-              ? 'Dooro adeegga ama mawduucyada wada-shaqaynta si aad toos fariin ama ballan ugu dirto.'
+              ? 'Dooro adeegga ama mawduucyada wada-shaqaynta hoose si aad toos Email ama WhatsApp ugu dirto.'
               : 'Select an engineering package and collaboration topics below to generate an instant tailored Email or WhatsApp inquiry.'
           }
           accent="#38BDF8"
@@ -187,10 +187,12 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
             <div className="os-card-head">
               <div>
                 <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <FiUsers style={{ color: 'var(--os-accent-bright)' }} /> Let&apos;s Collaborate — Select Your Interests
+                  <FiUsers style={{ color: 'var(--os-accent-bright)' }} /> {lang === 'so' ? 'Aan Wada Shaqayno — Dooro Mawduucyada' : "Let's Collaborate — Select Your Interests"}
                 </h2>
                 <p className="os-card-sub">
-                  Toggle one or more areas below to customize your direct WhatsApp or Email message
+                  {lang === 'so'
+                    ? 'Dooro hal ama ka badan si aad ugu habayso fariintaada WhatsApp ama Email-ka'
+                    : 'Toggle one or more areas below to customize your direct WhatsApp or Email message'}
                 </p>
               </div>
               <span className="os-brand-tag">{selectedTopics.length} SELECTED</span>
@@ -224,9 +226,9 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
             <div className="os-card-head">
               <div>
                 <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <FiGlobe style={{ color: 'var(--os-accent-bright)' }} /> Communication &amp; Languages
+                  <FiGlobe style={{ color: 'var(--os-accent-bright)' }} /> {lang === 'so' ? 'Isgaadhsiinta & Luuqadaha' : 'Communication & Languages'}
                 </h2>
-                <p className="os-card-sub">Seamless collaboration across Somaliland, MENA, UK &amp; EU</p>
+                <p className="os-card-sub">{lang === 'so' ? 'Wada-shaqayn fudud oo Somaliland, MENA, UK & EU ah' : 'Seamless collaboration across Somaliland, MENA, UK & EU'}</p>
               </div>
             </div>
 
@@ -272,7 +274,7 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
 
           <div className="hcb-actions">
             <a href={gmailComposeHref} target="_blank" rel="noreferrer" className="btn-primary hcb-btn" data-hover>
-              <FiCalendar /> Send Tailored Email <FiArrowUpRight />
+              <FiCalendar /> {lang === 'so' ? 'Dir Email Toos ah' : 'Send Tailored Email'} <FiArrowUpRight />
             </a>
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-outline hcb-btn" data-hover>
               <SiWhatsapp /> WhatsApp ({phoneDisplay})
@@ -283,7 +285,7 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
               onClick={() => onNavigate?.('contact')}
               data-hover
             >
-              <FiMail /> Open Full Contact Form
+              <FiMail /> {lang === 'so' ? 'Fur Foomka Xiriirka' : 'Open Full Contact Form'}
             </button>
           </div>
         </div>

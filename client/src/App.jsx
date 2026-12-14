@@ -38,6 +38,7 @@ function PageStageFallback() {
 import { usePortfolioData } from './hooks/usePortfolioData'
 import { useLanguage } from './hooks/useLanguage'
 import { useSoundFX } from './hooks/useSoundFX'
+import { SO_PROFILE } from './constants/somaliTranslations'
 
 import { ToastContainer } from 'react-toastify'
 import 'react-toastify/dist/ReactToastify.css'
@@ -238,7 +239,7 @@ function App() {
       <div className="os-shell" data-os-theme={osTheme}>
         {/* Slim Left Icon Rail (Cilvo Signature) */}
         <aside className="os-rail" aria-label="Workspace quick rail">
-          <div className="os-rail-brand" onClick={() => navigateTab('overview')} data-tooltip="Hassan Abdikadir • Home">
+          <div className="os-rail-brand" onClick={() => navigateTab('overview')} data-tooltip={lang === 'so' ? 'Hassan Abdikadir • Bogga Hore' : 'Hassan Abdikadir • Home'}>
             <img src="/hassan-profile.jpg" alt="Hassan Abdikadir" className="os-rail-avatar" />
           </div>
 
@@ -265,7 +266,7 @@ function App() {
               type="button"
               className="os-rail-btn"
               onClick={() => openLab('nexus')}
-              data-tooltip="Engineering Lab & AI"
+              data-tooltip={lang === 'so' ? 'Shaybaadhka Injineerka & AI' : 'Engineering Lab & AI'}
               aria-label="Engineering Lab & AI"
             >
               <FiCpu style={{ color: '#F59E0B' }} />
@@ -274,7 +275,7 @@ function App() {
               type="button"
               className="os-rail-btn"
               onClick={() => setResumeOpen(true)}
-              data-tooltip="Interactive CV & Resume"
+              data-tooltip={lang === 'so' ? 'CV-ga & Resume-ka' : 'Interactive CV & Resume'}
               aria-label="Interactive CV & Resume"
             >
               <FiFileText />
@@ -283,7 +284,7 @@ function App() {
               type="button"
               className="os-rail-btn"
               onClick={() => setTerminalOpen(true)}
-              data-tooltip="Command Terminal (⌘K)"
+              data-tooltip={lang === 'so' ? 'Terminalka (⌘K)' : 'Command Terminal (⌘K)'}
               aria-label="Command Terminal"
             >
               <FiTerminal />
@@ -355,7 +356,7 @@ function App() {
                 type="button"
                 className="os-icon-btn os-btn-terminal"
                 onClick={() => setTerminalOpen(true)}
-                data-top-tip="Command Terminal (Ctrl+K)"
+                data-top-tip={lang === 'so' ? 'Terminalka (Ctrl+K)' : 'Command Terminal (Ctrl+K)'}
                 aria-label="Command Terminal"
               >
                 <FiTerminal />
@@ -365,11 +366,11 @@ function App() {
                 type="button"
                 className="os-icon-btn os-btn-lab"
                 onClick={() => openLab('nexus')}
-                data-top-tip="Engineering Lab & AI Suite"
+                data-top-tip={lang === 'so' ? 'Shaybaadhka & AI Suite' : 'Engineering Lab & AI Suite'}
                 aria-label="Engineering Lab"
               >
                 <FiCpu />
-                <span>Lab</span>
+                <span>{lang === 'so' ? 'Shaybaadh' : 'Lab'}</span>
               </button>
 
               <button
@@ -445,20 +446,20 @@ function App() {
               <div className="os-footer-left">
                 <span className="os-footer-dot" />
                 <span>
-                  <strong>Hassan Abdikadir</strong> • Software Engineer &amp; IT Manager at SomBill POS • Hargeisa (GMT+3)
+                  <strong>Hassan Abdikadir</strong> • {lang === 'so' ? 'Software Engineer & Maamulaha IT ee SomBill POS • Hargeisa (GMT+3)' : 'Software Engineer & IT Manager at SomBill POS • Hargeisa (GMT+3)'}
                 </span>
               </div>
               <div className="os-footer-links">
-                <button type="button" onClick={() => setResumeOpen(true)}>Interactive CV</button>
-                <button type="button" onClick={() => navigateTab('projects')}>17+ Projects</button>
-                <button type="button" onClick={() => navigateTab('contact')}>Contact</button>
+                <button type="button" onClick={() => setResumeOpen(true)}>{lang === 'so' ? 'CV-ga Tooska ah' : 'Interactive CV'}</button>
+                <button type="button" onClick={() => navigateTab('projects')}>{lang === 'so' ? '17+ Mashaariic' : '17+ Projects'}</button>
+                <button type="button" onClick={() => navigateTab('contact')}>{lang === 'so' ? 'Xiriir' : 'Contact'}</button>
                 <button
                   type="button"
                   className="os-footer-admin"
                   onClick={() => setAdminOpen(true)}
                   title="Supabase Admin Inbox"
                 >
-                  <FiShield /> Inbox
+                  <FiShield /> {lang === 'so' ? 'Fariimaha' : 'Inbox'}
                 </button>
               </div>
             </footer>
@@ -474,7 +475,7 @@ function App() {
           onClick={() => navigateTab('overview')}
         >
           <FiGrid />
-          <span>Home</span>
+          <span>{lang === 'so' ? SO_PROFILE.dock.home : 'Home'}</span>
         </button>
         <button
           type="button"
@@ -482,7 +483,7 @@ function App() {
           onClick={() => navigateTab('projects')}
         >
           <FiLayers />
-          <span>Projects</span>
+          <span>{lang === 'so' ? SO_PROFILE.dock.projects : 'Projects'}</span>
         </button>
         <button
           type="button"
@@ -490,7 +491,7 @@ function App() {
           onClick={() => setResumeOpen(true)}
         >
           <FiFileText />
-          <span>CV</span>
+          <span>{lang === 'so' ? SO_PROFILE.dock.cv : 'CV'}</span>
         </button>
         <button
           type="button"
@@ -498,7 +499,7 @@ function App() {
           onClick={() => openLab('nexus')}
         >
           <FiCpu />
-          <span>Lab</span>
+          <span>{lang === 'so' ? SO_PROFILE.dock.lab : 'Lab'}</span>
         </button>
         <button
           type="button"
@@ -506,7 +507,7 @@ function App() {
           onClick={() => navigateTab('contact')}
         >
           <FiMail />
-          <span>Contact</span>
+          <span>{lang === 'so' ? SO_PROFILE.dock.contact : 'Contact'}</span>
         </button>
       </nav>
 
@@ -522,15 +523,16 @@ function App() {
           lang={lang}
         />
         {terminalOpen && (
-          <TerminalOverlay isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} />
+          <TerminalOverlay isOpen={terminalOpen} onClose={() => setTerminalOpen(false)} lang={lang} />
         )}
-        <AIChatbot developer={developer} />
+        <AIChatbot developer={developer} lang={lang} />
         {resumeOpen && (
           <ResumeModal
             isOpen={resumeOpen}
             onClose={() => setResumeOpen(false)}
             developer={developer}
             activeRole="all"
+            lang={lang}
           />
         )}
         {adminOpen && (

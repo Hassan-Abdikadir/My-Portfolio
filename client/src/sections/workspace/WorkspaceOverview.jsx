@@ -7,6 +7,7 @@ import {
   FiWifi, FiTool, FiShield, FiCompass, FiStar, FiTrendingUp, FiUsers
 } from 'react-icons/fi'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
+import { SO_PROFILE } from '../../constants/somaliTranslations'
 
 const HeroNeuralCore3D = lazy(() => import('../../components/three/HeroNeuralCore3D'))
 
@@ -130,22 +131,22 @@ export default function WorkspaceOverview({
           <div className="ov-hero-chips">
             <span className="ov-status-badge">
               <span className="ov-live-dot" />
-              Available for Hire &amp; Collaboration
+              {lang === 'so' ? SO_PROFILE.availableBadge : 'Available for Hire & Collaboration'}
             </span>
             <span className="ov-meta-chip">
               <FiMapPin /> {identity.location} {hargeisaTime ? `• ${hargeisaTime}` : '• GMT+3'}
             </span>
             <span className="ov-meta-chip">
-              <FiAward /> B.Sc. 2026 • {identity.gpaCumulative} GPA
+              <FiAward /> {lang === 'so' ? `Qalin-jabinta 2026 • ${identity.gpaCumulative} GPA` : `B.Sc. 2026 • ${identity.gpaCumulative} GPA`}
             </span>
           </div>
 
           <div className="ov-header-pills">
             <button type="button" className="os-icon-btn" onClick={onOpenResume}>
-              <FiFileText /> Interactive CV
+              <FiFileText /> {lang === 'so' ? 'CV-ga Tooska ah' : 'Interactive CV'}
             </button>
             <button type="button" className="os-cta-btn" onClick={() => onNavigate('contact')}>
-              <FiCalendar /> Let&apos;s Collaborate
+              <FiCalendar /> {lang === 'so' ? 'Aan Wada Shaqayno' : "Let's Collaborate"}
             </button>
           </div>
         </div>
@@ -177,10 +178,10 @@ export default function WorkspaceOverview({
           </div>
           <div>
             <h1 className="ov-greeting">{getTimeGreeting(lang)}</h1>
-            <div className="ov-hero-roles" style={{ marginBottom: 0 }}>{identity.roles}</div>
+            <div className="ov-hero-roles" style={{ marginBottom: 0 }}>{lang === 'so' ? SO_PROFILE.roles : identity.roles}</div>
           </div>
         </div>
-        <p className="ov-hero-tagline">{identity.tagline}</p>
+        <p className="ov-hero-tagline">{lang === 'so' ? 'Dhisidda Xalal Dijitaal ah • Xallinta Dhibaatooyinka Dhabta ah • Abuurista Saamayn' : identity.tagline}</p>
 
         <div className="ov-hero-links-row">
           <div className="ov-social-strip">
@@ -200,10 +201,10 @@ export default function WorkspaceOverview({
 
           <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
             <button type="button" className="os-icon-btn" onClick={() => onNavigate('projects')}>
-              <FiLayers /> Explore All 17+ Projects <FiArrowUpRight />
+              <FiLayers /> {lang === 'so' ? 'Eeg 17+ Mashaariic' : 'Explore All 17+ Projects'} <FiArrowUpRight />
             </button>
             <button type="button" className="os-icon-btn" onClick={() => onOpenLab('nexus')}>
-              <FiCpu /> Open AI &amp; Code Lab
+              <FiCpu /> {lang === 'so' ? 'Fur Shaybaadhka AI & Code' : 'Open AI & Code Lab'}
             </button>
           </div>
         </div>
@@ -212,10 +213,10 @@ export default function WorkspaceOverview({
       {/* 2. 4 BOLD KPI CARDS (STAGGERED SPRING + MOORLY/CILVO PALETTE) */}
       <div className="ov-kpi-grid">
         {[
-          { cls: 'kpi-1', label: 'Academic GPA (2026)', icon: <FiAward />, val: '3.92 / 4.00', foot: 'Admas University • Major 3.96 GPA' },
-          { cls: 'kpi-2', label: '2026 & Flagship Suite', icon: <FiLayers />, val: '17+ Systems', foot: '4 Flagships + 13 Projects of 2026' },
-          { cls: 'kpi-3', label: 'Multi-Domain Stack', icon: <FiClock />, val: '7 Domains', foot: 'Full-Stack • Data • AI • Cyber • DB • Net • ERP' },
-          { cls: 'kpi-4', label: 'Recognition & Impact', icon: <FiZap />, val: 'Tech Expo', foot: 'Somaliland Tech Expo • ISB & SomDev' },
+          { cls: 'kpi-1', label: lang === 'so' ? 'Darajada Jaamacadda (GPA)' : 'Academic GPA (2026)', icon: <FiAward />, val: '3.92 / 4.00', foot: lang === 'so' ? 'Jaamacadda Admas • Major 3.96 GPA' : 'Admas University • Major 3.96 GPA' },
+          { cls: 'kpi-2', label: lang === 'so' ? 'Nidaamyada La Dhisay' : '2026 & Flagship Suite', icon: <FiLayers />, val: lang === 'so' ? '17+ Nidaam' : '17+ Systems', foot: lang === 'so' ? '4 Waaweyn + 13 Mashaariic 2026' : '4 Flagships + 13 Projects of 2026' },
+          { cls: 'kpi-3', label: lang === 'so' ? 'Takhasusyada Farsamo' : 'Multi-Domain Stack', icon: <FiClock />, val: lang === 'so' ? '7 Qaybood' : '7 Domains', foot: 'Full-Stack • Data • AI • Cyber • DB • Net • ERP' },
+          { cls: 'kpi-4', label: lang === 'so' ? 'Aqoonsi & Saamayn' : 'Recognition & Impact', icon: <FiZap />, val: 'Tech Expo', foot: 'Somaliland Tech Expo • SomBill POS & ISB' },
         ].map((kpi, idx) => (
           <motion.div
             key={kpi.label}
@@ -246,13 +247,13 @@ export default function WorkspaceOverview({
         >
           <div className="os-card-head">
             <div>
-              <h2 className="os-card-title">About Me &amp; Long-Term Vision</h2>
-              <p className="os-card-sub">Software Engineer &amp; Technologist from Hargeisa, Somaliland</p>
+              <h2 className="os-card-title">{lang === 'so' ? SO_PROFILE.aboutTitle : 'About Me & Long-Term Vision'}</h2>
+              <p className="os-card-sub">{lang === 'so' ? 'Software Engineer ku sugan Hargeisa, Somaliland' : 'Software Engineer & Technologist from Hargeisa, Somaliland'}</p>
             </div>
-            <span className="os-brand-tag">EXECUTIVE BIO</span>
+            <span className="os-brand-tag">{lang === 'so' ? 'TAARIIKH KOOBAN' : 'EXECUTIVE BIO'}</span>
           </div>
 
-          {aboutParagraphs.map((para, i) => (
+          {(lang === 'so' ? SO_PROFILE.aboutParagraphs : aboutParagraphs).map((para, i) => (
             <p key={i} className="ov-bio-para">{para}</p>
           ))}
           <p className="ov-bio-para" style={{ color: 'var(--os-accent-bright)', fontWeight: 600 }}>
@@ -270,18 +271,18 @@ export default function WorkspaceOverview({
           <div>
             <div className="os-card-head">
               <div>
-                <h2 className="os-card-title">Mission, Education &amp; Philosophy</h2>
-                <p className="os-card-sub">Purpose-driven software engineering</p>
+                <h2 className="os-card-title">{lang === 'so' ? 'Ujeeddada, Waxbarashada & Falsafadda' : 'Mission, Education & Philosophy'}</h2>
+                <p className="os-card-sub">{lang === 'so' ? 'Injineernimo ku dhisan ujeeddo & tayo' : 'Purpose-driven software engineering'}</p>
               </div>
-              <span className="os-brand-tag">CLASS OF 2026</span>
+              <span className="os-brand-tag">{lang === 'so' ? 'Dufcadda 2026' : 'CLASS OF 2026'}</span>
             </div>
 
             <div className="ov-mission-box">
               <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code, monospace)', color: 'var(--os-accent-bright)', fontWeight: 800, marginBottom: 4 }}>
-                MY MISSION
+                {lang === 'so' ? SO_PROFILE.missionLabel.toUpperCase() : 'MY MISSION'}
               </div>
               <div style={{ fontSize: '0.86rem', lineHeight: 1.6, color: 'var(--os-text)' }}>
-                {identity.mission}
+                {lang === 'so' ? SO_PROFILE.mission : identity.mission}
               </div>
             </div>
 
@@ -317,30 +318,33 @@ export default function WorkspaceOverview({
       <div className="os-card" style={{ marginBottom: 20 }}>
         <div className="os-card-head">
           <div>
-            <h2 className="os-card-title">What I Do — 7 Core Engineering Capabilities</h2>
-            <p className="os-card-sub">End-to-end delivery from full-stack apps and databases to networking, CCTV, AI &amp; analytics</p>
+            <h2 className="os-card-title">{lang === 'so' ? 'Waxa Aan Qabto — 7 Awoodood oo Muhiim ah' : 'What I Do — 7 Core Engineering Capabilities'}</h2>
+            <p className="os-card-sub">{lang === 'so' ? SO_PROFILE.whatIDoSub : 'End-to-end delivery from full-stack apps and databases to networking, CCTV, AI & analytics'}</p>
           </div>
           <button type="button" className="os-icon-btn" onClick={() => onNavigate('services')}>
-            Services &amp; Collaboration <FiArrowUpRight />
+            {lang === 'so' ? 'Adeegyada & Wada-shaqaynta' : 'Services & Collaboration'} <FiArrowUpRight />
           </button>
         </div>
 
         <div className="ov-whatido-grid" style={{ marginBottom: 0 }}>
-          {whatIDo.map((item, idx) => (
-            <motion.div
-              key={item.id}
-              className="ov-whatido-card"
-              style={{ '--card-accent': item.accent }}
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.36, delay: idx * 0.04 }}
-              whileHover={{ y: -5 }}
-            >
-              <div className="ov-whatido-icon">{WHAT_I_DO_ICONS[item.id] || <FiCompass />}</div>
-              <h3 className="ov-whatido-title">{item.title}</h3>
-              <p className="ov-whatido-desc">{item.desc}</p>
-            </motion.div>
-          ))}
+          {whatIDo.map((item, idx) => {
+            const soItem = lang === 'so' ? SO_PROFILE.whatIDo.find((s) => s.id === item.id) : null
+            return (
+              <motion.div
+                key={item.id}
+                className="ov-whatido-card"
+                style={{ '--card-accent': item.accent }}
+                initial={{ opacity: 0, y: 14 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.36, delay: idx * 0.04 }}
+                whileHover={{ y: -5 }}
+              >
+                <div className="ov-whatido-icon">{WHAT_I_DO_ICONS[item.id] || <FiCompass />}</div>
+                <h3 className="ov-whatido-title">{soItem?.title || item.title}</h3>
+                <p className="ov-whatido-desc">{soItem?.desc || item.desc}</p>
+              </motion.div>
+            )
+          })}
         </div>
       </div>
 
@@ -473,11 +477,11 @@ export default function WorkspaceOverview({
       <div className="os-card" style={{ marginBottom: 20 }}>
         <div className="os-card-head">
           <div>
-            <h2 className="os-card-title">2026 Software Development Collection (13 Systems)</h2>
-            <p className="os-card-sub">A comprehensive collection of practical systems engineered for 2026 — click any to explore in Projects</p>
+            <h2 className="os-card-title">{lang === 'so' ? 'Ururinta Mashaariicda 2026 (13 Nidaam)' : '2026 Software Development Collection (13 Systems)'}</h2>
+            <p className="os-card-sub">{lang === 'so' ? 'Nidaamyo dhab ah oo loo dhisay 2026 — taabo mid kasta si aad u aragto faahfaahinta' : 'A comprehensive collection of practical systems engineered for 2026 — click any to explore in Projects'}</p>
           </div>
           <button type="button" className="os-cta-btn" onClick={() => onNavigate('projects')}>
-            View Full Projects Hub <FiArrowUpRight />
+            {lang === 'so' ? 'Eeg Mashaariicda oo Dhan' : 'View Full Projects Hub'} <FiArrowUpRight />
           </button>
         </div>
 
@@ -511,14 +515,14 @@ export default function WorkspaceOverview({
         <div className="os-card">
           <div className="os-card-head">
             <div>
-              <h2 className="os-card-title">Key Achievements &amp; Recognition</h2>
-              <p className="os-card-sub">Academic honors, Somaliland Tech Expo, ISB, Odoo ERP &amp; SomDev</p>
+              <h2 className="os-card-title">{lang === 'so' ? 'Guulaha & Aqoonsiyada Muhiimka ah' : 'Key Achievements & Recognition'}</h2>
+              <p className="os-card-sub">{lang === 'so' ? 'Darajada Jaamacadda, Somaliland Tech Expo, ISB, Odoo ERP & SomDev' : 'Academic honors, Somaliland Tech Expo, ISB, Odoo ERP & SomDev'}</p>
             </div>
-            <span className="os-brand-tag">7 MILESTONES</span>
+            <span className="os-brand-tag">{lang === 'so' ? '7 GUULOD' : '7 MILESTONES'}</span>
           </div>
 
           <ul className="ov-ach-list">
-            {achievements.map((item, i) => (
+            {(lang === 'so' ? SO_PROFILE.achievements : achievements).map((item, i) => (
               <li key={i} className="ov-ach-item">
                 <FiAward style={{ color: i === 3 ? '#F59E0B' : 'var(--os-accent-bright)', flexShrink: 0, marginTop: 2 }} />
                 <span>{item}</span>
@@ -532,9 +536,9 @@ export default function WorkspaceOverview({
             <div className="os-card-head" style={{ marginBottom: 12 }}>
               <div>
                 <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                  <FiTrendingUp style={{ color: 'var(--os-accent-bright)' }} /> Currently Learning &amp; Improving
+                  <FiTrendingUp style={{ color: 'var(--os-accent-bright)' }} /> {lang === 'so' ? 'Waxa Aan Hadda Baranayo' : 'Currently Learning & Improving'}
                 </h2>
-                <p className="os-card-sub">Continuous engineering &amp; enterprise growth</p>
+                <p className="os-card-sub">{lang === 'so' ? 'Kobcinta joogtada ah ee xirfadaha casriga ah' : 'Continuous engineering & enterprise growth'}</p>
               </div>
             </div>
             <div className="ov-learning-pills">
@@ -600,14 +604,16 @@ export default function WorkspaceOverview({
         <div className="os-card-head">
           <div>
             <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <FiCpu style={{ color: '#2DD4BF' }} /> Research Experience &amp; AI/Data Learning Focus
+              <FiCpu style={{ color: '#2DD4BF' }} /> {lang === 'so' ? 'Khibradda Cilmi-Baadhista & Hiigsiga AI / Data' : 'Research Experience & AI/Data Learning Focus'}
             </h2>
             <p className="os-card-sub">
-              2025 IoT Deep Learning Cybersecurity Research • Undergraduate Thesis • Independent Software R&amp;D
+              {lang === 'so'
+                ? 'Cilmi-baadhista IoT Deep Learning Cybersecurity (2025) • Thesis-ka Jaamacadda • R&D Madax-bannaan'
+                : '2025 IoT Deep Learning Cybersecurity Research • Undergraduate Thesis • Independent Software R&D'}
             </p>
           </div>
           <button type="button" className="os-icon-btn" onClick={() => onNavigate('experience')}>
-            Full Research Details <FiArrowUpRight />
+            {lang === 'so' ? 'Faahfaahinta Cilmi-baadhista' : 'Full Research Details'} <FiArrowUpRight />
           </button>
         </div>
 
@@ -622,8 +628,8 @@ export default function WorkspaceOverview({
               <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code, monospace)', fontWeight: 700, color: res.accent, marginBottom: 6 }}>
                 {res.badge}
               </div>
-              <h3 className="ov-whatido-title" style={{ fontSize: '0.94rem' }}>{res.title}</h3>
-              <p className="ov-whatido-desc">{res.summary}</p>
+              <h3 className="ov-whatido-title" style={{ fontSize: '0.94rem' }}>{lang === 'so' ? (SO_PROFILE.researchTitles[res.id] || res.title) : res.title}</h3>
+              <p className="ov-whatido-desc">{lang === 'so' ? (SO_PROFILE.researchSummaries[res.id] || res.summary) : res.summary}</p>
             </div>
           ))}
         </div>
@@ -640,11 +646,11 @@ export default function WorkspaceOverview({
           }}
         >
           <div style={{ fontSize: '0.82rem', color: 'var(--os-text)', lineHeight: 1.55 }}>
-            <strong style={{ color: 'var(--os-accent-bright)' }}>AI &amp; Data Science Long-Term Goal:</strong>{' '}
-            {currentLearningInterests.longTermGoal}
+            <strong style={{ color: 'var(--os-accent-bright)' }}>{lang === 'so' ? 'Hadafka Fog ee AI & Data Science:' : 'AI & Data Science Long-Term Goal:'}</strong>{' '}
+            {lang === 'so' ? SO_PROFILE.longTermGoal : currentLearningInterests.longTermGoal}
           </div>
           <div className="ov-learning-pills" style={{ marginBottom: 0 }}>
-            {currentLearningInterests.areas.map((area) => (
+            {(lang === 'so' ? SO_PROFILE.learningAreas : currentLearningInterests.areas).map((area) => (
               <span key={area} className="ov-learning-pill">
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--os-accent-bright)' }} />
                 {area}
@@ -659,11 +665,11 @@ export default function WorkspaceOverview({
         <div className="os-card">
           <div className="os-card-head">
             <div>
-              <h2 className="os-card-title">Core Engineering Stack &amp; Velocity</h2>
+              <h2 className="os-card-title">{lang === 'so' ? 'Xirfadaha Aasaasiga ah & Xawaaraha' : 'Core Engineering Stack & Velocity'}</h2>
               <p className="os-card-sub">Full-Stack (React/Node/Django), Databases (SQL/NoSQL), Data Analytics &amp; Networking</p>
             </div>
             <button type="button" className="os-icon-btn" onClick={() => onNavigate('skills')}>
-              Inspect 3D Constellation <FiArrowUpRight />
+              {lang === 'so' ? 'Eeg Xirfadaha 3D' : 'Inspect 3D Constellation'} <FiArrowUpRight />
             </button>
           </div>
 

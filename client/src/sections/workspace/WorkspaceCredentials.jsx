@@ -31,11 +31,15 @@ export default function WorkspaceCredentials({ certifications = [], t, lang }) {
     <div>
       {/* Ultra-Premium Spatial Hero Banner */}
       <PageHeroBanner
-        eyebrow="VERIFIED ACADEMIC & ERP CREDENTIALS"
-        tag="ADMAS UNIVERSITY • CLASS OF 2026"
-        title="Credentials, Training &"
-        highlight="Enterprise ERP"
-        subtitle="B.Sc. in Computer Science (Software Engineering) with 3.92/4.00 GPA, Presidential Merit Award, 8 Professional Development tracks, and hands-on Odoo ERP & Accounting systems."
+        eyebrow={lang === 'so' ? 'SHAHAADOOYINKA & ERP-GA' : 'VERIFIED ACADEMIC & ERP CREDENTIALS'}
+        tag={lang === 'so' ? 'JAAMACADDA ADMAS • DUFCADDA 2026' : 'ADMAS UNIVERSITY • CLASS OF 2026'}
+        title={lang === 'so' ? 'Shahaadooyinka, Tababarrada &' : 'Credentials, Training &'}
+        highlight={lang === 'so' ? 'Nidaamyada ERP' : 'Enterprise ERP'}
+        subtitle={
+          lang === 'so'
+            ? 'Shahaadada B.Sc. Computer Science (Software Engineering) ee GPA 3.92/4.00, Abaalmarinta Merit Award, 8 tababar oo xirfadeed, iyo khibradda Odoo ERP & Accounting.'
+            : 'B.Sc. in Computer Science (Software Engineering) with 3.92/4.00 GPA, Presidential Merit Award, 8 Professional Development tracks, and hands-on Odoo ERP & Accounting systems.'
+        }
         accent="#F59E0B"
         accent2="#38BDF8"
         icon={<FiAward />}
@@ -55,10 +59,12 @@ export default function WorkspaceCredentials({ certifications = [], t, lang }) {
         <div className="os-card-head">
           <div>
             <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <FiBookOpen style={{ color: 'var(--os-accent-bright)' }} /> Training &amp; Professional Development (8 Areas)
+              <FiBookOpen style={{ color: 'var(--os-accent-bright)' }} /> {lang === 'so' ? 'Tababarrada & Horumarinta Xirfadeed (8 Qaybood)' : 'Training & Professional Development (8 Areas)'}
             </h2>
             <p className="os-card-sub">
-              Continuously investing in practical software engineering, cybersecurity, ERP, networking &amp; accounting mastery
+              {lang === 'so'
+                ? 'Maalgashi joogto ah oo ku aaddan Software Engineering, Cybersecurity, ERP, Networking & Accounting'
+                : 'Continuously investing in practical software engineering, cybersecurity, ERP, networking & accounting mastery'}
             </p>
           </div>
           <span className="os-brand-tag">CONTINUOUS LEARNING</span>
@@ -94,10 +100,12 @@ export default function WorkspaceCredentials({ certifications = [], t, lang }) {
         <div className="os-card-head">
           <div>
             <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-              <FiAward style={{ color: '#F59E0B' }} /> Enterprise Software &amp; ERP Experience
+              <FiAward style={{ color: '#F59E0B' }} /> {lang === 'so' ? 'Khibradda Software-ka Ganacsiga & ERP' : 'Enterprise Software & ERP Experience'}
             </h2>
             <p className="os-card-sub">
-              Practical ERP configuration, computerized accounting workflows &amp; financial systems • {education.institution} ({education.graduationYear})
+              {lang === 'so'
+                ? `Habaynta ERP-ga, xisaabaadka kombiyuutaraysan & maamulka maaliyadda • ${education.institution} (${education.graduationYear})`
+                : `Practical ERP configuration, computerized accounting workflows & financial systems • ${education.institution} (${education.graduationYear})`}
             </p>
           </div>
           <span className="os-brand-tag">ERP &amp; FINANCE</span>
