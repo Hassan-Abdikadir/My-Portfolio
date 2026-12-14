@@ -23,21 +23,34 @@ export default function CinematicPreloader() {
   useEffect(() => {
     if (done) return
 
-    let current = 0
-    const interval = setInterval(() => {
-      current += Math.random() * 14 + 8
-      if (current >= 100) {
-        current = 100
-        setProgress(100)
-        clearInterval(interval)
-        sessionStorage.setItem('ha_intro_seen', '1')
-        setTimeout(() => setDone(true), 420)
-      } else {
-        setProgress(Math.round(current))
-      }
-    }, 65)
+    const DURATION_MS = 3000 // Full 3-second cinematic boot sequence
+    const startTime = performance.now()
+    let rafId = null
+    let exitTimer = null
 
-    return () => clearInterval(interval)
+    const tick = (now) => {
+      const elapsed = now - startTime
+      const raw = Math.min(1, elapsed / DURATION_MS)
+      // Smooth ease-in-out curve so 0% -> 100% glides gracefully over 3 full seconds
+      const eased = raw < 0.5 ? 2 * raw * raw : 1 - Math.pow(-2 * raw + 2, 2) / 2
+      const nextPct = Math.round(eased * 100)
+      setProgress(nextPct)
+
+      if (raw < 1) {
+        rafId = requestAnimationFrame(tick)
+      } else {
+        setProgress(100)
+        sessionStorage.setItem('ha_intro_seen', '1')
+        exitTimer = setTimeout(() => setDone(true), 450)
+      }
+    }
+
+    rafId = requestAnimationFrame(tick)
+
+    return () => {
+      if (rafId) cancelAnimationFrame(rafId)
+      if (exitTimer) clearTimeout(exitTimer)
+    }
   }, [done])
 
   if (done) return null
@@ -82,7 +95,14 @@ export default function CinematicPreloader() {
 
           {/* Center Executive Portrait Core */}
           <div className="cp-avatar-core">
-            <img src="/hassan-profile.jpg" alt="Hassan Abdikadir" className="cp-avatar-img" />
+            <img
+              src="/hassan-profile.jpg"
+              alt="Hassan Abdikadir"
+              className="cp-avatar-img"
+              loading="eager"
+              decoding="sync"
+              fetchPriority="high"
+            />
             <div className="cp-avatar-scan" />
           </div>
         </div>
