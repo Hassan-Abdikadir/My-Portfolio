@@ -17,6 +17,13 @@ const COLLECTION_FILTERS = [
   'Education & Data',
 ]
 
+const FLAGSHIP_PREVIEWS = {
+  'fullstack-academy': '/projects/fullstack-academy.png',
+  'data-ray': '/projects/data-analytics-dashboard.png',
+  'personal-portfolio': '/projects/headless-portfolio-cms.png',
+  'edu-mgmt-systems': '/projects/ecommerce-platform.png',
+}
+
 /**
  * Page 2: Projects Hub
  * - 4 Featured Flagship Initiatives (FullStack Academy, Data Ray, Portfolio, Edu/Mgmt Systems)
@@ -117,18 +124,39 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
       </div>
 
       <div className="proj-featured-grid">
-        {featuredInitiatives.map((feat, idx) => (
+        {featuredInitiatives.map((feat, idx) => {
+          const previewImg = FLAGSHIP_PREVIEWS[feat.id]
+          return (
           <motion.div
             key={feat.id}
             className="proj-featured-card"
             style={{ '--feat-accent': feat.accent }}
-            onClick={() => openModalWithDetails(feat)}
+            onClick={() => openModalWithDetails({ ...feat, image: previewImg })}
             initial={{ opacity: 0, y: 18 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4, delay: idx * 0.06, ease: [0.16, 1, 0.3, 1] }}
             whileHover={{ y: -6 }}
             whileTap={{ scale: 0.985 }}
           >
+            {previewImg && (
+              <div
+                style={{
+                  borderRadius: 12,
+                  overflow: 'hidden',
+                  height: 132,
+                  marginBottom: 12,
+                  border: '1px solid var(--os-border)',
+                  background: 'rgba(0,0,0,0.2)',
+                }}
+              >
+                <img
+                  src={previewImg}
+                  alt={feat.title}
+                  loading="lazy"
+                  style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                />
+              </div>
+            )}
             <div className="pipe-card-top">
               <div>
                 <div className="proj-feat-role">{feat.role}</div>
@@ -164,7 +192,8 @@ export default function WorkspaceProjects({ projects = [], onNavigate, onSliderT
               <FiArrowUpRight />
             </div>
           </motion.div>
-        ))}
+          )
+        })}
       </div>
 
       {/* SECTION B: COMPLETE 2026 SOFTWARE DEVELOPMENT COLLECTION (ALL 13 PROJECTS) */}

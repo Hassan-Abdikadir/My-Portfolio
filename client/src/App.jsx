@@ -3,7 +3,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 import {
   FiGrid, FiLayers, FiCpu, FiBriefcase, FiAward,
   FiCompass, FiBookOpen, FiMail, FiSun, FiMoon,
-  FiTerminal, FiFileText, FiPlus, FiGlobe, FiVolume2, FiVolumeX
+  FiTerminal, FiFileText, FiPlus, FiGlobe, FiVolume2, FiVolumeX, FiShield
 } from 'react-icons/fi'
 
 import WorkspaceOverview from './sections/workspace/WorkspaceOverview'
@@ -50,6 +50,7 @@ const EngineeringLabModal = lazy(() => import('./components/ui/EngineeringLabMod
 const ResumeModal = lazy(() => import('./components/ui/ResumeModal'))
 const AIChatbot = lazy(() => import('./components/ui/AIChatbot'))
 const TerminalOverlay = lazy(() => import('./sections/terminal/TerminalOverlay'))
+const AdminInboxModal = lazy(() => import('./components/ui/AdminInboxModal'))
 
 const WORKSPACE_TABS = [
   { id: 'overview', label: 'Overview', labelSo: 'Guudmar', icon: <FiGrid /> },
@@ -62,13 +63,25 @@ const WORKSPACE_TABS = [
   { id: 'contact', label: 'Contact', labelSo: 'Xiriir', icon: <FiMail /> },
 ]
 
+const VALID_TAB_IDS = new Set(WORKSPACE_TABS.map((t) => t.id))
+
+function resolveInitialTab() {
+  if (typeof window === 'undefined') return 'overview'
+  const hashTab = window.location.hash.replace(/^#/, '').toLowerCase()
+  if (VALID_TAB_IDS.has(hashTab)) return hashTab
+  const queryTab = new URLSearchParams(window.location.search).get('tab')?.toLowerCase()
+  if (queryTab && VALID_TAB_IDS.has(queryTab)) return queryTab
+  return 'overview'
+}
+
 function App() {
-  const [activeTab, setActiveTab] = useState('overview')
+  const [activeTab, setActiveTab] = useState(resolveInitialTab)
   const [osTheme, setOsTheme] = useState(() => localStorage.getItem('ha_os_theme') || 'dark')
   const [resumeOpen, setResumeOpen] = useState(false)
   const [terminalOpen, setTerminalOpen] = useState(false)
   const [labOpen, setLabOpen] = useState(false)
   const [labTab, setLabTab] = useState('nexus')
+  const [adminOpen, setAdminOpen] = useState(false)
 
   const { lang, switchLang, t } = useLanguage()
   const { developer, projects, certifications, testimonials, articles } = usePortfolioData()
@@ -98,10 +111,29 @@ function App() {
   }
 
   const navigateTab = (tabId) => {
-    if (tabId !== activeTab) playTabSound()
-    setActiveTab(tabId)
+    const safeTab = VALID_TAB_IDS.has(tabId) ? tabId : 'overview'
+    if (safeTab !== activeTab) playTabSound()
+    setActiveTab(safeTab)
+    const nextHash = `#${safeTab}`
+    if (window.location.hash !== nextHash) {
+      window.history.pushState(null, '', nextHash)
+    }
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
+
+  // Keep activeTab synchronized with browser Back/Forward buttons & shared URL hashes
+  useEffect(() => {
+    const onHashChange = () => {
+      const next = resolveInitialTab()
+      setActiveTab(next)
+    }
+    window.addEventListener('hashchange', onHashChange)
+    window.addEventListener('popstate', onHashChange)
+    return () => {
+      window.removeEventListener('hashchange', onHashChange)
+      window.removeEventListener('popstate', onHashChange)
+    }
+  }, [])
 
   // Global tactile click & subtle hover audio for every interactive button/link
   useEffect(() => {
@@ -393,9 +425,76 @@ function App() {
                 </Suspense>
               </motion.div>
             </AnimatePresence>
+
+            {/* Unified OS Status Footer across all 8 pages */}
+            <footer className="os-footer">
+              <div className="os-footer-left">
+                <span className="os-footer-dot" />
+                <span>
+                  <strong>Hassan Abdikadir</strong> • Software Engineer &amp; IT Manager at SomBill POS • Hargeisa (GMT+3)
+                </span>
+              </div>
+              <div className="os-footer-links">
+                <button type="button" onClick={() => setResumeOpen(true)}>Interactive CV</button>
+                <button type="button" onClick={() => navigateTab('projects')}>17+ Projects</button>
+                <button type="button" onClick={() => navigateTab('contact')}>Contact</button>
+                <button
+                  type="button"
+                  className="os-footer-admin"
+                  onClick={() => setAdminOpen(true)}
+                  title="Supabase Admin Inbox"
+                >
+                  <FiShield /> Inbox
+                </button>
+              </div>
+            </footer>
           </main>
         </div>
       </div>
+
+      {/* Mobile Bottom Glass Dock (<= 1024px) */}
+      <nav className="os-mobile-dock" aria-label="Mobile quick navigation">
+        <button
+          type="button"
+          className={`os-dock-btn ${activeTab === 'overview' ? 'active' : ''}`}
+          onClick={() => navigateTab('overview')}
+        >
+          <FiGrid />
+          <span>Home</span>
+        </button>
+        <button
+          type="button"
+          className={`os-dock-btn ${activeTab === 'projects' ? 'active' : ''}`}
+          onClick={() => navigateTab('projects')}
+        >
+          <FiLayers />
+          <span>Projects</span>
+        </button>
+        <button
+          type="button"
+          className="os-dock-btn"
+          onClick={() => setResumeOpen(true)}
+        >
+          <FiFileText />
+          <span>CV</span>
+        </button>
+        <button
+          type="button"
+          className="os-dock-btn"
+          onClick={() => openLab('nexus')}
+        >
+          <FiCpu />
+          <span>Lab</span>
+        </button>
+        <button
+          type="button"
+          className={`os-dock-btn ${activeTab === 'contact' ? 'active' : ''}`}
+          onClick={() => navigateTab('contact')}
+        >
+          <FiMail />
+          <span>Contact</span>
+        </button>
+      </nav>
 
       {/* Lazy-Loaded Power Modals */}
       <Suspense fallback={null}>
@@ -419,6 +518,9 @@ function App() {
             developer={developer}
             activeRole="all"
           />
+        )}
+        {adminOpen && (
+          <AdminInboxModal isOpen={adminOpen} onClose={() => setAdminOpen(false)} />
         )}
       </Suspense>
 

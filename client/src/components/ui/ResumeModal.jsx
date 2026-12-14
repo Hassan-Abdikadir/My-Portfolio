@@ -1,6 +1,10 @@
 import { useState } from 'react'
-import { FiX, FiDownload, FiCheckCircle, FiBriefcase, FiAward, FiCode, FiMail, FiMapPin, FiPhone, FiLayers, FiFileText } from 'react-icons/fi'
+import {
+  FiX, FiDownload, FiCheckCircle, FiBriefcase, FiAward, FiCode,
+  FiMail, FiMapPin, FiPhone, FiLayers, FiFileText, FiShield
+} from 'react-icons/fi'
 import { toast } from 'react-toastify'
+import { hassanMasterProfile } from '../../constants/profileMasterData'
 import './ResumeModal.css'
 
 export default function ResumeModal({ isOpen, onClose, developer, activeRole: initialRole = 'all' }) {
@@ -8,48 +12,52 @@ export default function ResumeModal({ isOpen, onClose, developer, activeRole: in
 
   if (!isOpen) return null
 
+  const { identity, education, professionalExperience, researchExperience } = hassanMasterProfile
+
   const handlePrint = () => {
     window.print()
   }
 
   const roleTitles = {
-    fullstack: 'FullStack MERN Engineer CV',
-    data: 'Data Analyst & Visualization Specialist CV',
-    architect: 'System Architect & Real-Time Engineer CV',
-    all: 'Principal Software & Solutions Engineer CV'
+    fullstack: 'Software Engineer & Full-Stack Architect CV',
+    data: 'Data Analyst & AI / ML Specialist CV',
+    architect: 'IT Manager, ERP & Network Systems CV',
   }
 
   const summaries = {
-    fullstack: 'FullStack MERN Engineer with 3+ years of experience crafting enterprise-grade React, Node.js, Express, and MongoDB systems with high performance and cyber-security hardening.',
-    data: 'Data Analyst & Visualization Specialist proficient in Python (Pandas/NumPy), SQL, Chart.js, and MongoDB aggregation pipelines for automated real-time business telemetry.',
-    architect: 'System Architect & Real-Time Engineer specializing in WebSocket microservices (Socket.io), Redis caching, load balancing, rate limiting, and robust cloud API design.'
+    fullstack:
+      "Software Engineer & Full-Stack Developer (B.Sc. Computer Science, 3.92/4.00 GPA, Admas University 2026) and IT Manager at SomBill POS. Proven track record shipping 17+ real-world systems including FullStack Academy, SomBill POS, and SmartQueue-System using React.js, Node.js, Express, Django, Go, MongoDB, and PostgreSQL.",
+    data:
+      'Data Analyst, SQL & AI Researcher combining Python, SQL (PostgreSQL, MySQL, SQL Server), Microsoft Excel, and Deep Learning cybersecurity research (2025 IoT Threat Detection) to build data-driven dashboards, DataRay initiatives, and intelligent automation.',
+    architect:
+      'IT Manager at SomBill POS & Network Technician (ISB) experienced in multi-branch cloud POS SaaS, LAN/WAN network infrastructure, CCTV surveillance, Odoo ERP & Accounting, and cybersecurity hardening.',
   }
 
   const roleCompetencies = {
     fullstack: [
-      'React.js (ES6+ / Hooks / Redux Toolkit)',
-      'Node.js & Express RESTful API Architecture',
-      'MongoDB Document Modeling & Mongoose Schema',
-      'TailwindCSS & Luxury UI/UX Design Systems',
-      'JWT Authentication & Security Hardening',
-      'Git & CI/CD Deployment Pipelines'
+      'React.js, JavaScript ES6+, HTML5, CSS3 & Three.js',
+      'Node.js, Express.js, Django (Python) & Go',
+      'PostgreSQL (Supabase), MongoDB, MySQL & SQL Server',
+      'RESTful APIs, JWT Auth & Role-Based Access',
+      'Git, GitHub, VS Code, Antigravity & Cursor',
+      '17+ Production & 2026 Systems Delivered',
     ],
     data: [
-      'Python Data Telemetry & ETL Pipelines (Pandas/NumPy)',
-      'Data Visualization Dashboards (Chart.js / Canvas)',
-      'SQL & PostgreSQL Database Query Optimization',
-      'MongoDB Aggregation Framework & Indexing',
-      'Statistical Modeling & Anomaly Detection',
-      'Automated Report & Metric Exporters'
+      'Python, SQL & Microsoft Excel Data Analytics',
+      'Deep Learning for IoT Cybersecurity (2025 Research)',
+      'PostgreSQL, SQL Server & MongoDB Aggregation',
+      'Data Science, ML & Intelligent Systems',
+      'Business Reporting & Data Visualization',
+      'DataRay Digital Data Learning Initiative',
     ],
     architect: [
-      'Socket.io WebSocket Low-Latency Systems',
-      'Redis Caching & Distributed Pub/Sub Messaging',
-      'Express Rate Limiting, Helmet CSP & Security Hardening',
-      'Microservices Communication & WebRTC Integration',
-      'Docker Containerization & Linux Server Ops',
-      'REST & GraphQL API Gateway Design'
-    ]
+      'IT Management & Cloud POS Ops (SomBill POS)',
+      'LAN/WAN Networking & Troubleshooting (ISB)',
+      'CCTV Surveillance Installation & ICT Support',
+      'Odoo ERP Configuration & Odoo Accounting',
+      'QuickBooks Online & Computerized Accounting',
+      'Software Testing, Security & System Design',
+    ],
   }
 
   const activeSummary = summaries[selectedRole] || summaries.fullstack
@@ -58,32 +66,37 @@ export default function ResumeModal({ isOpen, onClose, developer, activeRole: in
 
   return (
     <div className="modal-backdrop" onClick={onClose}>
-      <div className="resume-modal-card glass-card" onClick={e => e.stopPropagation()}>
-        <button className="modal-close" onClick={onClose} data-hover>
+      <div className="resume-modal-card glass-card" onClick={(e) => e.stopPropagation()}>
+        <button type="button" className="modal-close" onClick={onClose} aria-label="Close Resume">
           <FiX />
         </button>
 
         {/* Role Selector Header Bar */}
         <div className="resume-role-selector-bar">
-          <span className="role-selector-label font-code"><FiLayers /> SELECT TAILORED RESUME LENS:</span>
+          <span className="role-selector-label font-code">
+            <FiLayers /> SELECT TAILORED RESUME LENS:
+          </span>
           <div className="role-btns-group">
             <button
+              type="button"
               className={`role-tab-btn ${selectedRole === 'fullstack' ? 'active' : ''}`}
               onClick={() => setSelectedRole('fullstack')}
             >
-              FullStack CV
+              Full-Stack SWE
             </button>
             <button
+              type="button"
               className={`role-tab-btn ${selectedRole === 'data' ? 'active' : ''}`}
               onClick={() => setSelectedRole('data')}
             >
-              Data Analyst CV
+              Data &amp; AI
             </button>
             <button
+              type="button"
               className={`role-tab-btn ${selectedRole === 'architect' ? 'active' : ''}`}
               onClick={() => setSelectedRole('architect')}
             >
-              System Architect CV
+              IT Mgr &amp; ERP
             </button>
           </div>
         </div>
@@ -91,12 +104,12 @@ export default function ResumeModal({ isOpen, onClose, developer, activeRole: in
         <div className="resume-header">
           <div className="resume-header-top">
             <div>
-              <h2 className="resume-title gradient-text">{developer.name}</h2>
+              <h2 className="resume-title gradient-text">{developer?.name || identity.name}</h2>
               <p className="resume-subtitle">{activeTitle}</p>
               <div className="resume-meta">
-                <span><FiMapPin /> {developer.location}</span>
-                <span><FiMail /> {developer.email}</span>
-                <span><FiPhone /> {developer.phone || '+252 63 6364115'}</span>
+                <span><FiMapPin /> {developer?.location || identity.location}</span>
+                <span><FiMail /> {developer?.email || identity.email}</span>
+                <span><FiPhone /> {developer?.phone || identity.phone}</span>
               </div>
             </div>
             <div className="resume-actions-group" style={{ display: 'flex', gap: '10px', flexWrap: 'wrap' }}>
@@ -107,18 +120,17 @@ export default function ResumeModal({ isOpen, onClose, developer, activeRole: in
                 onClick={() => {
                   toast.success('Downloading Hassan Abdikadir Resume (PDF)...')
                 }}
-                data-hover
                 style={{ textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               >
-                <FiDownload /> Download Official PDF CV
+                <FiDownload /> Download PDF CV
               </a>
               <button
+                type="button"
                 className="btn-outline resume-print-btn"
                 onClick={() => {
                   toast.info(`Preparing print/save view for ${activeTitle}...`)
                   handlePrint()
                 }}
-                data-hover
                 style={{ display: 'inline-flex', alignItems: 'center', gap: '8px' }}
               >
                 <FiFileText /> Print / Save PDF
@@ -130,8 +142,22 @@ export default function ResumeModal({ isOpen, onClose, developer, activeRole: in
         <div className="resume-body">
           {/* Executive Summary */}
           <div className="resume-section">
-            <h3 className="resume-sec-title"><FiCode /> Role-Tailored Executive Summary</h3>
+            <h3 className="resume-sec-title"><FiCode /> Executive Summary</h3>
             <p className="resume-text">{activeSummary}</p>
+          </div>
+
+          {/* Education */}
+          <div className="resume-section">
+            <h3 className="resume-sec-title"><FiAward /> Education &amp; Academic Honors</h3>
+            <div className="resume-exp-item">
+              <div className="exp-hdr">
+                <span className="exp-role">{education.degree} — {education.institution}</span>
+                <span className="exp-date">Class of {education.graduationYear}</span>
+              </div>
+              <p className="exp-desc">
+                {education.achievement} • {education.location} • Somaliland Tech Expo Recognition
+              </p>
+            </div>
           </div>
 
           {/* Core Competencies */}
@@ -144,77 +170,37 @@ export default function ResumeModal({ isOpen, onClose, developer, activeRole: in
             </div>
           </div>
 
-          {/* Featured Highlights */}
+          {/* Experience */}
           <div className="resume-section">
-            <h3 className="resume-sec-title"><FiBriefcase /> Key Projects & Achievements</h3>
-            {selectedRole === 'data' ? (
-              <>
-                <div className="resume-exp-item">
-                  <div className="exp-hdr">
-                    <span className="exp-role">Data Analytics & Telemetry Dashboard</span>
-                    <span className="exp-date">2023 - 2024</span>
-                  </div>
-                  <p className="exp-desc">
-                    Built Python data pipelines and dynamic Chart.js dashboards processing 2,400+ queries/sec with 97.4% accuracy.
-                  </p>
+            <h3 className="resume-sec-title"><FiBriefcase /> Professional Experience</h3>
+            {professionalExperience.slice(0, 3).map((exp) => (
+              <div key={exp.id} className="resume-exp-item">
+                <div className="exp-hdr">
+                  <span className="exp-role">{exp.role} — {exp.org}</span>
+                  <span className="exp-date">{exp.period}</span>
                 </div>
-                <div className="resume-exp-item">
-                  <div className="exp-hdr">
-                    <span className="exp-role">AI Technical Mock Interviewer</span>
-                    <span className="exp-date">2024</span>
-                  </div>
-                  <p className="exp-desc">
-                    Engineered GPT-4 evaluation metrics and token analytics algorithms for candidate performance scoring.
-                  </p>
+                <p className="exp-desc">
+                  {exp.summary || exp.responsibilities.slice(0, 3).join(' • ')}
+                </p>
+              </div>
+            ))}
+          </div>
+
+          {/* Research Experience */}
+          <div className="resume-section" style={{ marginBottom: 0 }}>
+            <h3 className="resume-sec-title"><FiShield /> Research Experience</h3>
+            {researchExperience.slice(0, 2).map((res) => (
+              <div key={res.id} className="resume-exp-item">
+                <div className="exp-hdr">
+                  <span className="exp-role">{res.title}</span>
+                  <span className="exp-date">{res.badge}</span>
                 </div>
-              </>
-            ) : selectedRole === 'architect' ? (
-              <>
-                <div className="resume-exp-item">
-                  <div className="exp-hdr">
-                    <span className="exp-role">Real-Time WebSocket Messaging Infrastructure</span>
-                    <span className="exp-date">2024</span>
-                  </div>
-                  <p className="exp-desc">
-                    Architected sub-25ms Socket.io event broker with Redis pub/sub adapters and end-to-end security suite.
-                  </p>
-                </div>
-                <div className="resume-exp-item">
-                  <div className="exp-hdr">
-                    <span className="exp-role">FullStack Academy Distributed Platform</span>
-                    <span className="exp-date">2024</span>
-                  </div>
-                  <p className="exp-desc">
-                    Designed microservices architecture with MongoDB cluster indexing, rate limiting, and 99.9% uptime.
-                  </p>
-                </div>
-              </>
-            ) : (
-              <>
-                <div className="resume-exp-item">
-                  <div className="exp-hdr">
-                    <span className="exp-role">FullStack Academy Digital Education Platform</span>
-                    <span className="exp-date">2024</span>
-                  </div>
-                  <p className="exp-desc">
-                    Architected flagship digital education system with AI Mock Interviewer, Socket.io messaging, and JWT authentication suite.
-                  </p>
-                </div>
-                <div className="resume-exp-item">
-                  <div className="exp-hdr">
-                    <span className="exp-role">E-Commerce MERN Enterprise Store</span>
-                    <span className="exp-date">2023</span>
-                  </div>
-                  <p className="exp-desc">
-                    Production MERN store with Stripe checkout integration, inventory management, and Redux Toolkit state management.
-                  </p>
-                </div>
-              </>
-            )}
+                <p className="exp-desc">{res.summary}</p>
+              </div>
+            ))}
           </div>
         </div>
       </div>
     </div>
   )
 }
-
