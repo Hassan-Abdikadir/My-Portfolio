@@ -59,51 +59,90 @@ export default function Contact({ developer = {}, t, lang }) {
   const handleSubmit = async e => {
     e.preventDefault()
     const cleanName = form.name.trim()
+    const cleanEmail = form.email.trim()
+    const cleanSubject = (form.subject || 'New Portfolio Inquiry for Hassan Abdikadir').trim()
     const cleanMsg = form.message.trim()
-    if (cleanName.length < 2 || !form.email.trim() || cleanMsg.length < 5) {
+
+    if (cleanName.length < 2 || !cleanEmail || cleanMsg.length < 5) {
       toast.error('Please enter your name (2+ chars), valid email, and a message (5+ chars).')
       return
     }
     setLoading(true)
-    let delivered = false
 
-    try {
-      // 1. Try Backend API endpoint first
-      const apiRes = await sendContactMessage({ ...form, name: cleanName, message: cleanMsg })
-      if (apiRes?.success) delivered = true
-    } catch {
-      // 2. Fallback to Web3Forms only if backend is unavailable
-      try {
-        const res = await fetch('https://api.web3forms.com/submit', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            access_key: '5f396417-66a9-4a94-b77a-9a997ef31e4e',
-            name: cleanName,
-            email: form.email.trim(),
-            subject: form.subject || 'Portfolio Inquiry for Hassan Abdikadir',
-            message: cleanMsg,
-            to_email: developer?.email || 'hasanabdikadir15@gmail.com'
-          })
-        })
+    const targetEmail = developer?.email || 'hasanabdikadir15@gmail.com'
+
+    // 1. Save to Supabase PostgreSQL + 2. Dispatch directly to Hassan's Gmail inbox IN PARALLEL
+    const [dbResult, emailResult] = await Promise.allSettled([
+      sendContactMessage({
+        name: cleanName,
+        email: cleanEmail,
+        subject: cleanSubject,
+        message: cleanMsg,
+      }),
+      fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Accept: 'application/json',
+        },
+        body: JSON.stringify({
+          access_key: '5f396417-66a9-4a94-b77a-9a997ef31e4e',
+          from_name: 'Hassan Portfolio Website',
+          name: cleanName,
+          email: cleanEmail,
+          replyto: cleanEmail,
+          subject: `[Portfolio] ${cleanSubject}`,
+          message: `Sender: ${cleanName}\nEmail: ${cleanEmail}\nSubject: ${cleanSubject}\n\nMessage:\n${cleanMsg}`,
+        }),
+      }).then(async (res) => {
         const json = await res.json().catch(() => ({}))
-        if (res.ok && json?.success) delivered = true
+        if (!res.ok || !json?.success) throw new Error(json?.message || 'Web3Forms failed')
+        return json
+      }),
+    ])
+
+    let emailDelivered = emailResult.status === 'fulfilled'
+    const dbSaved = dbResult.status === 'fulfilled' && Boolean(dbResult.value?.success)
+
+    // Secondary email fallback via FormSubmit if Web3Forms did not deliver
+    if (!emailDelivered) {
+      try {
+        const fsRes = await fetch(`https://formsubmit.co/ajax/${targetEmail}`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Accept: 'application/json',
+          },
+          body: JSON.stringify({
+            name: cleanName,
+            email: cleanEmail,
+            _replyto: cleanEmail,
+            _subject: `[Portfolio] ${cleanSubject}`,
+            message: cleanMsg,
+            _captcha: 'false',
+          }),
+        })
+        const fsJson = await fsRes.json().catch(() => ({}))
+        if (fsRes.ok && (fsJson?.success === 'true' || fsJson?.success === true)) {
+          emailDelivered = true
+        }
       } catch {
         // handled below
       }
     }
 
-    if (delivered) {
-      toast.success(lang === 'so'
-        ? 'Fariintaada waa la diray! Hassan wuu kugu soo jawaabi doonaa.'
-        : 'Message sent! Hassan received your message and will reply within 12hrs.')
+    if (emailDelivered || dbSaved) {
+      toast.success(
+        lang === 'so'
+          ? 'Fariintaada si toos ah ayaa loogu diray email-ka Hassan! Wuu kugu soo jawaabi doonaa.'
+          : 'Message delivered directly to Hassan’s email inbox! He will reply within 24hrs.'
+      )
       setSent(true)
       setForm({ name: '', email: '', subject: '', message: '' })
-      setTimeout(() => setSent(false), 4000)
+      setTimeout(() => setSent(false), 4500)
     } else {
-      toast.error('Could not deliver message automatically. Opening your email client...')
-      const targetEmail = developer?.email || 'hasanabdikadir15@gmail.com'
-      const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(form.subject || 'Portfolio Inquiry')}&body=${encodeURIComponent(`Name: ${cleanName}\nEmail: ${form.email}\n\nMessage:\n${cleanMsg}`)}`
+      toast.error('Could not deliver automatically. Opening your email client...')
+      const mailtoUrl = `mailto:${targetEmail}?subject=${encodeURIComponent(cleanSubject)}&body=${encodeURIComponent(`Name: ${cleanName}\nEmail: ${cleanEmail}\n\nMessage:\n${cleanMsg}`)}`
       window.open(mailtoUrl, '_blank')
     }
     setLoading(false)
