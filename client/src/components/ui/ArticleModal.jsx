@@ -153,6 +153,7 @@ export default function ArticleModal({ article, articles = [], onSelectArticle, 
 
   const handleClose = useCallback(() => {
     document.body.classList.remove('cv-viewer-open')
+    setReadProgress(0)
     onClose?.()
   }, [onClose])
 
@@ -176,7 +177,6 @@ export default function ArticleModal({ article, articles = [], onSelectArticle, 
     if (!article) return
     document.body.classList.add('cv-viewer-open')
     if (scrollRef.current) scrollRef.current.scrollTop = 0
-    setReadProgress(0)
 
     const onKey = (e) => {
       if (e.key === 'Escape') handleClose()
