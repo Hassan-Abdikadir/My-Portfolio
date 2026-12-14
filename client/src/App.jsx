@@ -232,7 +232,8 @@ function App() {
                 type="button"
                 className="os-icon-btn"
                 onClick={() => switchLang(lang === 'en' ? 'so' : 'en')}
-                title="Switch Language (EN / SO)"
+                data-top-tip={lang === 'en' ? 'Switch to Somali (SO)' : 'Switch to English (EN)'}
+                aria-label="Switch Language"
               >
                 <FiGlobe />
                 <span>{lang.toUpperCase()}</span>
@@ -242,7 +243,8 @@ function App() {
                 type="button"
                 className="os-icon-btn"
                 onClick={toggleSound}
-                title={soundEnabled ? 'Mute UI Click Sounds' : 'Enable UI Click Sounds'}
+                data-top-tip={soundEnabled ? 'Mute UI Sounds' : 'Enable UI Sounds'}
+                aria-label={soundEnabled ? 'Mute UI Click Sounds' : 'Enable UI Click Sounds'}
               >
                 {soundEnabled ? <FiVolume2 style={{ color: '#2DD4BF' }} /> : <FiVolumeX />}
               </button>
@@ -251,25 +253,28 @@ function App() {
                 type="button"
                 className="os-icon-btn"
                 onClick={toggleOsTheme}
-                title={osTheme === 'dark' ? 'Switch to Cilvo Light Mode' : 'Switch to Moorly Dark Mode'}
+                data-top-tip={osTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
+                aria-label={osTheme === 'dark' ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
               >
                 {osTheme === 'dark' ? <FiSun style={{ color: '#FACC15' }} /> : <FiMoon />}
               </button>
 
               <button
                 type="button"
-                className="os-icon-btn"
+                className="os-icon-btn os-btn-terminal"
                 onClick={() => setTerminalOpen(true)}
-                title="Command Palette (Ctrl+K)"
+                data-top-tip="Command Terminal (Ctrl+K)"
+                aria-label="Command Terminal"
               >
                 <FiTerminal />
               </button>
 
               <button
                 type="button"
-                className="os-icon-btn"
+                className="os-icon-btn os-btn-lab"
                 onClick={() => openLab('nexus')}
-                title="Open Engineering Lab"
+                data-top-tip="Engineering Lab & AI Suite"
+                aria-label="Engineering Lab"
               >
                 <FiCpu />
                 <span>Lab</span>

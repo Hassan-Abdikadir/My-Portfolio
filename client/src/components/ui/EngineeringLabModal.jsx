@@ -1,5 +1,5 @@
 import { lazy, Suspense, useEffect } from 'react'
-import { FiX, FiCpu, FiTarget, FiBarChart2, FiDollarSign, FiCode, FiZap, FiGithub, FiActivity, FiTerminal } from 'react-icons/fi'
+import { FiX, FiCpu, FiTarget, FiBarChart2, FiDollarSign, FiCode, FiZap, FiGithub, FiActivity, FiTerminal, FiLayers } from 'react-icons/fi'
 import './EngineeringLabModal.css'
 
 const NexusArcadeSection = lazy(() => import('../../sections/nexus/NexusArcadeSection'))
@@ -45,24 +45,34 @@ export default function EngineeringLabModal({ isOpen, activeTab = 'nexus', onSel
   return (
     <div className="lab-modal-backdrop" onClick={onClose}>
       <div className="lab-modal-shell" onClick={(e) => e.stopPropagation()}>
-        {/* Top Header */}
+        <div className="lab-header-aura" aria-hidden="true" />
+
+        {/* Luxury Spatial Top Header */}
         <div className="lab-modal-header">
           <div className="lab-modal-title-group">
-            <span className="lab-live-dot" />
+            <div className="lab-emblem-badge">
+              <FiCpu />
+            </div>
             <div>
-              <h2 className="lab-modal-title">Interactive Engineering Lab &amp; Recruiter Suite</h2>
+              <div className="lab-title-row">
+                <h2 className="lab-modal-title">Interactive Engineering Lab &amp; AI Suite</h2>
+                <span className="lab-modules-badge">
+                  <span className="lab-live-dot" />
+                  <FiLayers /> 9 LIVE MODULES
+                </span>
+              </div>
               <p className="lab-modal-sub">
-                Lazy-loaded sandboxes, AI Digital Twin, ROI calculators &amp; live developer telemetry
+                AI Digital Twin, Job Match Engine, Scope Estimator, Live Code Runner, Supabase API Sandbox &amp; Telemetry HUD
               </p>
             </div>
           </div>
 
-          <button className="lab-close-btn" onClick={onClose} aria-label="Close Engineering Lab">
+          <button type="button" className="lab-close-btn" onClick={onClose} aria-label="Close Engineering Lab">
             <FiX />
           </button>
         </div>
 
-        {/* Tab Bar */}
+        {/* Glowing Pill Tab Bar */}
         <div className="lab-tabs-bar">
           {LAB_TABS.map((tab) => (
             <button
@@ -71,7 +81,7 @@ export default function EngineeringLabModal({ isOpen, activeTab = 'nexus', onSel
               className={`lab-tab-pill ${activeTab === tab.id ? 'active' : ''}`}
               onClick={() => onSelectTab?.(tab.id)}
             >
-              {tab.icon}
+              <span className="lab-tab-icon">{tab.icon}</span>
               <span>{tab.label}</span>
             </button>
           ))}
@@ -83,7 +93,7 @@ export default function EngineeringLabModal({ isOpen, activeTab = 'nexus', onSel
             fallback={
               <div className="lab-loading">
                 <div className="lab-spinner" />
-                <span>Loading Interactive Module...</span>
+                <span>Initializing Interactive Engineering Module...</span>
               </div>
             }
           >
