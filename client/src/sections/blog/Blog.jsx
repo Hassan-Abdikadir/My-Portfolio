@@ -526,7 +526,8 @@ export default function Blog({ articles = [], lang }) {
 
       <ArticleModal
         article={activeArticle}
-        articles={filteredArticles}
+        articles={allArticles}
+        onSelectArticle={setActiveArticle}
         onClose={() => setActiveArticle(null)}
       />
     </section>
