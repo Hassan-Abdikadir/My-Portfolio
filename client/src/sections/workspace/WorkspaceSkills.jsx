@@ -32,6 +32,7 @@ export default function WorkspaceSkills({ onNavigate }) {
     techStackBadges,
     technicalInterests,
     currentlyLearning,
+    currentLearningInterests,
     featuredInitiatives,
     projects2026,
   } = hassanMasterProfile
@@ -265,20 +266,47 @@ export default function WorkspaceSkills({ onNavigate }) {
           <div className="os-card-head">
             <div>
               <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
-                <FiTrendingUp style={{ color: 'var(--os-accent-bright)' }} /> Currently Learning &amp; Improving
+                <FiTrendingUp style={{ color: 'var(--os-accent-bright)' }} /> Current Learning Interests
               </h2>
-              <p className="os-card-sub">Active engineering growth roadmap</p>
+              <p className="os-card-sub">Driven by Cybersecurity &amp; Deep Learning research</p>
             </div>
-            <span className="os-brand-tag">7 ACTIVE</span>
+            <span className="os-brand-tag">6 RESEARCH TRACKS</span>
           </div>
 
-          <div className="ov-learning-pills" style={{ marginBottom: 0 }}>
-            {currentlyLearning.map((item) => (
+          <p style={{ fontSize: '0.84rem', lineHeight: 1.6, color: 'var(--os-text-secondary)', margin: '0 0 12px' }}>
+            {currentLearningInterests.intro}
+          </p>
+
+          <div className="ov-learning-pills" style={{ marginBottom: 14 }}>
+            {currentLearningInterests.areas.map((item) => (
               <span key={item} className="ov-learning-pill">
                 <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--os-accent-bright)' }} />
                 {item}
               </span>
             ))}
+            {currentlyLearning
+              .filter((c) => !currentLearningInterests.areas.some((a) => a.toLowerCase().includes(c.toLowerCase().split(' ')[0])))
+              .map((item) => (
+                <span key={item} className="ov-learning-pill">
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#38BDF8' }} />
+                  {item}
+                </span>
+              ))}
+          </div>
+
+          <div
+            style={{
+              padding: '12px 14px',
+              borderRadius: 12,
+              background: 'rgba(20, 184, 166, 0.08)',
+              border: '1px solid rgba(45, 212, 191, 0.25)',
+              fontSize: '0.81rem',
+              lineHeight: 1.55,
+              color: 'var(--os-text)',
+            }}
+          >
+            <strong style={{ color: 'var(--os-accent-bright)' }}>Long-Term Goal:</strong>{' '}
+            {currentLearningInterests.longTermGoal}
           </div>
         </div>
       </div>

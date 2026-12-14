@@ -149,6 +149,74 @@ export const hassanMasterProfile = {
     },
   ],
 
+  researchExperience: [
+    {
+      id: 'cybersecurity-iot-dl-2025',
+      number: '01',
+      badge: 'CYBERSECURITY RESEARCH • 2025',
+      featured: true,
+      accent: '#14B8A6',
+      title: 'Cyber Security Threats Detection in Internet of Things Using Deep Learning Approach',
+      category: 'Cybersecurity & Deep Learning',
+      summary:
+        'Conducted research on how Deep Learning approaches can be used to identify and detect cybersecurity threats in Internet of Things (IoT) environments.',
+      details: [
+        'Explored how Deep Learning models detect anomalous patterns and cyber threats across resource-constrained IoT networks.',
+        'Deepened practical understanding of Artificial Intelligence in cybersecurity defense and modern threat intelligence.',
+        'Opened new frontiers in Machine Learning, Data Science, and building intelligent automated security systems.',
+      ],
+      tags: ['Deep Learning', 'IoT Security', 'Cybersecurity', 'AI & ML', 'Data Science'],
+    },
+    {
+      id: 'undergraduate-thesis',
+      number: '02',
+      badge: 'ACADEMIC RESEARCH • B.SC. THESIS',
+      featured: false,
+      accent: '#F59E0B',
+      title: 'Academic Research – Undergraduate Thesis',
+      category: 'Computer Science (Software Engineering)',
+      summary:
+        "Completed an academic research project as part of my Bachelor's degree in Computer Science (Software Engineering) at Admas University.",
+      details: [
+        'Identified a real-world operational problem and systematically studied existing solutions and literature.',
+        'Conducted thorough requirements analysis, system architecture modeling, and database design.',
+        'Developed and validated a practical software-based solution bridging academic rigor with production impact.',
+      ],
+      tags: ['Requirements Analysis', 'System Architecture', 'Software Engineering', 'Admas University'],
+    },
+    {
+      id: 'independent-tech-research',
+      number: '03',
+      badge: 'CONTINUOUS R&D • PRODUCT DISCOVERY',
+      featured: false,
+      accent: '#38BDF8',
+      title: 'Independent Software & Technology Research',
+      category: 'Systems, Security & UX Research',
+      summary:
+        'Regularly conducting independent research before developing software systems to understand real root problems, study existing solutions, identify missing features, and uncover overlooked requirements.',
+      details: [
+        'Researching system design, software security, database management, user experience, and real business processes.',
+        'Bridging product discovery with engineering execution to solve real-world problems more effectively through technology.',
+      ],
+      tags: ['System Design', 'Software Security', 'Database Mgmt', 'UX Research', 'Business Processes'],
+    },
+  ],
+
+  currentLearningInterests: {
+    intro:
+      'Following my previous research in cybersecurity and Deep Learning, I became more interested in the fields of Data Science and Machine Learning.',
+    areas: [
+      'Data Science and Data Analysis',
+      'Machine Learning',
+      'Deep Learning',
+      'Artificial Intelligence',
+      'Cybersecurity Research',
+      'Intelligent Systems and Automation',
+    ],
+    longTermGoal:
+      'My long-term goal is to combine Software Engineering, Artificial Intelligence, and Data Science to develop innovative solutions that address real-world challenges.',
+  },
+
   featuredInitiatives: [
     {
       id: 'fullstack-academy',

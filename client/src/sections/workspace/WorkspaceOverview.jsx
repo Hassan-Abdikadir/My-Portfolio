@@ -79,8 +79,19 @@ export default function WorkspaceOverview({
   const [activeStop, setActiveStop] = useState(3)
   const [hargeisaTime, setHargeisaTime] = useState('')
   const currentStop = VOYAGE_STOPS[activeStop]
-  const { identity, aboutParagraphs, whatIDo, education, projects2026, achievements, currentlyLearning, collaborateOpenTo, languagesSpoken } =
-    hassanMasterProfile
+  const {
+    identity,
+    aboutParagraphs,
+    whatIDo,
+    education,
+    projects2026,
+    achievements,
+    currentlyLearning,
+    currentLearningInterests,
+    researchExperience,
+    collaborateOpenTo,
+    languagesSpoken,
+  } = hassanMasterProfile
 
   useEffect(() => {
     const updateClock = () => {
@@ -580,6 +591,65 @@ export default function WorkspaceOverview({
                 </button>
               ))}
             </div>
+          </div>
+        </div>
+      </div>
+
+      {/* 7.5 RESEARCH EXPERIENCE & AI / DATA SCIENCE LONG-TERM VISION */}
+      <div className="os-card" style={{ marginBottom: 20 }}>
+        <div className="os-card-head">
+          <div>
+            <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <FiCpu style={{ color: '#2DD4BF' }} /> Research Experience &amp; AI/Data Learning Focus
+            </h2>
+            <p className="os-card-sub">
+              2025 IoT Deep Learning Cybersecurity Research • Undergraduate Thesis • Independent Software R&amp;D
+            </p>
+          </div>
+          <button type="button" className="os-icon-btn" onClick={() => onNavigate('experience')}>
+            Full Research Details <FiArrowUpRight />
+          </button>
+        </div>
+
+        <div className="ov-whatido-grid" style={{ marginBottom: 14 }}>
+          {researchExperience.map((res) => (
+            <div
+              key={res.id}
+              className="ov-whatido-card"
+              style={{ '--card-accent': res.accent, cursor: 'pointer' }}
+              onClick={() => onNavigate('experience')}
+            >
+              <div style={{ fontSize: '0.68rem', fontFamily: 'var(--font-code, monospace)', fontWeight: 700, color: res.accent, marginBottom: 6 }}>
+                {res.badge}
+              </div>
+              <h3 className="ov-whatido-title" style={{ fontSize: '0.94rem' }}>{res.title}</h3>
+              <p className="ov-whatido-desc">{res.summary}</p>
+            </div>
+          ))}
+        </div>
+
+        <div
+          style={{
+            padding: '13px 16px',
+            borderRadius: 14,
+            background: 'rgba(20, 184, 166, 0.08)',
+            border: '1px solid rgba(45, 212, 191, 0.24)',
+            display: 'flex',
+            flexDirection: 'column',
+            gap: 8,
+          }}
+        >
+          <div style={{ fontSize: '0.82rem', color: 'var(--os-text)', lineHeight: 1.55 }}>
+            <strong style={{ color: 'var(--os-accent-bright)' }}>AI &amp; Data Science Long-Term Goal:</strong>{' '}
+            {currentLearningInterests.longTermGoal}
+          </div>
+          <div className="ov-learning-pills" style={{ marginBottom: 0 }}>
+            {currentLearningInterests.areas.map((area) => (
+              <span key={area} className="ov-learning-pill">
+                <span style={{ width: 6, height: 6, borderRadius: '50%', background: 'var(--os-accent-bright)' }} />
+                {area}
+              </span>
+            ))}
           </div>
         </div>
       </div>

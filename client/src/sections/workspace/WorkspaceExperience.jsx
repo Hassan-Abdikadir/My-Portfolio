@@ -17,7 +17,7 @@ const EXP_FILTERS = ['All', 'Leadership & SaaS', 'Networking & ICT', 'Teamwork &
  * - Testimonials / Endorsements
  */
 export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
-  const { professionalExperience, education, achievements, projects2026 } = hassanMasterProfile
+  const { professionalExperience, education, achievements, projects2026, researchExperience } = hassanMasterProfile
   const [filter, setFilter] = useState('All')
   const [expandedId, setExpandedId] = useState('sombill-pos-it-manager')
 
@@ -226,7 +226,70 @@ export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
         </div>
       </div>
 
-      {/* 3. ACHIEVEMENTS (7) + TESTIMONIALS */}
+      {/* 3. RESEARCH EXPERIENCE (3 PILLARS) */}
+      <div className="os-card" style={{ marginBottom: 20 }}>
+        <div className="os-card-head">
+          <div>
+            <h2 className="os-card-title" style={{ display: 'flex', alignItems: 'center', gap: 8 }}>
+              <FiCpu style={{ color: '#2DD4BF' }} /> Research Experience (3 Pillars)
+            </h2>
+            <p className="os-card-sub">
+              IoT Deep Learning Cybersecurity Research (2025), Undergraduate B.Sc. Thesis &amp; Independent Software R&amp;D
+            </p>
+          </div>
+          <span className="os-brand-tag">ACADEMIC &amp; APPLIED R&amp;D</span>
+        </div>
+
+        <div className="proj-featured-grid" style={{ marginBottom: 0 }}>
+          {researchExperience.map((res, idx) => (
+            <motion.div
+              key={res.id}
+              className="proj-featured-card"
+              style={{
+                '--card-accent': res.accent,
+                cursor: 'default',
+                gridColumn: res.featured ? '1 / -1' : undefined,
+              }}
+              initial={{ opacity: 0, y: 14 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.36, delay: idx * 0.05 }}
+              whileHover={{ y: -5 }}
+            >
+              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginBottom: 10 }}>
+                <span className="ov-meta-chip" style={{ borderColor: `${res.accent}55`, color: res.accent }}>
+                  <FiShield /> {res.badge}
+                </span>
+                <span className="pipe-tag">{res.category}</span>
+              </div>
+
+              <h3 className="proj-featured-title" style={{ fontSize: res.featured ? '1.16rem' : '1.02rem' }}>
+                {res.number}. {res.title}
+              </h3>
+
+              <p style={{ fontSize: '0.86rem', lineHeight: 1.65, color: 'var(--os-text-secondary)', margin: '8px 0 12px' }}>
+                {res.summary}
+              </p>
+
+              <ul className="wx-resp-list" style={{ marginBottom: 14 }}>
+                {res.details.map((d, i) => (
+                  <li key={i}>
+                    <FiCheckCircle style={{ color: res.accent, flexShrink: 0, marginTop: 3 }} />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+
+              <div className="pipe-tags">
+                {res.tags.map((tag) => (
+                  <span key={tag} className="pipe-tag">{tag}</span>
+                ))}
+              </div>
+            </motion.div>
+          ))}
+        </div>
+      </div>
+
+      {/* 4. ACHIEVEMENTS (7) + TESTIMONIALS */}
       <div className="ov-dual-list-grid" style={{ marginBottom: 0 }}>
         <div className="os-card">
           <div className="os-card-head">
