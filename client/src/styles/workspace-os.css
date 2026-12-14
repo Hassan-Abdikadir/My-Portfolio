@@ -2446,3 +2446,96 @@ body.os-workspace-active .cursor-follower {
     0 0 20px rgba(13, 148, 136, 0.16),
     inset 0 1px 0 #FFFFFF;
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   GLOBAL GOD-LEVEL MICRO-POLISH (Scrollbars, Selection, Section Flow, Cards)
+═══════════════════════════════════════════════════════════════════════ */
+::selection {
+  background: rgba(20, 184, 166, 0.34);
+  color: #F0FDFA;
+}
+
+[data-os-theme="light"] ::selection {
+  background: rgba(13, 148, 136, 0.24);
+  color: #0F172A;
+}
+
+/* Custom Glowing Spatial Scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 16, 20, 0.6);
+}
+
+::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(20, 184, 166, 0.55), rgba(56, 189, 248, 0.55));
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: linear-gradient(180deg, #2DD4BF, #38BDF8);
+}
+
+[data-os-theme="light"] ::-webkit-scrollbar-track {
+  background: rgba(241, 245, 249, 0.85);
+}
+
+[data-os-theme="light"] ::-webkit-scrollbar-thumb {
+  background: linear-gradient(180deg, rgba(13, 148, 136, 0.45), rgba(2, 132, 199, 0.45));
+}
+
+/* Remove legacy excessive vertical section padding inside OS Workspace Stage */
+.os-stage .certs-section,
+.os-stage .services-section,
+.os-stage .blog-section,
+.os-stage .contact-section {
+  padding-top: 0 !important;
+  padding-bottom: 24px !important;
+}
+
+.os-stage .certs-section .container,
+.os-stage .services-section .container,
+.os-stage .blog-section .container,
+.os-stage .contact-section .container {
+  padding-left: 0 !important;
+  padding-right: 0 !important;
+  max-width: 100% !important;
+}
+
+/* Project Inspection Modal Luxury Glow & Light Mode */
+.proj-modal-card {
+  border: 1px solid rgba(45, 212, 191, 0.36) !important;
+  box-shadow:
+    0 34px 96px rgba(0, 6, 12, 0.86),
+    0 0 56px rgba(20, 184, 166, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+[data-os-theme="light"] .proj-modal-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.98), rgba(240, 253, 250, 0.96)) !important;
+  border-color: rgba(13, 148, 136, 0.34) !important;
+  color: #0F172A !important;
+  box-shadow:
+    0 32px 84px rgba(15, 23, 42, 0.2),
+    0 0 42px rgba(13, 148, 136, 0.14),
+    inset 0 1px 0 #FFFFFF !important;
+}
+
+/* Subtle Luminous Aura Lift on Every Primary Card */
+.os-card {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1),
+    border-color 0.3s ease,
+    box-shadow 0.3s ease;
+}
+
+.os-card:hover {
+  border-color: rgba(45, 212, 191, 0.36);
+  box-shadow:
+    0 24px 60px rgba(0, 8, 14, 0.55),
+    0 0 36px rgba(20, 184, 166, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}

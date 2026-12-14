@@ -526,3 +526,68 @@
   
   .arm-hud-date { display: none; }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ULTRA-LUXURY SPATIAL OVERRIDES — ARTICLE READER MODAL (DARK & LIGHT)
+═══════════════════════════════════════════════════════════════════════ */
+.arm-container {
+  background: linear-gradient(160deg, rgba(6, 24, 30, 0.98) 0%, rgba(4, 14, 20, 0.99) 100%) !important;
+  border: 1px solid rgba(45, 212, 191, 0.34) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    0 36px 100px rgba(0, 6, 12, 0.88),
+    0 0 60px rgba(20, 184, 166, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.arm-hud-bar {
+  background: rgba(7, 26, 32, 0.94) !important;
+  border-bottom: 1px solid rgba(45, 212, 191, 0.18) !important;
+}
+
+.arm-close-btn:hover {
+  transform: rotate(90deg);
+}
+
+/* Crystal-Pearl Light Mode for Article Reader */
+[data-os-theme="light"] .arm-backdrop {
+  background: rgba(15, 23, 42, 0.45);
+}
+
+[data-os-theme="light"] .arm-container {
+  background: linear-gradient(160deg, #FFFFFF 0%, #F8FAFC 100%) !important;
+  border-color: rgba(13, 148, 136, 0.3) !important;
+  color: #0F172A !important;
+  box-shadow:
+    0 32px 90px rgba(15, 23, 42, 0.22),
+    0 0 46px rgba(13, 148, 136, 0.14) !important;
+}
+
+[data-os-theme="light"] .arm-hud-bar {
+  background: rgba(248, 252, 252, 0.96) !important;
+  border-bottom-color: rgba(13, 148, 136, 0.16) !important;
+}
+
+[data-os-theme="light"] .arm-hud-read,
+[data-os-theme="light"] .arm-hud-date,
+[data-os-theme="light"] .arm-article-counter {
+  color: #475569 !important;
+}
+
+[data-os-theme="light"] .arm-body,
+[data-os-theme="light"] .arm-body p,
+[data-os-theme="light"] .arm-body li {
+  color: #1E293B !important;
+}
+
+[data-os-theme="light"] .arm-body h2,
+[data-os-theme="light"] .arm-body h3,
+[data-os-theme="light"] .arm-body strong {
+  color: #0F172A !important;
+}
+
+[data-os-theme="light"] .arm-footer {
+  background: rgba(248, 250, 252, 0.96) !important;
+  border-top-color: rgba(13, 148, 136, 0.16) !important;
+}

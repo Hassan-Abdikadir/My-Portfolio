@@ -215,3 +215,128 @@
     display: none;
   }
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   ULTRA-LUXURY SPATIAL OVERRIDES — INTERACTIVE RESUME MODAL (DARK & LIGHT)
+═══════════════════════════════════════════════════════════════════════ */
+.resume-modal-card {
+  background: linear-gradient(155deg, rgba(6, 26, 32, 0.96) 0%, rgba(4, 15, 20, 0.98) 100%) !important;
+  border: 1px solid rgba(45, 212, 191, 0.34) !important;
+  border-radius: 26px !important;
+  box-shadow:
+    0 34px 96px rgba(0, 6, 12, 0.85),
+    0 0 54px rgba(20, 184, 166, 0.18),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12) !important;
+}
+
+.resume-role-selector-bar {
+  background: rgba(8, 30, 36, 0.86) !important;
+  border: 1px solid rgba(45, 212, 191, 0.24) !important;
+  border-radius: 14px !important;
+}
+
+.role-selector-label {
+  color: #2DD4BF !important;
+  font-weight: 700 !important;
+}
+
+.role-tab-btn {
+  border-radius: 999px !important;
+  font-weight: 600 !important;
+}
+
+.role-tab-btn.active {
+  background: linear-gradient(135deg, #14B8A6, #0EA5E9) !important;
+  border-color: transparent !important;
+  color: #031518 !important;
+  font-weight: 800 !important;
+  box-shadow: 0 6px 18px rgba(20, 184, 166, 0.35);
+}
+
+.resume-title {
+  background: linear-gradient(95deg, #FFFFFF 0%, #99F6E4 55%, #38BDF8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.resume-sec-title {
+  color: #2DD4BF !important;
+  border-bottom-color: rgba(45, 212, 191, 0.22) !important;
+}
+
+.res-skill {
+  border: 1px solid rgba(45, 212, 191, 0.16);
+  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+}
+
+.res-skill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(45, 212, 191, 0.45);
+  background: rgba(20, 184, 166, 0.12);
+}
+
+.resume-exp-item {
+  border-left-color: #14B8A6 !important;
+  border-radius: 14px !important;
+  border: 1px solid rgba(45, 212, 191, 0.14);
+  border-left: 3px solid #14B8A6 !important;
+  transition: transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.resume-exp-item:hover {
+  transform: translateX(4px);
+  box-shadow: 0 10px 26px rgba(0, 8, 12, 0.35);
+}
+
+/* Crystal-Pearl Light Mode for Resume Modal */
+[data-os-theme="light"] .resume-modal-card {
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.97), rgba(240, 253, 250, 0.96)) !important;
+  border-color: rgba(13, 148, 136, 0.3) !important;
+  color: #0F172A !important;
+  box-shadow:
+    0 32px 84px rgba(15, 23, 42, 0.18),
+    0 0 42px rgba(13, 148, 136, 0.14),
+    inset 0 1px 0 #FFFFFF !important;
+}
+
+[data-os-theme="light"] .resume-role-selector-bar {
+  background: rgba(240, 253, 250, 0.9) !important;
+  border-color: rgba(13, 148, 136, 0.22) !important;
+}
+
+[data-os-theme="light"] .role-selector-label,
+[data-os-theme="light"] .resume-sec-title {
+  color: #0F766E !important;
+}
+
+[data-os-theme="light"] .role-tab-btn {
+  background: #FFFFFF;
+  color: #475569;
+  border-color: rgba(15, 23, 42, 0.12);
+}
+
+[data-os-theme="light"] .role-tab-btn.active {
+  color: #FFFFFF !important;
+  background: linear-gradient(135deg, #0D9488, #0284C7) !important;
+}
+
+[data-os-theme="light"] .resume-title {
+  background: linear-gradient(95deg, #0F172A 0%, #0F766E 55%, #0284C7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+[data-os-theme="light"] .resume-text,
+[data-os-theme="light"] .resume-meta,
+[data-os-theme="light"] .res-skill {
+  color: #334155 !important;
+}
+
+[data-os-theme="light"] .res-skill,
+[data-os-theme="light"] .resume-exp-item {
+  background: rgba(255, 255, 255, 0.9) !important;
+  border-color: rgba(13, 148, 136, 0.2) !important;
+}
