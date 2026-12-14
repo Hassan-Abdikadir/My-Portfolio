@@ -191,13 +191,27 @@ export default function SpatialUniverse3D() {
 
     window.addEventListener('scroll', onScroll, { passive: true })
     window.addEventListener('mousemove', onMouseMove, { passive: true })
-    window.addEventListener('resize', onResize)
+    window.addEventListener('resize', onResize, { passive: true })
     onScroll()
 
     const clock = new THREE.Clock()
     let animId = null
+    let isTabVisible = !document.hidden
+
+    const onVisibilityChange = () => {
+      isTabVisible = !document.hidden
+      if (isTabVisible && !animId) {
+        clock.getDelta()
+        animate()
+      }
+    }
+    document.addEventListener('visibilitychange', onVisibilityChange)
 
     const animate = () => {
+      if (!isTabVisible) {
+        animId = null
+        return
+      }
       animId = requestAnimationFrame(animate)
       const elapsed = clock.getElapsedTime()
 
@@ -232,6 +246,7 @@ export default function SpatialUniverse3D() {
 
     return () => {
       if (animId) cancelAnimationFrame(animId)
+      document.removeEventListener('visibilitychange', onVisibilityChange)
       window.removeEventListener('scroll', onScroll)
       window.removeEventListener('mousemove', onMouseMove)
       window.removeEventListener('resize', onResize)

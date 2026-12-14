@@ -23,7 +23,9 @@ export default function CinematicPreloader() {
   useEffect(() => {
     if (done) return
 
-    const DURATION_MS = 3000 // Full 3-second cinematic boot sequence
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+    const isSlowNet = Boolean(conn?.saveData) || ['slow-2g', '2g'].includes(conn?.effectiveType)
+    const DURATION_MS = isSlowNet ? 1100 : 3000 // 3s on 3G/4G/5G; faster on 1G/2G/Save-Data so slow nets feel snappy
     const startTime = performance.now()
     let rafId = null
     let exitTimer = null

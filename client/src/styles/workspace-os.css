@@ -2539,3 +2539,148 @@ body.os-workspace-active .cursor-follower {
     0 0 36px rgba(20, 184, 166, 0.14),
     inset 0 1px 0 rgba(255, 255, 255, 0.1);
 }
+
+
+/* ═══════════════════════════════════════════════════════════════════════
+   UNIVERSAL CROSS-BROWSER, iOS/ANDROID & ALL-SCREEN RESPONSIVE ENGINE
+═══════════════════════════════════════════════════════════════════════ */
+html,
+body {
+  max-width: 100%;
+  overflow-x: hidden;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+button,
+a,
+input,
+select,
+textarea,
+[role="button"] {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.os-shell {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+/* Instant Stage Suspense Loader */
+.os-stage-loader {
+  min-height: 320px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.os-stage-spinner {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 2.5px solid rgba(45, 212, 191, 0.2);
+  border-top-color: #2DD4BF;
+  animation: osStageSpin 0.65s linear infinite;
+}
+
+@keyframes osStageSpin {
+  to { transform: rotate(360deg); }
+}
+
+/* Tablet & iPad (<= 1024px) */
+@media (max-width: 1024px) {
+  .os-topbar {
+    padding-top: max(10px, env(safe-area-inset-top, 10px));
+    padding-left: max(14px, env(safe-area-inset-left, 14px));
+    padding-right: max(14px, env(safe-area-inset-right, 14px));
+  }
+  .os-pill-tabs {
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+    flex-wrap: nowrap;
+  }
+  .os-pill-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .os-pill-tab {
+    flex-shrink: 0;
+  }
+  .os-topbar-actions {
+    width: 100%;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+}
+
+/* Mobile Phones (<= 640px) */
+@media (max-width: 640px) {
+  .os-main-col {
+    padding-top: 120px;
+  }
+  .os-stage {
+    padding: 14px 12px calc(76px + env(safe-area-inset-bottom, 0px));
+  }
+  .os-card {
+    padding: 18px 16px;
+    border-radius: 18px;
+  }
+  .ov-hero-banner {
+    padding: 20px 16px;
+    border-radius: 20px;
+  }
+  .ov-hero-title {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+  }
+  .ov-whatido-grid,
+  .ov-dual-list-grid,
+  .sk-categories-grid,
+  .proj-featured-grid,
+  .ov-2026-grid,
+  .contact-grid {
+    grid-template-columns: 1fr !important;
+  }
+  .ov-kpi-val {
+    font-size: 1.55rem;
+  }
+  /* Disable heavy topbar hover tooltips on touch screens */
+  .os-topbar-actions .os-icon-btn[data-top-tip]::before,
+  .os-topbar-actions .os-icon-btn[data-top-tip]::after {
+    display: none;
+  }
+}
+
+/* Compact Phones (<= 390px: iPhone SE / Mini / 320px-375px Android) */
+@media (max-width: 390px) {
+  .os-topbar {
+    padding: 8px 10px;
+    gap: 8px;
+  }
+  .os-icon-btn {
+    padding: 7px 9px;
+    font-size: 0.78rem;
+  }
+  .os-pill-tab {
+    padding: 7px 11px;
+    font-size: 0.76rem;
+  }
+  .os-stage {
+    padding: 12px 10px 72px;
+  }
+}
+
+/* Respect Reduced Motion Accessibility & Ultra-Light Hardware */
+@media (prefers-reduced-motion: reduce) {
+  .os-mist-orb,
+  .phb-orb,
+  .phb-shimmer,
+  .phb-orbit-outer,
+  .phb-orbit-inner,
+  .ai-orbit-spin,
+  .ai-toggle-ring {
+    animation: none !important;
+  }
+}

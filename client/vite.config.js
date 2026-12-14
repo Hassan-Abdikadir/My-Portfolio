@@ -19,7 +19,7 @@ export default defineConfig({
     legalComments: 'none',
   },
   build: {
-    target: 'es2020',
+    target: ['es2019', 'safari13', 'chrome80', 'firefox78'],
     cssCodeSplit: true,
     chunkSizeWarningLimit: 800,
     reportCompressedSize: false,

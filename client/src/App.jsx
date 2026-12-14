@@ -7,14 +7,33 @@ import {
 } from 'react-icons/fi'
 
 import WorkspaceOverview from './sections/workspace/WorkspaceOverview'
-import WorkspaceProjects from './sections/workspace/WorkspaceProjects'
-import WorkspaceSkills from './sections/workspace/WorkspaceSkills'
-import WorkspaceExperience from './sections/workspace/WorkspaceExperience'
-import WorkspaceCredentials from './sections/workspace/WorkspaceCredentials'
-import ServicesHiring from './sections/services/ServicesHiring'
-import Blog from './sections/blog/Blog'
-import Contact from './sections/contact/Contact'
 import CinematicPreloader from './components/common/CinematicPreloader'
+
+const WorkspaceProjects = lazy(() => import('./sections/workspace/WorkspaceProjects'))
+const WorkspaceSkills = lazy(() => import('./sections/workspace/WorkspaceSkills'))
+const WorkspaceExperience = lazy(() => import('./sections/workspace/WorkspaceExperience'))
+const WorkspaceCredentials = lazy(() => import('./sections/workspace/WorkspaceCredentials'))
+const ServicesHiring = lazy(() => import('./sections/services/ServicesHiring'))
+const Blog = lazy(() => import('./sections/blog/Blog'))
+const Contact = lazy(() => import('./sections/contact/Contact'))
+
+const PAGE_PREFETCHERS = [
+  () => import('./sections/workspace/WorkspaceProjects'),
+  () => import('./sections/workspace/WorkspaceSkills'),
+  () => import('./sections/workspace/WorkspaceExperience'),
+  () => import('./sections/workspace/WorkspaceCredentials'),
+  () => import('./sections/services/ServicesHiring'),
+  () => import('./sections/blog/Blog'),
+  () => import('./sections/contact/Contact'),
+]
+
+function PageStageFallback() {
+  return (
+    <div className="os-stage-loader" role="status" aria-label="Loading section">
+      <div className="os-stage-spinner" />
+    </div>
+  )
+}
 
 import { usePortfolioData } from './hooks/usePortfolioData'
 import { useLanguage } from './hooks/useLanguage'
@@ -125,6 +144,34 @@ function App() {
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [])
 
+  // Network-aware idle prefetch: instant 0ms tab switching on 3G/4G/5G without wasting 1G/2G/Save-Data bandwidth
+  useEffect(() => {
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection
+    const isConstrained = Boolean(conn?.saveData) || ['slow-2g', '2g'].includes(conn?.effectiveType)
+    if (isConstrained) return
+
+    let cancelled = false
+    const schedule = window.requestIdleCallback || ((cb) => setTimeout(cb, 1500))
+    const cancelSchedule = window.cancelIdleCallback || clearTimeout
+
+    const handle = schedule(() => {
+      if (cancelled) return
+      PAGE_PREFETCHERS.forEach((load, i) => {
+        setTimeout(() => {
+          if (!cancelled) load().catch(() => {})
+        }, i * 180)
+      })
+    })
+
+    return () => {
+      cancelled = true
+      cancelSchedule(handle)
+    }
+  }, [])
+
+  const conn = typeof navigator !== 'undefined' ? (navigator.connection || navigator.mozConnection || navigator.webkitConnection) : null
+  const allowHeavy3DBackdrop = !(conn?.saveData || conn?.effectiveType === 'slow-2g')
+
   return (
     <>
       <CinematicPreloader />
@@ -136,8 +183,8 @@ function App() {
         <div className="os-mist-orb os-mist-3" />
       </div>
 
-      {/* Subtle 3D Spatial Backdrop in Dark Mode */}
-      {osTheme === 'dark' && (
+      {/* Subtle 3D Spatial Backdrop in Dark Mode (skipped on 1G/Save-Data for zero lag) */}
+      {osTheme === 'dark' && allowHeavy3DBackdrop && (
         <Suspense fallback={null}>
           <SpatialUniverse3D />
         </Suspense>
@@ -296,52 +343,54 @@ function App() {
             <AnimatePresence mode="wait">
               <motion.div
                 key={activeTab}
-                initial={{ opacity: 0, y: 12 }}
+                initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: -8 }}
-                transition={{ duration: 0.24, ease: [0.16, 1, 0.3, 1] }}
+                exit={{ opacity: 0, y: -6 }}
+                transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
               >
-                {activeTab === 'overview' && (
-                  <WorkspaceOverview
-                    developer={developer}
-                    onNavigate={navigateTab}
-                    onOpenResume={() => setResumeOpen(true)}
-                    onOpenLab={openLab}
-                    lang={lang}
-                  />
-                )}
+                <Suspense fallback={<PageStageFallback />}>
+                  {activeTab === 'overview' && (
+                    <WorkspaceOverview
+                      developer={developer}
+                      onNavigate={navigateTab}
+                      onOpenResume={() => setResumeOpen(true)}
+                      onOpenLab={openLab}
+                      lang={lang}
+                    />
+                  )}
 
-                {activeTab === 'projects' && (
-                  <WorkspaceProjects
-                    projects={projects}
-                    onNavigate={navigateTab}
-                    onSliderTick={playSliderSound}
-                  />
-                )}
+                  {activeTab === 'projects' && (
+                    <WorkspaceProjects
+                      projects={projects}
+                      onNavigate={navigateTab}
+                      onSliderTick={playSliderSound}
+                    />
+                  )}
 
-                {activeTab === 'skills' && (
-                  <WorkspaceSkills onNavigate={navigateTab} />
-                )}
+                  {activeTab === 'skills' && (
+                    <WorkspaceSkills onNavigate={navigateTab} />
+                  )}
 
-                {activeTab === 'experience' && (
-                  <WorkspaceExperience testimonials={testimonials} onNavigate={navigateTab} />
-                )}
+                  {activeTab === 'experience' && (
+                    <WorkspaceExperience testimonials={testimonials} onNavigate={navigateTab} />
+                  )}
 
-                {activeTab === 'credentials' && (
-                  <WorkspaceCredentials certifications={certifications} t={t} lang={lang} />
-                )}
+                  {activeTab === 'credentials' && (
+                    <WorkspaceCredentials certifications={certifications} t={t} lang={lang} />
+                  )}
 
-                {activeTab === 'services' && (
-                  <ServicesHiring developer={developer} onOpenLab={openLab} onNavigate={navigateTab} lang={lang} />
-                )}
+                  {activeTab === 'services' && (
+                    <ServicesHiring developer={developer} onOpenLab={openLab} onNavigate={navigateTab} lang={lang} />
+                  )}
 
-                {activeTab === 'insights' && (
-                  <Blog articles={articles} t={t} lang={lang} />
-                )}
+                  {activeTab === 'insights' && (
+                    <Blog articles={articles} lang={lang} />
+                  )}
 
-                {activeTab === 'contact' && (
-                  <Contact developer={developer} t={t} lang={lang} />
-                )}
+                  {activeTab === 'contact' && (
+                    <Contact developer={developer} t={t} lang={lang} />
+                  )}
+                </Suspense>
               </motion.div>
             </AnimatePresence>
           </main>
