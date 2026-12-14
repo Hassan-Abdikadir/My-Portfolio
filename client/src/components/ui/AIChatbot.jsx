@@ -20,7 +20,7 @@ export default function AIChatbot() {
   const [isOpen, setIsOpen] = useState(false)
   const [input, setInput] = useState('')
   const [isTyping, setIsTyping] = useState(false)
-  const [messages, setMessages] = useState([createWelcomeMessage])
+  const [messages, setMessages] = useState(() => [createWelcomeMessage()])
   const [sessionId] = useState(() => `visitor_${Math.random().toString(36).slice(2, 10)}`)
   const messagesEndRef = useRef(null)
 
@@ -167,7 +167,7 @@ export default function AIChatbot() {
                 </div>
                 <div className="ai-msg-content">
                   <div className="ai-msg-text">
-                    {m.text.split('\n').map((line, idx) => (
+                    {String(m?.text || '').split('\n').map((line, idx) => (
                       <p key={idx}>{line}</p>
                     ))}
                   </div>
