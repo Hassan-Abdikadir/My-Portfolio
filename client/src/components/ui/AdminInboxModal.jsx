@@ -30,10 +30,25 @@ export default function AdminInboxModal({ isOpen, onClose }) {
   }, [isLoggedIn])
 
   useEffect(() => {
-    if (isOpen && isLoggedIn) {
-      fetchMessages()
+    if (!isOpen || !isLoggedIn || !isSupabaseConfigured || !supabase) return
+    let active = true
+    supabase
+      .from('contact_messages')
+      .select('*')
+      .order('created_at', { ascending: false })
+      .limit(50)
+      .then(({ data, error }) => {
+        if (!active) return
+        if (error) {
+          toast.error(error.message || 'Could not load inbox messages.')
+          return
+        }
+        setMessages(data || [])
+      })
+    return () => {
+      active = false
     }
-  }, [isOpen, isLoggedIn, fetchMessages])
+  }, [isOpen, isLoggedIn])
 
   useEffect(() => {
     if (!isOpen) return
