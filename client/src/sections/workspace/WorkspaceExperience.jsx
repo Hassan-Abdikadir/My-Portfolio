@@ -2,7 +2,7 @@ import { useState } from 'react'
 import { motion } from 'framer-motion'
 import {
   FiBriefcase, FiAward, FiCheckCircle, FiMapPin, FiChevronDown,
-  FiChevronUp, FiStar, FiLayers, FiArrowUpRight, FiCpu, FiShield
+  FiChevronUp, FiStar, FiLayers, FiArrowUpRight, FiCpu, FiShield, FiX
 } from 'react-icons/fi'
 import { hassanMasterProfile } from '../../constants/profileMasterData'
 import PageHeroBanner from '../../components/common/PageHeroBanner'
@@ -20,6 +20,7 @@ export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
   const { professionalExperience, education, achievements, projects2026, researchExperience } = hassanMasterProfile
   const [filter, setFilter] = useState('All')
   const [expandedId, setExpandedId] = useState('sombill-pos-it-manager')
+  const [selectedResearch, setSelectedResearch] = useState(null)
 
   const sombillRole = professionalExperience[0]
   const filteredRoles =
@@ -247,9 +248,10 @@ export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
               className="proj-featured-card"
               style={{
                 '--card-accent': res.accent,
-                cursor: 'default',
+                cursor: 'pointer',
                 gridColumn: res.featured ? '1 / -1' : undefined,
               }}
+              onClick={() => setSelectedResearch(res)}
               initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.36, delay: idx * 0.05 }}
@@ -279,10 +281,14 @@ export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
                 ))}
               </ul>
 
-              <div className="pipe-tags">
+              <div className="pipe-tags" style={{ marginBottom: 10 }}>
                 {res.tags.map((tag) => (
                   <span key={tag} className="pipe-tag">{tag}</span>
                 ))}
+              </div>
+              <div className="pipe-footer" style={{ paddingTop: 8, borderTop: '1px solid var(--os-border)' }}>
+                <span>Inspect Methodology &amp; Architecture</span>
+                <FiArrowUpRight />
               </div>
             </motion.div>
           ))}
@@ -352,6 +358,83 @@ export default function WorkspaceExperience({ testimonials = [], onNavigate }) {
           </div>
         </div>
       </div>
+
+      {/* Research & Architecture Deep-Dive Modal */}
+      {selectedResearch && (
+        <div className="lab-modal-backdrop" onClick={() => setSelectedResearch(null)}>
+          <div className="proj-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: 12, marginBottom: 14 }}>
+              <div>
+                <span className="ov-meta-chip" style={{ borderColor: `${selectedResearch.accent}55`, color: selectedResearch.accent, marginBottom: 8 }}>
+                  <FiShield /> {selectedResearch.badge}
+                </span>
+                <h2 style={{ margin: '6px 0 4px', fontSize: '1.35rem', fontWeight: 900, color: 'var(--os-text)' }}>
+                  {selectedResearch.title}
+                </h2>
+                <div style={{ fontSize: '0.82rem', color: selectedResearch.accent, fontWeight: 700 }}>
+                  {selectedResearch.category}
+                </div>
+              </div>
+              <button
+                type="button"
+                className="os-icon-btn"
+                onClick={() => setSelectedResearch(null)}
+                aria-label="Close Research Modal"
+              >
+                <FiX />
+              </button>
+            </div>
+
+            <p style={{ fontSize: '0.9rem', lineHeight: 1.65, color: 'var(--os-text-secondary)', marginBottom: 16 }}>
+              {selectedResearch.summary}
+            </p>
+
+            {/* Research Pipeline Flow */}
+            <div
+              style={{
+                padding: '14px 16px',
+                borderRadius: 14,
+                background: 'rgba(20, 184, 166, 0.08)',
+                border: '1px solid rgba(45, 212, 191, 0.24)',
+                marginBottom: 16,
+              }}
+            >
+              <div style={{ fontSize: '0.72rem', fontFamily: 'var(--font-code, monospace)', fontWeight: 800, color: selectedResearch.accent, marginBottom: 8 }}>
+                RESEARCH METHODOLOGY &amp; ARCHITECTURE PIPELINE
+              </div>
+              <div style={{ display: 'flex', alignItems: 'center', flexWrap: 'wrap', gap: 8, fontSize: '0.8rem', fontWeight: 700 }}>
+                <span className="pipe-tag">1. Problem Discovery</span>
+                <span>→</span>
+                <span className="pipe-tag">2. Literature &amp; Gap Analysis</span>
+                <span>→</span>
+                <span className="pipe-tag">3. Model / System Design</span>
+                <span>→</span>
+                <span className="pipe-tag">4. Validation &amp; Impact</span>
+              </div>
+            </div>
+
+            <div style={{ marginBottom: 16 }}>
+              <div style={{ fontSize: '0.74rem', fontFamily: 'var(--font-code, monospace)', fontWeight: 700, color: 'var(--os-accent)', marginBottom: 8 }}>
+                KEY FINDINGS &amp; OUTCOMES
+              </div>
+              <ul className="proj-feat-list">
+                {selectedResearch.details.map((d, i) => (
+                  <li key={i}>
+                    <FiCheckCircle style={{ color: selectedResearch.accent, flexShrink: 0, marginTop: 3 }} />
+                    <span>{d}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+
+            <div className="pipe-tags">
+              {selectedResearch.tags.map((t) => (
+                <span key={t} className="pipe-tag">{t}</span>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   )
 }
