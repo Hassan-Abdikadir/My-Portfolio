@@ -73,8 +73,9 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
   const [selectedTopics, setSelectedTopics] = useState(['Software Development Opportunities', 'Full-Stack Development Projects'])
 
   const { collaborateOpenTo, languagesSpoken, identity } = hassanMasterProfile
-  const email = developer?.email || identity.email
-  const whatsappBase = developer?.whatsapp || identity.whatsappUrl
+  const email = identity.email || developer?.email || 'hasanabdikadir15@gmail.com'
+  const phoneDisplay = identity.phone || '+252 63 6364115'
+  const cleanWaBase = (identity.whatsappUrl || developer?.whatsapp || 'https://wa.me/252636364115').split('?')[0].replace(/\/+$/, '')
 
   const selectedService = ENGAGEMENT_MODELS.find((m) => m.id === selectedServiceId) || ENGAGEMENT_MODELS[0]
 
@@ -88,11 +89,12 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
     selectedTopics.length > 0 ? ` — Focus areas: ${selectedTopics.join(', ')}` : ''
   }. Let's connect!`
 
-  const mailtoHref = `mailto:${email}?subject=${encodeURIComponent(
-    `Collaboration Inquiry: ${selectedService.title}`
-  )}&body=${encodeURIComponent(inquirySummary)}`
+  const emailSubject = `Collaboration Inquiry: ${selectedService.title}`
+  const gmailComposeHref = `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(
+    email
+  )}&su=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(inquirySummary)}`
 
-  const whatsappHref = `${whatsappBase}?text=${encodeURIComponent(inquirySummary)}`
+  const whatsappHref = `${cleanWaBase}?text=${encodeURIComponent(inquirySummary)}`
 
   return (
     <section id="services" className="section services-section">
@@ -262,14 +264,18 @@ export default function ServicesHiring({ developer, onOpenLab, onNavigate, lang 
             <p className="hcb-desc">
               {inquirySummary}
             </p>
+            <div style={{ display: 'flex', flexWrap: 'wrap', gap: 10, marginTop: 10, fontSize: '0.78rem', color: 'var(--os-text-secondary)' }}>
+              <span className="pipe-tag"><FiMail style={{ marginRight: 5 }} /> {email}</span>
+              <span className="pipe-tag"><SiWhatsapp style={{ marginRight: 5, color: '#25D366' }} /> {phoneDisplay}</span>
+            </div>
           </div>
 
           <div className="hcb-actions">
-            <a href={mailtoHref} className="btn-primary hcb-btn" data-hover>
+            <a href={gmailComposeHref} target="_blank" rel="noreferrer" className="btn-primary hcb-btn" data-hover>
               <FiCalendar /> Send Tailored Email <FiArrowUpRight />
             </a>
             <a href={whatsappHref} target="_blank" rel="noreferrer" className="btn-outline hcb-btn" data-hover>
-              <SiWhatsapp /> Send via WhatsApp
+              <SiWhatsapp /> WhatsApp ({phoneDisplay})
             </a>
             <button
               type="button"
