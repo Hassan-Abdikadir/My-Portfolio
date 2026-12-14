@@ -76,7 +76,7 @@ function resolveInitialTab() {
 
 function App() {
   const [activeTab, setActiveTab] = useState(resolveInitialTab)
-  const [osTheme, setOsTheme] = useState(() => localStorage.getItem('ha_os_theme') || 'dark')
+  const [osTheme, setOsTheme] = useState('dark')
   const [resumeOpen, setResumeOpen] = useState(false)
   const [terminalOpen, setTerminalOpen] = useState(false)
   const [labOpen, setLabOpen] = useState(false)
@@ -98,7 +98,6 @@ function App() {
   const toggleOsTheme = () => {
     setOsTheme((prev) => {
       const next = prev === 'dark' ? 'light' : 'dark'
-      localStorage.setItem('ha_os_theme', next)
       playThemeSound(next === 'dark')
       return next
     })
